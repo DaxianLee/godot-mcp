@@ -245,6 +245,8 @@ EXAMPLES:
 						"type": "object",
 						"description": "Bounds for random population"
 					},
+					"custom_data": {"type": "object", "description": "Per-instance channels r, g, b, a"},
+					"use_custom_data": {"type": "boolean"},
 					"use_colors": {
 						"type": "boolean",
 						"description": "Enable per-instance colors"
@@ -540,6 +542,15 @@ func _execute_gridmap(args: Dictionary) -> Dictionary:
 			return _clear_gridmap(args.get("path", ""))
 		"get_used_cells":
 			return _get_used_cells(args.get("path", ""))
+		"get_meshes":
+			var grid := _find_node_by_path(args.get("path", "")) as GridMap
+			if not grid: return _error("Expected GridMap")
+			var meshes := []
+			var entries := grid.get_meshes()
+			for i in range(0, entries.size(), 2):
+				var mesh := entries[i + 1] as Mesh
+				meshes.append({"transform": _serialize_value(entries[i]), "mesh": mesh.resource_path if mesh else ""})
+			return _success({"count": meshes.size(), "meshes": meshes})
 		"get_used_cells_by_item":
 			return _get_used_cells_by_item(args.get("path", ""), args.get("item", 0))
 		"set_cell_size":
@@ -766,11 +777,22 @@ func _execute_multimesh(args: Dictionary) -> Dictionary:
 		"set_mesh":
 			return _set_multimesh_mesh(args.get("path", ""), args.get("mesh", ""))
 		"set_instance_count":
-			return _set_instance_count(args.get("path", ""), args.get("count", 0), args.get("use_colors", false))
+			return _set_instance_count(args.get("path", ""), args.get("count", 0), args.get("use_colors", false), args.get("use_custom_data", false))
 		"set_transform":
 			return _set_instance_transform(args)
 		"set_color":
 			return _set_instance_color(args)
+		"set_custom_data":
+			var instance := _find_node_by_path(args.get("path", "")) as MultiMeshInstance3D
+			if not instance or not instance.multimesh or not instance.multimesh.use_custom_data:
+				return _error("Enable use_custom_data when allocating the MultiMesh")
+			var index := int(args.get("index", 0))
+			if index < 0 or index >= instance.multimesh.instance_count: return _error("Index out of range")
+			if not args.get("custom_data") is Dictionary: return _error("Expected custom_data channels")
+			var data: Dictionary = args.custom_data
+			var value := Color(data.get("r", 0), data.get("g", 0), data.get("b", 0), data.get("a", 0))
+			instance.multimesh.set_instance_custom_data(index, value)
+			return _success({"index": index, "custom_data": _serialize_value(value)})
 		"set_visible_count":
 			return _set_visible_count(args.get("path", ""), args.get("count", -1))
 		"populate_random":
@@ -857,7 +879,7 @@ func _set_multimesh_mesh(path: String, mesh_path: String) -> Dictionary:
 	}, "Mesh set")
 
 
-func _set_instance_count(path: String, count: int, use_colors: bool) -> Dictionary:
+func _set_instance_count(path: String, count: int, use_colors: bool, use_custom_data: bool) -> Dictionary:
 	if path.is_empty():
 		return _error("Path is required")
 
@@ -868,7 +890,13 @@ func _set_instance_count(path: String, count: int, use_colors: bool) -> Dictiona
 	if not node.multimesh:
 		node.multimesh = MultiMesh.new()
 
-	node.multimesh.use_colors = use_colors
+	if count < 0: return _error("Expected a non-negative instance count")
+	if count == 0: node.multimesh.instance_count = 0
+	if node.multimesh.instance_count == 0:
+		node.multimesh.use_colors = use_colors
+		node.multimesh.use_custom_data = use_custom_data
+	elif node.multimesh.use_colors != use_colors or node.multimesh.use_custom_data != use_custom_data:
+		return _error("Set count to zero before changing the MultiMesh data format")
 	node.multimesh.instance_count = count
 
 	return _success({

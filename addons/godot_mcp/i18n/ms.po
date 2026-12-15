@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ms\n"
+
+msgid "tab_server"
+msgstr "Pelayan"
+
+msgid "tab_tools"
+msgstr "Pengurusan Alat"
+
+msgid "tab_config"
+msgstr "Konfigurasi Pantas"
+
+msgid "lbl_port"
+msgstr "Port: "
+
+msgid "port_fallback_notice"
+msgstr "Port %d sedang digunakan — bertukar ke %d"
+
+msgid "chk_autostart"
+msgstr "Mula Automatik"
+
+msgid "btn_start"
+msgstr "Mulakan Pelayan"
+
+msgid "btn_stop"
+msgstr "Hentikan Pelayan"
+
+msgid "btn_copy"
+msgstr "Salin"
+
+msgid "running"
+msgstr "Berjalan"
+
+msgid "stopped"
+msgstr "Berhenti"
+
+msgid "tools_title"
+msgstr "Alat Tersedia"
+
+msgid "btn_copy_json"
+msgstr "Salin konfigurasi JSON"
+
+msgid "copied"
+msgstr "Disalin ✓"
+
+msgid "btn_open_loc"
+msgstr "Buka lokasi"
+
+msgid "cli_title"
+msgstr "Arahan CLI"
+
+msgid "btn_auto_config"
+msgstr "Konfigurasi Automatik"
+
+msgid "btn_delete"
+msgstr "Padam"
+
+msgid "status_configured"
+msgstr "Dikonfigurasi"
+
+msgid "status_not_configured"
+msgstr "Belum dikonfigurasi"
+
+msgid "config_failed"
+msgstr "Konfigurasi gagal"
+
+msgid "cat_node"
+msgstr "Node"
+
+msgid "catdesc_node"
+msgstr "Cipta, kueri, transformasi dan sambungkan node scene"
+
+msgid "cat_scene"
+msgstr "Scene"
+
+msgid "catdesc_scene"
+msgstr "Buka, simpan, cipta scene dan kueri pokok node"
+
+msgid "cat_editor"
+msgstr "Editor"
+
+msgid "catdesc_editor"
+msgstr "Kawal editor: jalankan, pratonton, maklumat versi"
+
+msgid "cat_project"
+msgstr "Projek"
+
+msgid "catdesc_project"
+msgstr "Tetapan projek, peta input dan versi"
+
+msgid "cat_filesystem"
+msgstr "Sistem fail"
+
+msgid "catdesc_filesystem"
+msgstr "Baca, tulis, salin dan alihkan fail projek"
+
+msgid "cat_resource"
+msgstr "Sumber"
+
+msgid "catdesc_resource"
+msgstr "Kueri, cipta dan periksa sumber"
+
+msgid "cat_animation"
+msgstr "Animasi"
+
+msgid "catdesc_animation"
+msgstr "Cipta dan edit animasi serta AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "Pembina"
+
+msgid "catdesc_builder"
+msgstr "Bina hierarki node daripada pokok JSON"
+
+msgid "cat_composite"
+msgstr "Komposit"
+
+msgid "catdesc_composite"
+msgstr "Operasi komposit dan pukal peringkat tinggi"
+
+msgid "cat_debug"
+msgstr "Nyahpepijat"
+
+msgid "catdesc_debug"
+msgstr "Cetak log dan output nyahpepijat"
+
+msgid "cat_knowledge"
+msgstr "Pengetahuan"
+
+msgid "catdesc_knowledge"
+msgstr "Kueri pangkalan pengetahuan dan panduan terbina dalam"
+
+msgid "cat_validate"
+msgstr "Pengesahan"
+
+msgid "catdesc_validate"
+msgstr "Sahkan scene dan periksa susun atur"
+
+msgid "cat_script"
+msgstr "Skrip"
+
+msgid "catdesc_script"
+msgstr "Cipta, edit dan lampirkan skrip"
+
+msgid "tooldetail_builder_tree"
+msgstr "Hantar pokok JSON yang menerangkan node, sifat, theme override, anchor, kumpulan, isyarat dan skrip.\nKeseluruhan pembinaan dikira sebagai satu langkah buat asal."
+
+msgid "tooldetail_knowledge_get"
+msgstr "Topik: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nPenapis:\n- class:  Hadkan kepada satu nama kelas sahaja (cth. \"Button\", \"Tree\")\n- search: Penapis subrentetan pada nama/kunci\n\nContoh:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "Enam kategori pemeriksaan (semua dijalankan secara lalai):\n- missing_scripts        Node mempunyai rujukan skrip tetapi failnya tidak wujud\n- broken_node_paths      Sifat berjenis NodePath menunjuk ke node yang tidak wujud\n- dangling_signals       Sambungan isyarat berterusan ke sasaran yang telah dibebaskan/hilang\n- off_viewport           Node Control yang rect-nya sepenuhnya di luar viewport\n- container_anchor_misuse Anak Container menggunakan anchor bukan lalai (akan diabaikan)\n- anti_patterns          Kesilapan lazim dalam Godot 4\n\nTapis melalui:\n- root_path:    Subpokok yang hendak diperiksa (lalai: root scene)\n- checks:       Tatasusunan nama kategori (lalai: semua)\n- severity_min: Sembunyikan penemuan di bawah info|warning|error (lalai info)"
+
+msgid "config_failed_detail"
+msgstr "Konfigurasi gagal: fail konfigurasi tidak ditemui. {0} mungkin telah menukar laluan pemasangannya."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "studio_title"
+msgstr "Tukar rupa lobi dengan AI"
+
+msgid "studio_summary"
+msgstr "Kekalkan susun atur dan lukis semula latar serta ikon untuk Godot."
+
+msgid "studio_action"
+msgstr "Cuba Studio"
+
+msgid "open_studio"
+msgstr "Buka vberAI"
+
+msgid "settings_title"
+msgstr "Tetapan Pelayan"
+
+msgid "search_tools"
+msgstr "Cari alat"
+
+msgid "no_results"
+msgstr "Tiada hasil"
+
+msgid "clients"
+msgstr "Konfigurasi Pantas Klien MCP"
+
+msgid "manual_config"
+msgstr "Konfigurasi Manual (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "Jalankan permainan"
+
+msgid "cat_runtime"
+msgstr "Masa jalan"
+
+msgid "cat_refactor"
+msgstr "Pemfaktoran semula"
+
+msgid "cat_qa"
+msgstr "Semakan"
+
+msgid "cat_help"
+msgstr "Bantuan"
+
+msgid "debug_log"
+msgstr "Log nyahpepijat"
+
+msgid "tools_enabled"
+msgstr "%d daripada %d alat aktif"
+
+msgid "btn_expand_all"
+msgstr "Kembangkan semua"
+
+msgid "btn_collapse_all"
+msgstr "Runtuhkan semua"
+
+msgid "btn_select_all"
+msgstr "Pilih semua"
+
+msgid "btn_deselect_all"
+msgstr "Nyahpilih semua"
+
+msgid "cat_audio"
+msgstr "Audio"
+
+msgid "cat_lighting"
+msgstr "Pencahayaan"
+
+msgid "cat_tilemap"
+msgstr "Peta jubin"
+
+msgid "cat_geometry"
+msgstr "Geometri"
+
+msgid "cat_particles"
+msgstr "Zarah"
+
+msgid "cat_physics"
+msgstr "Fizik"
+
+msgid "cat_navigation"
+msgstr "Navigasi"
+
+msgid "cat_shader"
+msgstr "Shader"
+
+msgid "cat_ui"
+msgstr "Antara muka"
+
+msgid "cat_material"
+msgstr "Bahan"
+
+msgid "tab_contact"
+msgstr "Hubungi saya"
+
+msgid "contact_title"
+msgstr "Mari belajar bersama"
+
+msgid "contact_note"
+msgstr "Imbas kod dengan WeChat atau e-mel saya untuk berkongsi pengalaman menggunakan AI dalam Godot."
+
+msgid "contact_qr"
+msgstr "Kod QR WeChat"
+
+msgid "startup_help"
+msgstr "Mulakan MCP apabila projek dibuka"
+
+msgid "connections"
+msgstr "Sambungan"
+
+msgid "save_settings"
+msgstr "Simpan Tetapan"
+
+msgid "client_note"
+msgstr "Klik butang untuk mengubah fail konfigurasi secara automatik (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "Konfigurasi Automatik (Editor IDE + Codex CLI)"
+
+msgid "server_address"
+msgstr "Alamat Pelayan"
+
+msgid "server_name"
+msgstr "Nama Pelayan"
+
+msgid "debug_help"
+msgstr "Log ID dan tempoh permintaan sahaja"
+
+msgid "short_server"
+msgstr "Pelayan"
+
+msgid "short_tools"
+msgstr "Alat"
+
+msgid "short_config"
+msgstr "Tetapan"
+
+msgid "short_contact"
+msgstr "Hubungi"
+
+msgid "short_start"
+msgstr "Mula"
+
+msgid "short_stop"
+msgstr "Henti"

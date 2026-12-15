@@ -138,9 +138,11 @@ EXAMPLES:
 						"description": "Key name for keyboard input"
 					},
 					"button": {
-						"type": "string",
+						"oneOf": [{"type": "string"}, {"type": "integer"}],
 						"description": "Button for mouse/joypad"
 					},
+					"index": {"type": "integer", "description": "Binding index to remove"},
+					"axis_value": {"type": "number"},
 					"axis": {
 						"type": "integer",
 						"description": "Axis index for joypad"
@@ -626,6 +628,8 @@ func _execute_autoload(args: Dictionary) -> Dictionary:
 			return _add_autoload(args.get("name", ""), args.get("path", ""))
 		"remove":
 			return _remove_autoload(args.get("name", ""))
+		"reorder":
+			return _reorder_autoload(args.get("name", ""), args.get("index", -1))
 		_:
 			return _error("Unknown action: %s" % action)
 
@@ -697,3 +701,22 @@ func _remove_autoload(name: String) -> Dictionary:
 		return _error("Failed to save project settings")
 
 	return _success({"name": name}, "Autoload removed")
+
+func _reorder_autoload(name: String, index: int) -> Dictionary:
+	var keys := []
+	var order := []
+	for item in _list_autoloads().data.autoloads:
+		var key: String = "autoload/" + item.name
+		keys.append(key)
+		order.append(ProjectSettings.get_order(key))
+	var moving := "autoload/" + name
+	if moving not in keys or index < 0 or index >= keys.size():
+		return _error("Expected an existing autoload and a valid zero-based index")
+	var original := keys.duplicate()
+	keys.erase(moving)
+	keys.insert(index, moving)
+	for i in keys.size(): ProjectSettings.set_order(keys[i], order[i])
+	if ProjectSettings.save() != OK:
+		for i in original.size(): ProjectSettings.set_order(original[i], order[i])
+		return _error("Failed to save project settings")
+	return _success({"name": name, "index": index})

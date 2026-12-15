@@ -7,156 +7,23 @@ extends "res://addons/godot_mcp/tools/base_tools.gd"
 
 func get_tools() -> Array[Dictionary]:
 	return [
-		{
-			"name": "shader",
-			"description": """SHADER OPERATIONS: Create and manage shader files.
-
-ACTIONS:
-- create: Create a new shader file
-- read: Read shader code
-- write: Write shader code
-- get_info: Get shader information (uniforms, modes)
-- get_uniforms: Get all uniform parameters
-- set_default: Set a uniform's default value
-
-SHADER TYPES:
-- spatial: 3D shaders (Mesh materials)
-- canvas_item: 2D shaders (CanvasItem materials)
-- particles: GPU particle shaders
-- sky: Sky shaders
-- fog: Fog volume shaders
-
-EXAMPLES:
-- Create shader: {"action": "create", "path": "res://shaders/custom.gdshader", "type": "spatial"}
-- Read shader: {"action": "read", "path": "res://shaders/custom.gdshader"}
-- Write shader: {"action": "write", "path": "res://shaders/custom.gdshader", "code": "shader_type spatial;\\n..."}
-- Get uniforms: {"action": "get_uniforms", "path": "res://shaders/custom.gdshader"}""",
-			"inputSchema": {
-				"type": "object",
-				"properties": {
-					"action": {
-						"type": "string",
-						"enum": ["create", "read", "write", "get_info", "get_uniforms", "set_default"],
-						"description": "Shader action"
-					},
-					"path": {
-						"type": "string",
-						"description": "Shader file path (res://...gdshader)"
-					},
-					"type": {
-						"type": "string",
-						"enum": ["spatial", "canvas_item", "particles", "sky", "fog"],
-						"description": "Shader type for creation"
-					},
-					"code": {
-						"type": "string",
-						"description": "Shader code"
-					},
-					"uniform": {
-						"type": "string",
-						"description": "Uniform name"
-					},
-					"value": {
-						"description": "Default value for uniform"
-					}
-				},
-				"required": ["action"]
-			}
-		},
-		{
-			"name": "shader_material",
-			"description": """SHADER MATERIAL: Manage ShaderMaterial instances.
-
-ACTIONS:
-- create: Create a new ShaderMaterial
-- get_info: Get material information
-- set_shader: Set the shader
-- get_param: Get a shader parameter value
-- set_param: Set a shader parameter value
-- list_params: List all shader parameters
-- assign_to_node: Assign to a node
-
-EXAMPLES:
-- Create material: {"action": "create", "shader_path": "res://shaders/custom.gdshader"}
-- Get param: {"action": "get_param", "path": "res://materials/custom.tres", "param": "albedo_color"}
-- Set param: {"action": "set_param", "path": "res://materials/custom.tres", "param": "speed", "value": 2.5}
-- Assign to node: {"action": "assign_to_node", "material_path": "res://materials/custom.tres", "node_path": "/root/Mesh", "surface": 0}""",
-			"inputSchema": {
-				"type": "object",
-				"properties": {
-					"action": {
-						"type": "string",
-						"enum": ["create", "get_info", "set_shader", "get_param", "set_param", "list_params", "assign_to_node"],
-						"description": "Material action"
-					},
-					"path": {
-						"type": "string",
-						"description": "ShaderMaterial resource path"
-					},
-					"shader_path": {
-						"type": "string",
-						"description": "Shader file path"
-					},
-					"material_path": {
-						"type": "string",
-						"description": "Material path for assignment"
-					},
-					"node_path": {
-						"type": "string",
-						"description": "Target node path"
-					},
-					"surface": {
-						"type": "integer",
-						"description": "Surface index"
-					},
-					"param": {
-						"type": "string",
-						"description": "Parameter name"
-					},
-					"value": {
-						"description": "Parameter value"
-					},
-					"save_path": {
-						"type": "string",
-						"description": "Path to save material"
-					}
-				},
-				"required": ["action"]
-			}
-		}
+		_definition("manage", "Create, read, write, inspect or check shader files. Pass code or a shader type to create.",
+			["create", "read", "write", "validate", "get_info", "get_uniforms", "set_default"],
+			{"path": "string", "code": "string", "uniform": "string", "value": {},
+			"type": {"type": "string", "enum": ["spatial", "canvas_item", "particles", "sky", "fog"]}}),
+		_definition("apply", "Apply a shader or preset to node_path. Create ShaderMaterial resources at save_path, edit via path, or bind material_path to a node or surface.",
+			["apply", "set_param", "get_param", "list_presets", "apply_preset", "create", "get_info", "set_shader", "list_params", "assign_to_node"],
+			{"node_path": "string", "shader_path": "string", "preset": "string", "param": "string",
+			"value": {}, "save_to": "string", "path": "string", "material_path": "string", "surface": "integer", "save_path": "string"})
 	]
 
 
 func execute(tool_name: String, args: Dictionary) -> Dictionary:
-	match tool_name:
-		"shader":
-			return _execute_shader(args)
-		"shader_material":
-			return _execute_shader_material(args)
-		_:
-			return _error("Unknown tool: %s" % tool_name)
-
-
-# ==================== SHADER ====================
-
-func _execute_shader(args: Dictionary) -> Dictionary:
-	var action = args.get("action", "")
-
-	match action:
-		"create":
-			return _create_shader(args)
-		"read":
-			return _read_shader(args.get("path", ""))
-		"write":
-			return _write_shader(args.get("path", ""), args.get("code", ""))
-		"get_info":
-			return _get_shader_info(args.get("path", ""))
-		"get_uniforms":
-			return _get_shader_uniforms(args.get("path", ""))
-		"set_default":
-			return _set_uniform_default(args.get("path", ""), args.get("uniform", ""), args.get("value"))
-		_:
-			return _error("Unknown action: %s" % action)
+	if tool_name == "manage": return _manage_file(args)
+	if args.get("action") in ["create", "get_info", "set_shader", "list_params", "assign_to_node"] or (
+		args.get("action") in ["get_param", "set_param"] and args.has("path") and not args.has("node_path")):
+		return _execute_shader_material(args)
+	return _apply_shader(args)
 
 
 func _load_shader(path: String) -> Shader:
@@ -172,18 +39,7 @@ func _load_shader(path: String) -> Shader:
 	return null
 
 
-func _create_shader(args: Dictionary) -> Dictionary:
-	var path = args.get("path", "")
-	var type = args.get("type", "spatial")
-
-	if path.is_empty():
-		return _error("Path is required")
-
-	if not path.begins_with("res://"):
-		path = "res://" + path
-	if not path.ends_with(".gdshader"):
-		path += ".gdshader"
-
+func _template(type: String) -> String:
 	# Generate basic shader template
 	var code: String
 	match type:
@@ -255,25 +111,8 @@ void fog() {
 }
 """
 		_:
-			return _error("Invalid shader type: %s" % type)
-
-	# Write the shader file
-	var file = FileAccess.open(path, FileAccess.WRITE)
-	if not file:
-		return _error("Failed to create shader file: %s" % path)
-
-	file.store_string(code)
-	file.close()
-
-	# Trigger reimport
-	var fs = _get_filesystem()
-	if fs:
-		fs.update_file(path)
-
-	return _success({
-		"path": path,
-		"type": type
-	}, "Shader created")
+			return ""
+	return code
 
 
 func _read_shader(path: String) -> Dictionary:
@@ -293,35 +132,8 @@ func _read_shader(path: String) -> Dictionary:
 	return _success({
 		"path": path,
 		"code": code,
-		"length": code.length()
+		"lines": code.split("\n").size(), "length": code.length()
 	})
-
-
-func _write_shader(path: String, code: String) -> Dictionary:
-	if path.is_empty():
-		return _error("Path is required")
-	if code.is_empty():
-		return _error("Code is required")
-
-	if not path.begins_with("res://"):
-		path = "res://" + path
-
-	var file = FileAccess.open(path, FileAccess.WRITE)
-	if not file:
-		return _error("Failed to write shader: %s" % path)
-
-	file.store_string(code)
-	file.close()
-
-	# Trigger reimport
-	var fs = _get_filesystem()
-	if fs:
-		fs.update_file(path)
-
-	return _success({
-		"path": path,
-		"length": code.length()
-	}, "Shader written")
 
 
 func _get_shader_info(path: String) -> Dictionary:
@@ -464,7 +276,10 @@ func _execute_shader_material(args: Dictionary) -> Dictionary:
 		"list_params":
 			return _list_shader_params(args.get("path", ""))
 		"assign_to_node":
-			return _assign_shader_material(args.get("material_path", ""), args.get("node_path", ""), args.get("surface", 0))
+			var source := str(args.get("material_path", ""))
+			var material := _load_shader_material(source)
+			if not material: return _error("ShaderMaterial not found: " + source)
+			return _assign_node_material(args.get("node_path", ""), material, source, args.get("surface", -1))
 		_:
 			return _error("Unknown action: %s" % action)
 
@@ -473,14 +288,10 @@ func _load_shader_material(path: String) -> ShaderMaterial:
 	if path.is_empty():
 		return null
 
-	# Check if it's a node path
-	if path.contains("/"):
-		var node = _find_node_by_path(path)
-		if node:
-			if node is GeometryInstance3D and node.get_surface_override_material(0) is ShaderMaterial:
-				return node.get_surface_override_material(0)
-			if node is CanvasItem and node.material is ShaderMaterial:
-				return node.material
+	if not path.begins_with("res://"):
+		var node := _find_node_by_path(path)
+		if node: return _node_material(node) as ShaderMaterial
+
 
 	# Load from resource
 	if not path.begins_with("res://"):
@@ -505,26 +316,8 @@ func _create_shader_material(args: Dictionary) -> Dictionary:
 			return _error("Shader not found: %s" % shader_path)
 		material.shader = shader
 
-	# Save if path provided
-	if not save_path.is_empty():
-		if not save_path.begins_with("res://"):
-			save_path = "res://" + save_path
-		if not save_path.ends_with(".tres") and not save_path.ends_with(".res"):
-			save_path += ".tres"
-
-		var error = ResourceSaver.save(material, save_path)
-		if error != OK:
-			return _error("Failed to save material: %s" % error_string(error))
-
-		return _success({
-			"path": save_path,
-			"shader": shader_path if not shader_path.is_empty() else null
-		}, "ShaderMaterial created and saved")
-
-	return _success({
-		"shader": shader_path if not shader_path.is_empty() else null,
-		"note": "Material created in memory"
-	}, "ShaderMaterial created")
+	return _store_resource(material, save_path, {"shader": shader_path if not shader_path.is_empty() else null},
+		"ShaderMaterial created and saved")
 
 
 func _get_shader_material_info(path: String) -> Dictionary:
@@ -557,6 +350,7 @@ func _set_material_shader(path: String, shader_path: String) -> Dictionary:
 
 	if shader_path.is_empty():
 		material.shader = null
+		if _save_edited_resource(material) != OK: return _error("Could not save shader material")
 		return _success({"shader": null}, "Shader removed")
 
 	var shader = _load_shader(shader_path)
@@ -564,6 +358,7 @@ func _set_material_shader(path: String, shader_path: String) -> Dictionary:
 		return _error("Shader not found: %s" % shader_path)
 
 	material.shader = shader
+	if _save_edited_resource(material) != OK: return _error("Could not save shader material")
 
 	return _success({
 		"shader": shader_path
@@ -614,6 +409,7 @@ func _set_shader_param(path: String, param: String, value) -> Dictionary:
 			value = texture
 
 	material.set_shader_parameter(param, value)
+	if _save_edited_resource(material) != OK: return _error("Could not save shader material")
 
 	return _success({
 		"param": param,
@@ -650,31 +446,164 @@ func _list_shader_params(path: String) -> Dictionary:
 	})
 
 
-func _assign_shader_material(material_path: String, node_path: String, surface: int) -> Dictionary:
-	if material_path.is_empty() or node_path.is_empty():
-		return _error("Both material_path and node_path are required")
+const SHADER_PRESETS := {
+	"grayscale": """shader_type canvas_item;
 
-	var material = _load_shader_material(material_path)
-	if not material:
-		return _error("ShaderMaterial not found: %s" % material_path)
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float g = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+	COLOR = vec4(vec3(g), c.a);
+}
+""",
+	"outline": """shader_type canvas_item;
 
-	var node = _find_node_by_path(node_path)
-	if not node:
-		return _error("Node not found: %s" % node_path)
+uniform vec4 outline_color : source_color = vec4(1.0);
+uniform float outline_width : hint_range(0.0, 10.0) = 1.0;
 
-	if node is GeometryInstance3D:
-		node.set_surface_override_material(surface, material)
-		return _success({
-			"node": node_path,
-			"surface": surface,
-			"material": material_path
-		}, "Material assigned to surface %d" % surface)
+void fragment() {
+	vec2 ps = TEXTURE_PIXEL_SIZE * outline_width;
+	vec4 c = texture(TEXTURE, UV);
+	float o = 0.0;
+	o += texture(TEXTURE, UV + vec2(ps.x, 0.0)).a;
+	o += texture(TEXTURE, UV - vec2(ps.x, 0.0)).a;
+	o += texture(TEXTURE, UV + vec2(0.0, ps.y)).a;
+	o += texture(TEXTURE, UV - vec2(0.0, ps.y)).a;
+	o = clamp(o, 0.0, 1.0);
+	COLOR = mix(vec4(outline_color.rgb, o * outline_color.a), c, c.a);
+}
+""",
+	"flash": """shader_type canvas_item;
 
-	elif node is CanvasItem and "material" in node:
-		node.material = material
-		return _success({
-			"node": node_path,
-			"material": material_path
-		}, "Material assigned")
+uniform vec4 flash_color : source_color = vec4(1.0);
+uniform float flash_amount : hint_range(0.0, 1.0) = 0.0;
 
-	return _error("Node does not support material assignment")
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	COLOR = vec4(mix(c.rgb, flash_color.rgb, flash_amount * c.a), c.a);
+}
+""",
+	"dissolve": """shader_type canvas_item;
+
+uniform sampler2D noise;
+uniform float threshold : hint_range(0.0, 1.0) = 0.0;
+uniform vec4 edge_color : source_color = vec4(1.0, 0.5, 0.0, 1.0);
+uniform float edge_width : hint_range(0.0, 0.2) = 0.05;
+
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float n = texture(noise, UV).r;
+	if (n < threshold) discard;
+	if (n < threshold + edge_width) c.rgb = edge_color.rgb;
+	COLOR = c;
+}
+""",
+	"pixelate": """shader_type canvas_item;
+
+uniform float pixel_size : hint_range(1.0, 64.0) = 8.0;
+
+void fragment() {
+	vec2 ts = 1.0 / TEXTURE_PIXEL_SIZE;
+	vec2 grid = ts / pixel_size;
+	vec2 uv = floor(UV * grid) / grid;
+	COLOR = texture(TEXTURE, uv);
+}
+""",
+	"tint": """shader_type canvas_item;
+
+uniform vec4 tint_color : source_color = vec4(1.0);
+
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * tint_color;
+}
+""",
+}
+
+
+func _manage_file(args: Dictionary) -> Dictionary:
+	var action := str(args.get("action", ""))
+	var path := str(args.get("path", ""))
+	var code := str(args.get("code", ""))
+	if not path.begins_with("res://"): path = "res://" + path
+	if action == "read": return _read_shader(path)
+	if action == "get_info": return _get_shader_info(path)
+	if action == "get_uniforms": return _get_shader_uniforms(path)
+	if action == "set_default": return _set_uniform_default(path, args.get("uniform", ""), args.get("value"))
+	if action == "validate":
+		if code == "" and FileAccess.file_exists(path): code = FileAccess.get_file_as_string(path)
+		return _check_shader(code)
+	if action not in ["create", "write"] or path == "res://": return _error("Expected a shader path")
+	if action == "create":
+		if not path.ends_with(".gdshader"): path += ".gdshader"
+		if FileAccess.file_exists(path): return _error("Shader already exists")
+		if code == "" and args.has("type"):
+			code = _template(args.type)
+			if code == "": return _error("Invalid shader type")
+		if code == "": code = "shader_type canvas_item;\nvoid fragment() {\n\tCOLOR = texture(TEXTURE, UV);\n}\n"
+	if path.get_extension() not in ["gdshader", "gdshaderinc"] or code.is_empty(): return _error("Invalid shader path or code")
+	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if not file: return _error("Cannot write shader")
+	file.store_string(code)
+	file.close()
+	if _get_filesystem(): _get_filesystem().update_file(path)
+	return _success({"path": path, "lines": code.split("\n").size(), "length": code.length(), "type": args.get("type", "canvas_item"), "validation": _check_shader(code).data})
+
+
+func _check_shader(code: String) -> Dictionary:
+	var depth := 0
+	for c in code:
+		if c == "{": depth += 1
+		if c == "}": depth -= 1
+		if depth < 0: break
+	var data := {"valid": depth == 0 and "shader_type" in code, "has_shader_type": "shader_type" in code,
+		"braces_balanced": depth == 0, "note": "Text check only. Check compilation in the running game."}
+	return _success(data) if data.valid else _error("Invalid shader type or braces", data)
+
+
+func _apply_shader(args: Dictionary) -> Dictionary:
+	var action := str(args.get("action", ""))
+	if action == "list_presets": return _success({"presets": SHADER_PRESETS.keys(), "count": SHADER_PRESETS.size()})
+	var path := str(args.get("node_path", ""))
+	var node := _find_node_by_path(path)
+	if not (node is CanvasItem or node is GeometryInstance3D): return _error("Expected CanvasItem or GeometryInstance3D")
+	var prop := "material" if node is CanvasItem else "material_override"
+	var data := {"node": path, "slot": "CanvasItem.material" if node is CanvasItem else "GeometryInstance3D.material_override"}
+	if action in ["get_param", "set_param"]:
+		var material := node.get(prop) as ShaderMaterial
+		var param := str(args.get("param", ""))
+		if not material or param.is_empty(): return _error("Expected a ShaderMaterial and param")
+		var value = material.get_shader_parameter(param)
+		if action == "set_param":
+			if not args.has("value"): return _error("Missing value")
+			value = _deserialize_value(args.value, value)
+			material.set_shader_parameter(param, value)
+			if _save_edited_resource(material) != OK: return _error("Could not save shader material")
+		data.merge({"param": param, "value": _serialize_value(value)})
+		return _success(data)
+	var shader: Shader
+	if action == "apply_preset":
+		if not SHADER_PRESETS.has(args.get("preset")): return _error("Unknown shader preset")
+		shader = Shader.new()
+		shader.code = SHADER_PRESETS[args.preset]
+		data.preset = args.preset
+		var save_to := str(args.get("save_to", ""))
+		if save_to != "":
+			if not save_to.begins_with("res://"): save_to = "res://" + save_to
+			if save_to.get_extension() not in ["gdshader", "gdshaderinc"]: return _error("Expected .gdshader or .gdshaderinc")
+			DirAccess.make_dir_recursive_absolute(save_to.get_base_dir())
+			var file := FileAccess.open(save_to, FileAccess.WRITE)
+			if not file: return _error("Failed to save preset")
+			file.store_string(shader.code)
+			file.close()
+			shader.take_over_path(save_to)
+			if _get_filesystem(): _get_filesystem().update_file(save_to)
+			data.saved_to = save_to
+	elif action == "apply":
+		data.shader = str(args.get("shader_path", ""))
+		if not data.shader.begins_with("res://"): data.shader = "res://" + data.shader
+		if ResourceLoader.exists(data.shader): shader = load(data.shader) as Shader
+	if not shader: return _error("Shader not found")
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	node.set(prop, material)
+	return _success(data)

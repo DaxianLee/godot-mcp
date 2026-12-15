@@ -6,104 +6,33 @@ extends "res://addons/godot_mcp/tools/base_tools.gd"
 
 
 func get_tools() -> Array[Dictionary]:
-	return [
-		{
-			"name": "navigation",
-			"description": """NAVIGATION SYSTEM: Manage navigation meshes, regions, and agents.
-
-ACTIONS:
-- get_map_info: Get navigation map information
-- list_regions: List all NavigationRegion2D/3D nodes
-- list_agents: List all NavigationAgent2D/3D nodes
-- bake_mesh: Bake a NavigationRegion's mesh
-- get_path: Calculate path between two points
-- set_agent_target: Set an agent's target position
-- get_agent_info: Get agent state information
-- set_region_enabled: Enable/disable a navigation region
-- set_agent_enabled: Enable/disable navigation agent
-
-NAVIGATION TYPES:
-- 2D: Uses NavigationServer2D, NavigationRegion2D, NavigationAgent2D
-- 3D: Uses NavigationServer3D, NavigationRegion3D, NavigationAgent3D
-
-EXAMPLES:
-- Get map info: {"action": "get_map_info"}
-- List regions: {"action": "list_regions"}
-- Bake mesh: {"action": "bake_mesh", "path": "/root/NavigationRegion3D"}
-- Get path: {"action": "get_path", "from": {"x": 0, "y": 0, "z": 0}, "to": {"x": 10, "y": 0, "z": 10}, "mode": "3d"}
-- Set target: {"action": "set_agent_target", "path": "/root/Enemy/NavigationAgent3D", "target": {"x": 5, "y": 0, "z": 5}}""",
-			"inputSchema": {
-				"type": "object",
-				"properties": {
-					"action": {
-						"type": "string",
-						"enum": ["get_map_info", "list_regions", "list_agents", "bake_mesh", "get_path", "set_agent_target", "get_agent_info", "set_region_enabled", "set_agent_enabled"],
-						"description": "Navigation action"
-					},
-					"path": {
-						"type": "string",
-						"description": "Node path for regions/agents"
-					},
-					"mode": {
-						"type": "string",
-						"enum": ["2d", "3d"],
-						"description": "Navigation mode (2D or 3D)"
-					},
-					"from": {
-						"type": "object",
-						"description": "Start position {x, y} or {x, y, z}"
-					},
-					"to": {
-						"type": "object",
-						"description": "End position {x, y} or {x, y, z}"
-					},
-					"target": {
-						"type": "object",
-						"description": "Target position for agent"
-					},
-					"enabled": {
-						"type": "boolean",
-						"description": "Enable/disable state"
-					}
-				},
-				"required": ["action"]
-			}
-		}
-	]
+	return [_definition("manage", "Create, bake, query and configure navigation regions, agents and paths. Use dim=2d or 3d and node_path.",
+		["create_region", "create_agent", "set_rect_polygon", "configure", "bake", "get_map_info", "list_regions", "list_agents",
+		"get_path", "set_agent_target", "get_agent_info", "set_region_enabled", "set_agent_enabled"],
+		{"parent_path": "string", "node_path": "string", "name": "string", "dim": "string", "rect": "array", "props": "object",
+		"from": "object", "to": "object", "target": "object", "enabled": "boolean"})]
 
 
-func execute(tool_name: String, args: Dictionary) -> Dictionary:
-	match tool_name:
-		"navigation":
-			return _execute_navigation(args)
-		_:
-			return _error("Unknown tool: %s" % tool_name)
-
-
-func _execute_navigation(args: Dictionary) -> Dictionary:
-	var action = args.get("action", "")
-
-	match action:
+func execute(_key: String, args: Dictionary) -> Dictionary:
+	match args.get("action"):
 		"get_map_info":
-			return _get_map_info(args.get("mode", "3d"))
+			return _get_map_info(args.get("dim", "3d"))
 		"list_regions":
-			return _list_regions(args.get("mode", ""))
+			return _list_regions(args.get("dim", ""))
 		"list_agents":
-			return _list_agents(args.get("mode", ""))
-		"bake_mesh":
-			return _bake_mesh(args.get("path", ""))
+			return _list_agents(args.get("dim", ""))
 		"get_path":
 			return _get_navigation_path(args)
 		"set_agent_target":
-			return _set_agent_target(args.get("path", ""), args.get("target", {}))
+			return _set_agent_target(args.get("node_path", ""), args.get("target", {}))
 		"get_agent_info":
-			return _get_agent_info(args.get("path", ""))
+			return _get_agent_info(args.get("node_path", ""))
 		"set_region_enabled":
-			return _set_region_enabled(args.get("path", ""), args.get("enabled", true))
+			return _set_region_enabled(args.get("node_path", ""), args.get("enabled", true))
 		"set_agent_enabled":
-			return _set_agent_enabled(args.get("path", ""), args.get("enabled", true))
+			return _set_agent_enabled(args.get("node_path", ""), args.get("enabled", true))
 		_:
-			return _error("Unknown action: %s" % action)
+			return _manage(args)
 
 
 func _get_map_info(mode: String) -> Dictionary:
@@ -220,39 +149,8 @@ func _find_navigation_agents(node: Node, result: Array[Dictionary], mode: String
 		_find_navigation_agents(child, result, mode)
 
 
-func _bake_mesh(path: String) -> Dictionary:
-	if path.is_empty():
-		return _error("Path is required")
-
-	var node = _find_node_by_path(path)
-	if not node:
-		return _error("Node not found: %s" % path)
-
-	if node is NavigationRegion3D:
-		if not node.navigation_mesh:
-			return _error("NavigationRegion3D has no NavigationMesh")
-
-		node.bake_navigation_mesh()
-		return _success({
-			"path": path,
-			"type": "NavigationRegion3D"
-		}, "Navigation mesh baking started")
-
-	elif node is NavigationRegion2D:
-		if not node.navigation_polygon:
-			return _error("NavigationRegion2D has no NavigationPolygon")
-
-		node.bake_navigation_polygon()
-		return _success({
-			"path": path,
-			"type": "NavigationRegion2D"
-		}, "Navigation polygon baking started")
-
-	return _error("Node is not a NavigationRegion")
-
-
 func _get_navigation_path(args: Dictionary) -> Dictionary:
-	var mode = args.get("mode", "3d")
+	var mode = args.get("dim", "3d")
 	var from_dict = args.get("from", {})
 	var to_dict = args.get("to", {})
 
@@ -418,3 +316,35 @@ func _set_agent_enabled(path: String, enabled: bool) -> Dictionary:
 		}, "Agent avoidance %s" % ("enabled" if enabled else "disabled"))
 
 	return _error("Node is not a NavigationAgent")
+
+
+func _manage(args: Dictionary) -> Dictionary:
+	var action := str(args.get("action", ""))
+	var dim := "3D" if args.get("dim") == "3d" else "2D"
+	if action == "create_region": return _create_child("NavigationRegion" + dim, args)
+	if action == "create_agent": return _create_child("NavigationAgent" + dim, args)
+	var path := str(args.get("node_path", ""))
+	var node := _find_node_by_path(path)
+	if not node or path.is_empty(): return _error("Expected a navigation node")
+	match action:
+		"configure":
+			if not args.get("props") is Dictionary: return _error("Expected props")
+			return _success({"node": path, "applied": _configure(node, args.props).size()})
+		"set_rect_polygon":
+			var r = args.get("rect")
+			if not node is NavigationRegion2D or not r is Array or r.size() != 4:
+				return _error("Expected NavigationRegion2D and rect=[x,y,w,h]")
+			var poly := NavigationPolygon.new()
+			var vertices := PackedVector2Array([Vector2(r[0], r[1]), Vector2(r[0]+r[2], r[1]),
+				Vector2(r[0]+r[2], r[1]+r[3]), Vector2(r[0], r[1]+r[3])])
+			poly.add_outline(vertices)
+			poly.vertices = vertices
+			poly.add_polygon(PackedInt32Array([0, 1, 2, 3]))
+			node.navigation_polygon = poly
+			return _success({"node": path, "rect": r})
+		"bake":
+			if node is NavigationRegion2D and node.navigation_polygon: node.bake_navigation_polygon(false)
+			elif node is NavigationRegion3D and node.navigation_mesh: node.bake_navigation_mesh(false)
+			else: return _error("Assign a navigation polygon or mesh first")
+			return _success({"node": path})
+	return _error("Unknown navigation action")

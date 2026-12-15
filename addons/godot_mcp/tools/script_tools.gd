@@ -14,7 +14,8 @@ func get_tools() -> Array[Dictionary]:
 ACTIONS:
 - create: Create a new script file
 - read: Read script content
-- write: Write/update script content
+- write: Write/update script content and check syntax
+- validate: Compile content or an existing file without writing
 - get_info: Get script metadata (base class, methods, etc.)
 - delete: Delete a script file
 
@@ -32,7 +33,7 @@ EXAMPLES:
 				"properties": {
 					"action": {
 						"type": "string",
-						"enum": ["create", "read", "write", "get_info", "delete"],
+						"enum": ["create", "read", "write", "get_info", "delete", "validate"],
 						"description": "Script action"
 					},
 					"path": {
@@ -160,7 +161,7 @@ EXAMPLES:
 ACTIONS:
 - open: Open script in editor
 - open_at_line: Open script at specific line
-- close: Close script in editor
+- close: Request that Godot close the active script. Optional path must match it.
 - get_open_scripts: Get list of currently open scripts
 
 EXAMPLES:
@@ -210,6 +211,15 @@ func _execute_manage(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
 	var path = args.get("path", "")
 
+	if action == "validate":
+		var code: String = args.get("content", "")
+		if code.is_empty():
+			if not FileAccess.file_exists(path):
+				return _error("Script not found: " + path)
+			code = FileAccess.get_file_as_string(path)
+		var check := _validate_source(code)
+		check["path"] = path
+		return _success(check, "Script syntax OK") if check.valid else _error("Script has syntax errors", check)
 	if path.is_empty():
 		return _error("Path is required")
 
@@ -218,6 +228,9 @@ func _execute_manage(args: Dictionary) -> Dictionary:
 
 	match action:
 		"create":
+			if args.get("content", "") != "":
+				if FileAccess.file_exists(path): return _error("Script already exists")
+				return _write_script(path, args.content)
 			return _create_script(path, args.get("extends", "Node"), args.get("class_name", ""))
 		"read":
 			return _read_script(path)
@@ -330,10 +343,22 @@ func _write_script(path: String, content: String) -> Dictionary:
 	if fs:
 		fs.scan()
 
-	return _success({
-		"path": path,
-		"lines": content.split("\n").size()
-	}, "Script written: %s" % path)
+	var script := GDScript.new()
+	var validation := _validate_source(content, script)
+	var data := {"path": path, "lines": content.split("\n").size(), "validation": validation}
+	if validation.valid:
+		data["extends"] = script.get_instance_base_type()
+		data["class_name"] = script.get_global_name()
+	var result := _success(data, "Script written: %s" % path)
+	if not validation.valid:
+		result["hints"] = ["GDScript validation failed: " + validation.error]
+	return result
+
+
+func _validate_source(code: String, script := GDScript.new()) -> Dictionary:
+	script.source_code = code
+	var err := script.reload()
+	return {"valid": true} if err == OK else {"valid": false, "error": error_string(err)}
 
 
 func _get_script_info(path: String) -> Dictionary:
@@ -758,6 +783,8 @@ func _execute_open(args: Dictionary) -> Dictionary:
 			return _open_script(args.get("path", ""))
 		"open_at_line":
 			return _open_script_at_line(args.get("path", ""), args.get("line", 1))
+		"close":
+			return _close_active_script(args.get("path", ""))
 		"get_open_scripts":
 			return _get_open_scripts()
 		_:
@@ -831,3 +858,19 @@ func _get_open_scripts() -> Dictionary:
 		"count": scripts.size(),
 		"scripts": scripts
 	})
+
+func _close_active_script(path: String) -> Dictionary:
+	var editor := EditorInterface.get_script_editor()
+	var script := editor.get_current_script()
+	if not script: return _error("No script is active")
+	if path != "" and script.resource_path != path: return _error("Activate the requested script before closing it")
+	# ScriptEditor exposes no close method. Use its own File menu so Godot
+	# handles unsaved buffers and confirmation exactly as a manual close.
+	for menu in editor.find_children("*", "PopupMenu", true, false):
+		for i in menu.item_count:
+			var shortcut: Shortcut = menu.get_item_shortcut(i)
+			if shortcut and shortcut.resource_name == "Close" and not menu.is_item_disabled(i):
+				var current := script.resource_path
+				menu.id_pressed.emit(menu.get_item_id(i))
+				return _success({"path": current, "requested": true}, "Close requested. Check the editor for unsaved changes.")
+	return _error("Close is unavailable in this editor. Close the script from the Script menu.")

@@ -154,6 +154,7 @@ EXAMPLES:
 						"type": "integer",
 						"description": "Track index"
 					},
+					"key": {"type": "integer", "minimum": 0, "description": "Keyframe index for remove_key"},
 					"time": {
 						"type": "number",
 						"description": "Keyframe time"
@@ -174,18 +175,18 @@ EXAMPLES:
 			"description": """TWEEN: Create and control tweens for procedural animations.
 
 ACTIONS:
-- create: Create a tween on a node
+- create: Run an ordered sequence of property, method or callback steps on one node
 - property: Tween a property value
 - method: Tween with method calls
 - callback: Add a callback at the end
 - info: Get tween documentation and common usages
 
-EASING TYPES: LINEAR, SINE, QUAD, CUBIC, QUART, QUINT, EXPO, CIRC, ELASTIC, BACK, BOUNCE
-TRANSITION TYPES: IN, OUT, IN_OUT, OUT_IN
+TRANSITION TYPES: LINEAR, SINE, QUAD, CUBIC, QUART, QUINT, EXPO, CIRC, ELASTIC, BACK, BOUNCE
+EASING TYPES: IN, OUT, IN_OUT, OUT_IN
 
 EXAMPLES:
 - Tween position: {"action": "property", "path": "/root/Player", "property": "position", "final_value": {"x": 100, "y": 200}, "duration": 1.0}
-- Tween with easing: {"action": "property", "path": "/root/Player", "property": "position", "final_value": {"x": 100, "y": 200}, "duration": 1.0, "ease": "QUAD", "trans": "OUT"}
+- Tween with easing: {"action": "property", "path": "/root/Player", "property": "position", "final_value": {"x": 100, "y": 200}, "duration": 1.0, "ease": "OUT", "trans": "QUAD"}
 - Tween modulate: {"action": "property", "path": "/root/Sprite", "property": "modulate", "final_value": {"r": 1, "g": 0, "b": 0, "a": 1}, "duration": 0.5}""",
 			"inputSchema": {
 				"type": "object",
@@ -203,6 +204,11 @@ EXAMPLES:
 						"type": "string",
 						"description": "Property to tween"
 					},
+					"method": {"type": "string"},
+					"args": {"type": "array", "description": "Arguments bound to callback or method"},
+					"steps": {"type": "array", "minItems": 1, "items": {"type": "object"}, "description": "Each step has action property, method or callback and its arguments."},
+					"initial_value": {},
+					"delay": {"type": "number"},
 					"final_value": {
 						"description": "Final value of the tween"
 					},
@@ -212,12 +218,12 @@ EXAMPLES:
 					},
 					"ease": {
 						"type": "string",
-						"enum": ["LINEAR", "SINE", "QUAD", "CUBIC", "QUART", "QUINT", "EXPO", "CIRC", "ELASTIC", "BACK", "BOUNCE"],
+						"enum": ["IN", "OUT", "IN_OUT", "OUT_IN"],
 						"description": "Easing type"
 					},
 					"trans": {
 						"type": "string",
-						"enum": ["IN", "OUT", "IN_OUT", "OUT_IN"],
+						"enum": ["LINEAR", "SINE", "QUAD", "CUBIC", "QUART", "QUINT", "EXPO", "CIRC", "ELASTIC", "BACK", "BOUNCE"],
 						"description": "Transition type"
 					}
 				},
@@ -731,7 +737,7 @@ func _create_animation(player: AnimationPlayer, anim_name: String, length: float
 	var anim = Animation.new()
 	anim.length = length
 
-	var library = player.get_animation_library("")
+	var library = player.get_animation_library("") if player.has_animation_library("") else null
 	if not library:
 		library = AnimationLibrary.new()
 		player.add_animation_library("", library)
@@ -752,7 +758,7 @@ func _delete_animation(player: AnimationPlayer, anim_name: String) -> Dictionary
 	if not player.has_animation(anim_name):
 		return _error("Animation not found: %s" % anim_name)
 
-	var library = player.get_animation_library("")
+	var library = player.get_animation_library("") if player.has_animation_library("") else null
 	if library:
 		library.remove_animation(anim_name)
 
@@ -777,7 +783,7 @@ func _duplicate_animation(player: AnimationPlayer, anim_name: String, new_name: 
 	var anim = player.get_animation(anim_name)
 	var duplicate = anim.duplicate()
 
-	var library = player.get_animation_library("")
+	var library = player.get_animation_library("") if player.has_animation_library("") else null
 	if not library:
 		library = AnimationLibrary.new()
 		player.add_animation_library("", library)
@@ -803,7 +809,7 @@ func _rename_animation(player: AnimationPlayer, anim_name: String, new_name: Str
 	if player.has_animation(new_name):
 		return _error("Animation already exists: %s" % new_name)
 
-	var library = player.get_animation_library("")
+	var library = player.get_animation_library("") if player.has_animation_library("") else null
 	if library:
 		library.rename_animation(anim_name, new_name)
 
@@ -1202,12 +1208,56 @@ func _execute_tween(args: Dictionary) -> Dictionary:
 			return _get_tween_info()
 		"property":
 			return _tween_property(args)
-		"create", "method", "callback":
-			return _success({
-				"note": "Tweens are best created via scripts. Use 'property' action for simple tweens, or add tween code to your scripts."
-			}, "See info action for tween documentation")
+		"create":
+			return _tween_sequence(args)
+		"method", "callback":
+			return _tween_call(args, action == "method")
 		_:
 			return _error("Unknown action: %s" % action)
+
+
+func _tween_sequence(args: Dictionary) -> Dictionary:
+	var path := str(args.get("path", ""))
+	var node := _find_node_by_path(path)
+	var steps = args.get("steps", [])
+	if not node or path.is_empty(): return _error("Expected a target node")
+	if not steps is Array or steps.is_empty(): return _error("Provide at least one tween step")
+	var sequence := node.create_tween()
+	for step in steps:
+		var result: Dictionary
+		var options: Dictionary = step.duplicate() if step is Dictionary else {}
+		options.path = path
+		match options.get("action"):
+			"property": result = _tween_property(options, sequence)
+			"method", "callback": result = _tween_call(options, options.action == "method", sequence)
+			_: result = _error("Expected a property, method or callback step")
+		if not result.get("success", false):
+			sequence.kill()
+			return result
+	return _success({"path": path, "step_count": steps.size()}, "Tween sequence started")
+
+
+func _tween_call(args: Dictionary, interpolate: bool, tween: Tween = null) -> Dictionary:
+	var node := _find_node_by_path(args.get("path", ""))
+	var method := str(args.get("method", ""))
+	if not node or not node.has_method(method): return _error("Expected a target node and method")
+	var bound = args.get("args", [])
+	if not bound is Array: return _error("Expected an argument array")
+	var callback := Callable(node, method).bindv(bound)
+	var delay := maxf(args.get("delay", 0.0), 0.0)
+	if interpolate:
+		var duration := float(args.get("duration", 1.0))
+		if not args.has("initial_value") or not args.has("final_value") or duration <= 0:
+			return _error("Expected initial_value, final_value and a positive duration")
+		var start = _convert_track_value(args.initial_value)
+		var end = _convert_track_value(args.final_value)
+		if typeof(start) != typeof(end): return _error("Tween endpoints must have the same type")
+		if not tween: tween = node.create_tween()
+		tween.tween_method(callback, start, end, duration).set_delay(delay)
+	else:
+		if not tween: tween = node.create_tween()
+		tween.tween_callback(callback).set_delay(delay)
+	return _success({"method": method, "delay": delay})
 
 
 func _get_tween_info() -> Dictionary:
@@ -1232,7 +1282,7 @@ tween.tween_property($Sprite2D, "rotation", PI, 1.0)
 	})
 
 
-func _tween_property(args: Dictionary) -> Dictionary:
+func _tween_property(args: Dictionary, tween: Tween = null) -> Dictionary:
 	var path = args.get("path", "")
 	var property = args.get("property", "")
 	var final_value = args.get("final_value")
@@ -1287,29 +1337,20 @@ func _tween_property(args: Dictionary) -> Dictionary:
 			"provided_value": final_value
 		}, hints)
 
-	# Create tween
-	var tween = node.create_tween()
-	var tweener = tween.tween_property(node, property, converted_value, duration)
-
-	# Apply easing
-	var ease_type = args.get("ease", "")
-	var trans_type = args.get("trans", "")
-
-	if not ease_type.is_empty():
-		var ease_enum = _get_ease_enum(ease_type)
-		if ease_enum < 0:
-			return _error("Invalid ease type: %s" % ease_type, null, [
-				"Valid ease types: IN, OUT, IN_OUT, OUT_IN"
-			])
-		tweener.set_ease(ease_enum)
-
-	if not trans_type.is_empty():
-		var trans_enum = _get_trans_enum(trans_type)
-		if trans_enum < 0:
-			return _error("Invalid transition type: %s" % trans_type, null, [
-				"Valid transition types: LINEAR, SINE, QUAD, CUBIC, QUART, QUINT, EXPO, CIRC, ELASTIC, BACK, BOUNCE"
-			])
-		tweener.set_trans(trans_enum)
+	# Validate all options before queuing any motion.
+	var ease_type := str(args.get("ease", ""))
+	var trans_type := str(args.get("trans", ""))
+	var ease_enum := _get_ease_enum(ease_type)
+	var trans_enum := _get_trans_enum(trans_type)
+	if not ease_type.is_empty() and ease_enum < 0:
+		return _error("Invalid ease type: %s" % ease_type)
+	if not trans_type.is_empty() and trans_enum < 0:
+		return _error("Invalid transition type: %s" % trans_type)
+	if not tween: tween = node.create_tween()
+	var tweener := tween.tween_property(node, property, converted_value, duration)
+	tweener.set_delay(maxf(args.get("delay", 0.0), 0.0))
+	if ease_enum >= 0: tweener.set_ease(ease_enum)
+	if trans_enum >= 0: tweener.set_trans(trans_enum)
 
 	return _success({
 		"path": path,
@@ -1714,7 +1755,7 @@ func _remove_transition(sm: AnimationNodeStateMachine, from_state: String, to_st
 		return _error("Both 'from' and 'to' states are required")
 
 	if sm.has_transition(from_state, to_state):
-		sm.remove_transition_by_index(sm.find_transition(from_state, to_state))
+		sm.remove_transition(from_state, to_state)
 		return _success({
 			"from": from_state,
 			"to": to_state
@@ -1730,7 +1771,12 @@ func _set_start_state(sm: AnimationNodeStateMachine, state_name: String) -> Dict
 	if not sm.has_node(state_name):
 		return _error("State not found: %s" % state_name)
 
-	sm.set_graph_offset(sm.get_node_position(state_name))
+	if state_name in ["Start", "End"]: return _error("Expected a user state")
+	for i in range(sm.get_transition_count() - 1, -1, -1):
+		if sm.get_transition_from(i) == &"Start": sm.remove_transition_by_index(i)
+	var transition := AnimationNodeStateMachineTransition.new()
+	transition.advance_mode = AnimationNodeStateMachineTransition.ADVANCE_MODE_AUTO
+	sm.add_transition("Start", state_name, transition)
 
 	return _success({
 		"start_state": state_name
@@ -1744,30 +1790,27 @@ func _set_end_state(sm: AnimationNodeStateMachine, state_name: String) -> Dictio
 	if not sm.has_node(state_name):
 		return _error("State not found: %s" % state_name)
 
-	# End state is typically handled by transitions, not a specific node
-	return _success({
-		"end_state": state_name,
-		"note": "End states are defined by transitions with no outgoing connections"
-	}, "End state noted")
+	if state_name in ["Start", "End"]: return _error("Expected a user state")
+	if not sm.has_transition(state_name, "End"):
+		var transition := AnimationNodeStateMachineTransition.new()
+		transition.advance_mode = AnimationNodeStateMachineTransition.ADVANCE_MODE_AUTO
+		transition.switch_mode = AnimationNodeStateMachineTransition.SWITCH_MODE_AT_END
+		sm.add_transition(state_name, "End", transition)
+	return _success({"end_state": state_name}, "End transition added")
 
 
 func _list_states(sm: AnimationNodeStateMachine) -> Dictionary:
 	var states: Array[Dictionary] = []
 	var node_names: Array[StringName] = []
 
-	# Collect all node names from transitions
-	for i in range(sm.get_transition_count()):
-		var from_node = sm.get_transition_from(i)
-		var to_node = sm.get_transition_to(i)
-		if from_node not in node_names:
-			node_names.append(from_node)
-		if to_node not in node_names:
-			node_names.append(to_node)
+	# Disconnected states are serialized even before a transition is added.
+	for prop in sm.get_property_list():
+		var key := str(prop.name)
+		if key.begins_with("states/") and key.ends_with("/node"):
+			node_names.append(StringName(key.get_slice("/", 1)))
+	for builtin in [&"Start", &"End"]:
+		if sm.has_node(builtin) and builtin not in node_names: node_names.append(builtin)
 
-	# Check for common state names that might not have transitions
-	for common_name in ["Start", "End", "start", "end"]:
-		if sm.has_node(common_name) and common_name not in node_names:
-			node_names.append(common_name)
 
 	# Build state info for each node
 	for node_name in node_names:
@@ -1877,7 +1920,11 @@ func _execute_blend_space(args: Dictionary) -> Dictionary:
 			return _set_blend_snap(blend_space, is_2d, args.get("snap", 0.1))
 		"triangulate":
 			if is_2d:
-				return _success({"note": "Triangulation is automatic in Godot 4"})
+				if blend_space.get_blend_point_count() < 3: return _error("At least three blend points are required")
+				blend_space.auto_triangles = true
+				var count: int = blend_space.get_triangle_count()
+				if not count: return _error("Blend points do not form a triangle")
+				return _success({"triangle_count": count})
 			else:
 				return _error("Triangulate is only for 2D blend spaces")
 		_:
@@ -1923,7 +1970,9 @@ func _add_blend_point(blend_space, is_2d: bool, args: Dictionary) -> Dictionary:
 		elif position is float or position is int:
 			pos = Vector2(position, 0)
 
-		var idx = blend_space.add_blend_point(anim_node, pos)
+		var idx = blend_space.get_blend_point_count()
+		blend_space.add_blend_point(anim_node, pos)
+		if blend_space.get_blend_point_count() != idx + 1: return _error("Could not add blend point")
 		return _success({
 			"point_index": idx,
 			"animation": animation,
@@ -1936,7 +1985,9 @@ func _add_blend_point(blend_space, is_2d: bool, args: Dictionary) -> Dictionary:
 		elif position is Dictionary:
 			pos = float(position.get("x", 0))
 
-		var idx = blend_space.add_blend_point(anim_node, pos)
+		var idx = blend_space.get_blend_point_count()
+		blend_space.add_blend_point(anim_node, pos)
+		if blend_space.get_blend_point_count() != idx + 1: return _error("Could not add blend point")
 		return _success({
 			"point_index": idx,
 			"animation": animation,
@@ -2064,6 +2115,7 @@ func _execute_blend_tree(args: Dictionary) -> Dictionary:
 		"add_node":
 			return _add_blend_tree_node(blend_tree, args)
 		"remove_node":
+			tree.get_property_list() # Ensure AnimationTree has indexed recently added graph nodes.
 			return _remove_blend_tree_node(blend_tree, args.get("name", ""))
 		"connect":
 			return _connect_blend_tree_nodes(blend_tree, args)

@@ -1,0 +1,511 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru\n"
+
+msgid "tab_server"
+msgstr "Сервер"
+
+msgid "tab_tools"
+msgstr "Управление инструментами"
+
+msgid "tab_config"
+msgstr "Быстрая настройка"
+
+msgid "lbl_port"
+msgstr "Порт: "
+
+msgid "port_fallback_notice"
+msgstr "Порт %d занят — выполнен переход на %d"
+
+msgid "chk_autostart"
+msgstr "Автозапуск"
+
+msgid "btn_start"
+msgstr "Запустить сервер"
+
+msgid "btn_stop"
+msgstr "Остановить сервер"
+
+msgid "btn_copy"
+msgstr "Копировать"
+
+msgid "running"
+msgstr "Запущено"
+
+msgid "stopped"
+msgstr "Остановлено"
+
+msgid "tools_title"
+msgstr "Доступные инструменты"
+
+msgid "btn_copy_json"
+msgstr "Копировать конфигурацию JSON"
+
+msgid "copied"
+msgstr "Скопировано ✓"
+
+msgid "btn_open_loc"
+msgstr "Открыть папку"
+
+msgid "cli_title"
+msgstr "Команды CLI"
+
+msgid "btn_auto_config"
+msgstr "Автонастройка"
+
+msgid "btn_delete"
+msgstr "Удалить"
+
+msgid "status_configured"
+msgstr "Настроено"
+
+msgid "status_not_configured"
+msgstr "Не настроено"
+
+msgid "config_failed"
+msgstr "Ошибка настройки"
+
+msgid "cat_node"
+msgstr "Узлы"
+
+msgid "catdesc_node"
+msgstr "Создание, запрос, преобразование и связывание узлов сцены"
+
+msgid "cat_scene"
+msgstr "Сцены"
+
+msgid "catdesc_scene"
+msgstr "Открытие, сохранение, создание сцен и запрос дерева"
+
+msgid "cat_editor"
+msgstr "Редактор"
+
+msgid "catdesc_editor"
+msgstr "Управление редактором: запуск, предпросмотр, сведения о версии"
+
+msgid "cat_project"
+msgstr "Проект"
+
+msgid "catdesc_project"
+msgstr "Настройки проекта, карты ввода и версия"
+
+msgid "cat_filesystem"
+msgstr "Файловая система"
+
+msgid "catdesc_filesystem"
+msgstr "Чтение, запись, копирование и перемещение файлов проекта"
+
+msgid "cat_resource"
+msgstr "Ресурсы"
+
+msgid "catdesc_resource"
+msgstr "Запрос, создание и просмотр ресурсов"
+
+msgid "cat_animation"
+msgstr "Анимация"
+
+msgid "catdesc_animation"
+msgstr "Создание и редактирование анимаций и AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "Конструктор"
+
+msgid "catdesc_builder"
+msgstr "Построение иерархий узлов из дерева JSON"
+
+msgid "cat_composite"
+msgstr "Композит"
+
+msgid "catdesc_composite"
+msgstr "Высокоуровневые составные и пакетные операции"
+
+msgid "cat_debug"
+msgstr "Отладка"
+
+msgid "catdesc_debug"
+msgstr "Вывод журналов и отладочной информации"
+
+msgid "cat_knowledge"
+msgstr "Знания"
+
+msgid "catdesc_knowledge"
+msgstr "Запрос встроенной базы знаний и руководств"
+
+msgid "cat_validate"
+msgstr "Проверка"
+
+msgid "catdesc_validate"
+msgstr "Проверка сцен и контроль компоновки"
+
+msgid "cat_script"
+msgstr "Скрипт"
+
+msgid "catdesc_script"
+msgstr "Создание, редактирование и прикрепление скриптов"
+
+msgid "tooldetail_builder_tree"
+msgstr "Передайте дерево JSON, описывающее узлы, свойства, переопределения темы, привязки, группы, сигналы и скрипты.\nВсё построение является одним шагом отмены."
+
+msgid "tooldetail_knowledge_get"
+msgstr "Темы: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nФильтры:\n- class:  Ограничить одним именем класса (напр. \"Button\", \"Tree\")\n- search: Фильтр по подстроке в именах/ключах\n\nПримеры:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "Шесть категорий проверок (по умолчанию выполняются все):\n- missing_scripts        У узла есть ссылка на скрипт, но файл не существует\n- broken_node_paths      Свойство типа NodePath указывает на несуществующий узел\n- dangling_signals       Постоянные подключения сигналов к освобождённым/отсутствующим целям\n- off_viewport           Узлы Control, прямоугольник которых полностью вне области просмотра\n- container_anchor_misuse Дочерний элемент Container имеет нестандартные привязки (будут проигнорированы)\n- anti_patterns          Распространённые ошибки Godot 4\n\nФильтрация через:\n- root_path:    Поддерево для проверки (по умолчанию: корень сцены)\n- checks:       Массив имён категорий (по умолчанию: all)\n- severity_min: Скрывать результаты ниже info|warning|error (по умолчанию: info)"
+
+msgid "config_failed_detail"
+msgstr "Ошибка настройки: файл конфигурации не найден. Возможно, {0} изменил путь установки."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "debug_log"
+msgstr "Журнал отладки"
+
+msgid "tools_enabled"
+msgstr "Инструменты: %d/%d включено"
+
+msgid "btn_expand_all"
+msgstr "Развернуть все"
+
+msgid "btn_collapse_all"
+msgstr "Свернуть все"
+
+msgid "btn_select_all"
+msgstr "Выбрать все"
+
+msgid "btn_deselect_all"
+msgstr "Снять все"
+
+msgid "cat_material"
+msgstr "Материал"
+
+msgid "cat_shader"
+msgstr "Шейдер"
+
+msgid "cat_lighting"
+msgstr "Освещение"
+
+msgid "cat_particles"
+msgstr "Частицы"
+
+msgid "cat_tilemap"
+msgstr "Тайлмап"
+
+msgid "cat_geometry"
+msgstr "Геометрия"
+
+msgid "cat_physics"
+msgstr "Физика"
+
+msgid "cat_navigation"
+msgstr "Навигация"
+
+msgid "cat_audio"
+msgstr "Аудио"
+
+msgid "cat_ui"
+msgstr "Интерфейс"
+
+msgid "tooldetail_scene_management"
+msgstr "Открытие, сохранение, создание и управление сценами"
+
+msgid "tooldetail_scene_hierarchy"
+msgstr "Получение структуры дерева сцены и выбора узлов"
+
+msgid "tooldetail_scene_run"
+msgstr "Запуск и тестирование сцен в редакторе"
+
+msgid "tooldetail_node_query"
+msgstr "Поиск и проверка узлов по имени, типу или шаблону"
+
+msgid "tooldetail_node_lifecycle"
+msgstr "Создание, удаление, дублирование и инстанцирование узлов"
+
+msgid "tooldetail_node_transform"
+msgstr "Изменение позиции, вращения и масштаба"
+
+msgid "tooldetail_node_property"
+msgstr "Получение и установка любых свойств узла"
+
+msgid "tooldetail_node_hierarchy"
+msgstr "Управление родительско-дочерними отношениями и порядком"
+
+msgid "tooldetail_node_signal"
+msgstr "Подключение, отключение и отправка сигналов"
+
+msgid "tooldetail_node_group"
+msgstr "Добавление, удаление и поиск групп узлов"
+
+msgid "tooldetail_node_process"
+msgstr "Управление режимами обработки узлов"
+
+msgid "tooldetail_node_metadata"
+msgstr "Получение и установка метаданных узла"
+
+msgid "tooldetail_node_call"
+msgstr "Динамический вызов методов узлов"
+
+msgid "tooldetail_node_visibility"
+msgstr "Управление видимостью и слоями узлов"
+
+msgid "tooldetail_node_physics"
+msgstr "Настройка свойств физики"
+
+msgid "tooldetail_resource_query"
+msgstr "Поиск и проверка ресурсов"
+
+msgid "tooldetail_resource_manage"
+msgstr "Загрузка, сохранение и дублирование ресурсов"
+
+msgid "tooldetail_resource_texture"
+msgstr "Управление текстурными ресурсами"
+
+msgid "tooldetail_project_info"
+msgstr "Получение информации о проекте и путях"
+
+msgid "tooldetail_project_settings"
+msgstr "Чтение и изменение настроек проекта"
+
+msgid "tooldetail_project_input"
+msgstr "Управление сопоставлением действий ввода"
+
+msgid "tooldetail_project_autoload"
+msgstr "Управление автозагружаемыми синглтонами"
+
+msgid "tooldetail_script_manage"
+msgstr "Создание, чтение и изменение скриптов"
+
+msgid "tooldetail_script_attach"
+msgstr "Прикрепление или открепление скриптов от узлов"
+
+msgid "tooldetail_script_edit"
+msgstr "Добавление функций, переменных и сигналов"
+
+msgid "tooldetail_script_open"
+msgstr "Открытие скриптов в редакторе"
+
+msgid "tooldetail_editor_status"
+msgstr "Получение состояния редактора и информации о сцене"
+
+msgid "tooldetail_editor_settings"
+msgstr "Чтение и изменение настроек редактора"
+
+msgid "tooldetail_editor_undo_redo"
+msgstr "Управление операциями отмены/повтора"
+
+msgid "tooldetail_editor_notification"
+msgstr "Отображение уведомлений и диалогов редактора"
+
+msgid "tooldetail_editor_inspector"
+msgstr "Управление панелью инспектора"
+
+msgid "tooldetail_editor_filesystem"
+msgstr "Взаимодействие с панелью файловой системы"
+
+msgid "tooldetail_editor_plugin"
+msgstr "Поиск и управление плагинами редактора"
+
+msgid "tooldetail_debug_log"
+msgstr "Вывод отладочных сообщений и ошибок"
+
+msgid "tooldetail_debug_performance"
+msgstr "Мониторинг показателей производительности"
+
+msgid "tooldetail_debug_profiler"
+msgstr "Профилирование выполнения кода"
+
+msgid "tooldetail_debug_class_db"
+msgstr "Запрос базы данных классов Godot"
+
+msgid "tooldetail_filesystem_directory"
+msgstr "Создание, удаление и список каталогов"
+
+msgid "tooldetail_filesystem_file"
+msgstr "Чтение, запись и управление файлами"
+
+msgid "tooldetail_filesystem_json"
+msgstr "Чтение и запись JSON-файлов"
+
+msgid "tooldetail_filesystem_search"
+msgstr "Поиск файлов по шаблону"
+
+msgid "tooldetail_animation_player"
+msgstr "Управление узлами AnimationPlayer"
+
+msgid "tooldetail_animation_animation"
+msgstr "Создание и изменение анимаций"
+
+msgid "tooldetail_animation_track"
+msgstr "Добавление и редактирование треков анимации"
+
+msgid "tooldetail_animation_tween"
+msgstr "Создание и управление твинами"
+
+msgid "tooldetail_animation_animation_tree"
+msgstr "Настройка и конфигурация деревьев анимации"
+
+msgid "tooldetail_animation_state_machine"
+msgstr "Управление машинами состояний анимации"
+
+msgid "tooldetail_animation_blend_space"
+msgstr "Настройка пространств смешивания"
+
+msgid "tooldetail_animation_blend_tree"
+msgstr "Настройка узлов дерева смешивания"
+
+msgid "tooldetail_material_material"
+msgstr "Создание и изменение материалов"
+
+msgid "tooldetail_material_mesh"
+msgstr "Управление ресурсами мешей"
+
+msgid "tooldetail_shader_apply"
+msgstr "Применение шейдеров к материалам"
+
+msgid "tooldetail_lighting_light"
+msgstr "Создание и настройка источников света"
+
+msgid "tooldetail_lighting_environment"
+msgstr "Настройка мирового окружения"
+
+msgid "tooldetail_lighting_sky"
+msgstr "Настройка неба и атмосферы"
+
+msgid "tooldetail_particles_material"
+msgstr "Настройка материалов частиц"
+
+msgid "tooldetail_tilemap_tileset"
+msgstr "Создание и редактирование наборов тайлов"
+
+msgid "tooldetail_geometry_csg"
+msgstr "Создание CSG конструктивной твёрдотельной геометрии"
+
+msgid "tooldetail_geometry_gridmap"
+msgstr "Редактирование 3D-сеточных карт"
+
+msgid "tooldetail_geometry_multimesh"
+msgstr "Настройка экземпляров мультимешей"
+
+msgid "tooldetail_physics_physics_body"
+msgstr "Создание и настройка физических тел"
+
+msgid "tooldetail_physics_collision_shape"
+msgstr "Добавление и изменение форм столкновений"
+
+msgid "tooldetail_physics_physics_joint"
+msgstr "Создание физических соединений и ограничений"
+
+msgid "tooldetail_physics_physics_query"
+msgstr "Выполнение физических запросов и рейкастов"
+
+msgid "tooldetail_navigation_manage"
+msgstr "Настройка навигационных мешей и агентов"
+
+msgid "tooldetail_audio_bus"
+msgstr "Управление аудиошинами и эффектами"
+
+msgid "tooldetail_audio_player"
+msgstr "Управление воспроизведением аудио"
+
+msgid "tooldetail_ui_theme"
+msgstr "Создание и изменение тем UI"
+
+msgid "tooldetail_ui_control"
+msgstr "Настройка узлов управления"
+
+msgid "studio_title"
+msgstr "Новый облик лобби с ИИ"
+
+msgid "studio_summary"
+msgstr "Сохраните расположение кнопок и перерисуйте фон и значки для Godot."
+
+msgid "studio_action"
+msgstr "Открыть Studio"
+
+msgid "open_studio"
+msgstr "Открыть vberAI"
+
+msgid "settings_title"
+msgstr "Настройки сервера"
+
+msgid "search_tools"
+msgstr "Поиск инструментов"
+
+msgid "no_results"
+msgstr "Ничего не найдено"
+
+msgid "clients"
+msgstr "Быстрая настройка клиентов MCP"
+
+msgid "manual_config"
+msgstr "Ручная настройка (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "Запуск игры"
+
+msgid "cat_runtime"
+msgstr "Во время игры"
+
+msgid "cat_refactor"
+msgstr "Рефакторинг"
+
+msgid "cat_qa"
+msgstr "Проверки"
+
+msgid "cat_help"
+msgstr "Справка"
+
+msgid "tab_contact"
+msgstr "Связаться"
+
+msgid "contact_title"
+msgstr "Давайте учиться друг у друга"
+
+msgid "contact_note"
+msgstr "Отсканируйте код в WeChat или напишите мне по электронной почте. Расскажите, как вы используете ИИ в Godot."
+
+msgid "contact_qr"
+msgstr "QR-код WeChat"
+
+msgid "startup_help"
+msgstr "Запускать MCP при открытии проекта"
+
+msgid "connections"
+msgstr "Подключения"
+
+msgid "save_settings"
+msgstr "Сохранить"
+
+msgid "client_note"
+msgstr "Нажмите для автоматического изменения файлов конфигурации (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "Автонастройка (IDE + Codex CLI)"
+
+msgid "server_address"
+msgstr "Адрес сервера"
+
+msgid "server_name"
+msgstr "Имя сервера"
+
+msgid "debug_help"
+msgstr "Записывать только ID и время обработки запросов"
+
+msgid "short_server"
+msgstr "Сервер"
+
+msgid "short_tools"
+msgstr "Средства"
+
+msgid "short_config"
+msgstr "Связь"
+
+msgid "short_contact"
+msgstr "Контакт"
+
+msgid "short_start"
+msgstr "Запустить"
+
+msgid "short_stop"
+msgstr "Остановить"

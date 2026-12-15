@@ -20,7 +20,6 @@ const AnimationTools = preload("res://addons/godot_mcp/tools/animation_tools.gd"
 const MaterialTools = preload("res://addons/godot_mcp/tools/material_tools.gd")
 const ShaderTools = preload("res://addons/godot_mcp/tools/shader_tools.gd")
 const LightingTools = preload("res://addons/godot_mcp/tools/lighting_tools.gd")
-const ParticleTools = preload("res://addons/godot_mcp/tools/particle_tools.gd")
 
 # Tool imports - 2D
 const TilemapTools = preload("res://addons/godot_mcp/tools/tilemap_tools.gd")
@@ -33,8 +32,52 @@ const AudioTools = preload("res://addons/godot_mcp/tools/audio_tools.gd")
 
 # Tool imports - Utilities
 const UITools = preload("res://addons/godot_mcp/tools/ui_tools.gd")
-const SignalTools = preload("res://addons/godot_mcp/tools/signal_tools.gd")
-const GroupTools = preload("res://addons/godot_mcp/tools/group_tools.gd")
+
+const AutoSave = preload("res://addons/godot_mcp/core/auto_save.gd")
+const Transport = preload("res://addons/godot_mcp/core/http_transport.gd")
+const Meta = preload("res://addons/godot_mcp/core/initialize_meta.gd")
+const Context = preload("res://addons/godot_mcp/core/request_context.gd")
+const Binding = preload("res://addons/godot_mcp/core/project_binding.gd")
+const Response = preload("res://addons/godot_mcp/core/response_builder.gd")
+const BuilderTools = preload("res://addons/godot_mcp/tools/builder_tools.gd")
+const CompositeTools = preload("res://addons/godot_mcp/tools/composite_tools.gd")
+const ValidateTools = preload("res://addons/godot_mcp/tools/validate_tools.gd")
+const KnowledgeTools = preload("res://addons/godot_mcp/tools/knowledge_tools.gd")
+const ParticlesTools = preload("res://addons/godot_mcp/tools/particles_tools.gd")
+const RefactorTools = preload("res://addons/godot_mcp/tools/refactor_tools.gd")
+const QaTools = preload("res://addons/godot_mcp/tools/qa_tools.gd")
+const GameTools = preload("res://addons/godot_mcp/tools/game_tools.gd")
+const RuntimeTools = preload("res://addons/godot_mcp/tools/runtime_tools.gd")
+const HelpTools = preload("res://addons/godot_mcp/tools/help_tools.gd")
+const SERVER_NAME := "godot-mcp-server"
+const MCP_VERSION := "2024-11-05"
+const SCENE_MUTATIONS := {
+	"node_lifecycle": ["create", "delete", "duplicate", "instantiate", "replace"],
+	"node_transform": ["set_position", "set_rotation", "set_rotation_degrees", "set_scale", "set_transform", "move", "rotate", "look_at", "reset"],
+	"node_property": ["set", "reset"], "node_hierarchy": ["reparent", "reorder", "move_up", "move_down", "move_to_front", "move_to_back"],
+	"node_signal": ["connect", "disconnect", "disconnect_all"], "node_group": ["add", "remove"],
+	"resource_texture": ["assign_to_node"], "script_attach": ["attach", "detach", "create_and_attach"],
+	"audio_player": ["create", "set_stream", "configure"], "shader_apply": ["apply", "set_param", "apply_preset"],
+	"particles_manage": ["create", "set_preset", "configure"], "tilemap_tileset": ["create_atlas", "add_tile"],
+	"tilemap_cells": ["set_cell", "set_cells", "erase", "clear", "fill_rect"],
+	"navigation_manage": ["create_region", "create_agent", "set_rect_polygon", "configure", "bake"],
+	"refactor_batch": ["set_property"]
+}
+const RESOURCES := {
+	"godot://scene/current": ["Current scene tree", "scene_hierarchy", "get_tree"],
+	"godot://project/info": ["Project info", "project_info", "get_info"],
+	"godot://editor/selection": ["Editor selection", "scene_hierarchy", "get_selected"],
+	"godot://scripts/open": ["Open scripts", "script_open", "get_open_scripts"],
+	"godot://game/output": ["Game output", "game_run", "get_output"]
+}
+const PROMPTS := {
+	"debug_runtime": ["Debug the running game", "Launch game_run play with bridge:true. Inspect game_run get_errors and the live tree via runtime_inspect. Read and fix affected scripts, check runtime_capture screenshot, then game_run stop."],
+	"build_ui_screen": ["Build a UI screen", "Check knowledge_get for layout and theme rules. Use composite_ui for standard components or builder_tree for a custom screen in one undo step. Run validate_scene before saving."],
+	"validate_before_run": ["Check the project before playing", "Use script_manage validate on modified scripts. Run validate_scene for missing scripts, paths, signals and layout issues. After fixing the findings, run game_run play and inspect get_errors."]
+}
+const OUTPUT := {"type": "object", "required": ["success"], "properties": {
+	"success": {"type": "boolean"}, "data": {}, "message": {"type": "string"}, "error": {"type": "string"},
+	"hints": {"type": "array"}, "suggestions": {"type": "array"}, "context": {"type": "object"}}}
 
 signal server_started
 signal server_stopped
@@ -42,507 +85,267 @@ signal client_connected
 signal client_disconnected
 signal request_received(method: String, params: Dictionary)
 
-var _tcp_server: TCPServer
-var _port: int = 3000
-var _host: String = "127.0.0.1"
-var _running: bool = false
-var _debug_mode: bool = false
-var _clients: Array[StreamPeerTCP] = []
-var _pending_data: Dictionary = {}  # client -> accumulated data
-
-# Tool instances
-var _tools: Dictionary = {}
-var _tool_definitions: Array[Dictionary] = []
-var _disabled_tools: Array = []  # List of disabled tool names
-
-# MCP Protocol info
-const MCP_VERSION = "2024-11-05"
-const SERVER_NAME = "godot-mcp-server"
-const SERVER_VERSION = "1.0.0"
+var _http := Transport.new()
+var _pumping := false
+var _port := 2000
+var _active_port := 0
+var _debug_mode := false
+var _version: String
+var _tools := {}
+var _catalog := {}
+var _categories := {}
+var _disabled_tools: Array = []
 
 
-func _ready() -> void:
-	_tcp_server = TCPServer.new()
+func _init() -> void:
+	var config := ConfigFile.new()
+	config.load("res://addons/godot_mcp/plugin.cfg")
+	_version = config.get_value("plugin", "version")
+	add_child(_http)
+	_http.request_ready.connect(_route)
+	_http.client_connected.connect(client_connected.emit)
+	_http.client_disconnected.connect(client_disconnected.emit)
 	_register_tools()
 
 
-func _process(_delta: float) -> void:
-	if not _running:
-		return
-
-	# Accept new connections
-	if _tcp_server.is_connection_available():
-		var client = _tcp_server.take_connection()
-		if client:
-			_clients.append(client)
-			_pending_data[client] = ""
-			print("[MCP] Client connected (total: %d)" % _clients.size())
-			client_connected.emit()
-
-	# Process existing clients
-	var clients_to_remove: Array[StreamPeerTCP] = []
-	for client in _clients:
-		client.poll()
-		var status = client.get_status()
-
-		if status == StreamPeerTCP.STATUS_CONNECTED:
-			var available = client.get_available_bytes()
-			if available > 0:
-				var data = client.get_data(available)
-				if data[0] == OK:
-					var request_str = data[1].get_string_from_utf8()
-					_pending_data[client] += request_str
-					print("[MCP] Received %d bytes, total pending: %d" % [available, _pending_data[client].length()])
-					_process_http_request(client)
-				else:
-					print("[MCP] Error receiving data: %s" % data[0])
-		elif status == StreamPeerTCP.STATUS_ERROR or status == StreamPeerTCP.STATUS_NONE:
-			clients_to_remove.append(client)
-			print("[MCP] Client status changed: %s" % status)
-
-	# Remove disconnected clients
-	for client in clients_to_remove:
-		_clients.erase(client)
-		_pending_data.erase(client)
-		if _debug_mode:
-			print("[MCP] Client disconnected")
-		client_disconnected.emit()
-
-
-func initialize(port: int, host: String, debug: bool) -> void:
-	_port = port
-	_host = host
-	_debug_mode = debug
-
-
-func start() -> bool:
-	if _running:
-		return true
-
-	var error = _tcp_server.listen(_port, _host)
-	if error != OK:
-		push_error("[MCP] Failed to start server on port %d: %s" % [_port, error_string(error)])
-		return false
-
-	_running = true
-	print("[MCP] Server started on http://%s:%d/mcp" % [_host, _port])
-	server_started.emit()
-	return true
-
-
-func stop() -> void:
-	if not _running:
-		return
-
-	# Disconnect all clients
-	for client in _clients:
-		client.disconnect_from_host()
-	_clients.clear()
-	_pending_data.clear()
-
-	_tcp_server.stop()
-	_running = false
-	print("[MCP] Server stopped")
-	server_stopped.emit()
-
-
-func is_running() -> bool:
-	return _running
+func initialize(port: int, _host: String, debug: bool) -> void:
+	set_port(port)
+	set_debug_mode(debug)
 
 
 func set_port(port: int) -> void:
-	_port = port
+	_port = clampi(port, 1024, 65535)
+
+
+func get_port() -> int:
+	return _port
+
+
+func get_active_port() -> int:
+	return _active_port if is_running() else _port
+
+
+func get_port_fallback() -> Dictionary:
+	return {} if get_active_port() == _port else {"requested": _port, "actual": _active_port}
 
 
 func set_debug_mode(debug: bool) -> void:
 	_debug_mode = debug
 
 
+func start() -> bool:
+	if is_running(): return true
+	_active_port = _http.listen(_port)
+	if not _active_port: return false
+	Binding.bind()
+	print("[vberAI · Godot MCP] http://127.0.0.1:%d/mcp" % _active_port)
+	server_started.emit()
+	return true
+
+
+func is_running() -> bool:
+	return _http.listener.is_listening()
+
+
+func stop() -> void:
+	_tools.game.stop_game()
+	if not is_running(): return
+	_http.stop()
+	Binding.unbind()
+	server_stopped.emit()
+
+
+func _exit_tree() -> void:
+	stop()
+
+
+func _process(_delta: float) -> void:
+	if _pumping or AutoSave.saving or not is_running(): return
+	_pumping = true
+	_http.pump()
+	_pumping = false
+
+
+func pump() -> void:
+	_process(0.0)
+
+
 func get_connection_count() -> int:
-	return _clients.size()
+	return _http.clients.size()
+
+
+func get_tool_count() -> int:
+	return _catalog.size()
 
 
 func set_disabled_tools(disabled: Array) -> void:
-	_disabled_tools = disabled
+	_disabled_tools.clear()
+	for key in disabled:
+		if key is String and key in _catalog and key not in _disabled_tools: _disabled_tools.append(key)
+	_tools.help.catalog = get_enabled_tools()
+	_http.notify("notifications/tools/list_changed")
 
 
 func get_disabled_tools() -> Array:
-	return _disabled_tools
+	return _disabled_tools.duplicate()
 
 
-func is_tool_enabled(tool_name: String) -> bool:
-	return not (tool_name in _disabled_tools)
+func is_tool_enabled(key: String) -> bool:
+	return _catalog.has(key) and key not in _disabled_tools
+
+
+func get_enabled_tools() -> Array:
+	return _catalog.values().filter(func(entry): return is_tool_enabled(entry.name))
 
 
 func get_tools_by_category() -> Dictionary:
-	"""Returns tools organized by category for UI display"""
-	var result: Dictionary = {}
-
-	for category in _tools:
-		var executor = _tools[category]
-		var tools = executor.get_tools()
-		result[category] = tools
-
-	return result
-
-
-func get_enabled_tools() -> Array[Dictionary]:
-	"""Returns only enabled tool definitions"""
-	var enabled: Array[Dictionary] = []
-
-	for tool_def in _tool_definitions:
-		if is_tool_enabled(tool_def["name"]):
-			enabled.append(tool_def)
-
-	return enabled
+	return _categories.duplicate(true)
 
 
 func _register_tools() -> void:
-	# Register all tool executors - Core
-	_tools["scene"] = SceneTools.new()
-	_tools["node"] = NodeTools.new()
-	_tools["resource"] = ResourceTools.new()
-	_tools["project"] = ProjectTools.new()
-	_tools["script"] = ScriptTools.new()
-	_tools["editor"] = EditorTools.new()
-	_tools["debug"] = DebugTools.new()
-	_tools["filesystem"] = FileSystemTools.new()
-	_tools["animation"] = AnimationTools.new()
-
-	# Register all tool executors - Visual
-	_tools["material"] = MaterialTools.new()
-	_tools["shader"] = ShaderTools.new()
-	_tools["lighting"] = LightingTools.new()
-	_tools["particle"] = ParticleTools.new()
-
-	# Register all tool executors - 2D
-	_tools["tilemap"] = TilemapTools.new()
-	_tools["geometry"] = GeometryTools.new()
-
-	# Register all tool executors - Gameplay
-	_tools["physics"] = PhysicsTools.new()
-	_tools["navigation"] = NavigationTools.new()
-	_tools["audio"] = AudioTools.new()
-
-	# Register all tool executors - Utilities
-	_tools["ui"] = UITools.new()
-	_tools["signal"] = SignalTools.new()
-	_tools["group"] = GroupTools.new()
-
-	# Collect all tool definitions
-	_tool_definitions.clear()
+	var game = _tools.get("game")
+	if not game: game = GameTools.new()
+	_tools = {
+		"scene": SceneTools.new(), "node": NodeTools.new(), "resource": ResourceTools.new(),
+		"project": ProjectTools.new(), "script": ScriptTools.new(), "editor": EditorTools.new(),
+		"debug": DebugTools.new(), "filesystem": FileSystemTools.new(), "animation": AnimationTools.new(),
+		"material": MaterialTools.new(), "shader": ShaderTools.new(), "lighting": LightingTools.new(),
+		"tilemap": TilemapTools.new(), "geometry": GeometryTools.new(),
+		"physics": PhysicsTools.new(), "navigation": NavigationTools.new(), "audio": AudioTools.new(),
+		"ui": UITools.new(),
+		"builder": BuilderTools.new(), "composite": CompositeTools.new(), "validate": ValidateTools.new(),
+		"knowledge": KnowledgeTools.new(), "particles": ParticlesTools.new(), "refactor": RefactorTools.new(),
+		"qa": QaTools.new(), "game": game, "runtime": RuntimeTools.new(game), "help": HelpTools.new()
+	}
+	_catalog.clear()
+	_categories.clear()
 	for category in _tools:
-		var executor = _tools[category]
-		var tools = executor.get_tools()
-		for tool_def in tools:
-			tool_def["name"] = "%s_%s" % [category, tool_def["name"]]
-			_tool_definitions.append(tool_def)
-
-	if _debug_mode:
-		print("[MCP] Registered %d tools" % _tool_definitions.size())
-
-
-func _process_http_request(client: StreamPeerTCP) -> void:
-	var data = _pending_data.get(client, "")
-	if data.is_empty():
-		return
-
-	# Check for complete HTTP request (headers end with \r\n\r\n)
-	var header_end = data.find("\r\n\r\n")
-	if header_end == -1:
-		if _debug_mode and data.length() > 0:
-			print("[MCP] Waiting for headers... current data length: %d" % data.length())
-		return
-
-	# Parse HTTP headers
-	var header_section = data.substr(0, header_end)
-	var headers = _parse_http_headers(header_section)
-
-	if headers.is_empty():
-		_pending_data[client] = ""
-		return
-
-	# Get content length - support chunked encoding
-	var content_length = 0
-	var is_chunked = false
-
-	if headers.has("content-length"):
-		content_length = int(headers["content-length"])
-	elif headers.has("transfer-encoding") and headers["transfer-encoding"].to_lower().contains("chunked"):
-		is_chunked = true
-
-	# Check if we have complete body
-	var body_start = header_end + 4
-	var body = data.substr(body_start)
-
-	# IMPORTANT: Content-Length is in bytes, not characters!
-	# For UTF-8 strings with multi-byte chars (emojis, Chinese, etc.), we must compare byte sizes
-	var body_bytes = body.to_utf8_buffer()
-	var body_byte_size = body_bytes.size()
-
-	print("[MCP] Request headers: method=%s, content_length=%d, body_bytes=%d, chunked=%s" % [headers.get("method", "?"), content_length, body_byte_size, is_chunked])
-
-	# Handle chunked encoding
-	if is_chunked:
-		var decoded_body = _decode_chunked_body(body)
-		if decoded_body == null:
-			print("[MCP] Waiting for chunked body...")
-			return  # Wait for more data
-		body = decoded_body
-		content_length = body.to_utf8_buffer().size()
-	elif body_byte_size < content_length:
-		print("[MCP] Waiting for body... need %d bytes, have %d bytes" % [content_length, body_byte_size])
-		return  # Wait for more data
-
-	# Extract the complete request body (by bytes, then convert back to string)
-	var request_body: String
-	if is_chunked:
-		request_body = body
-		_pending_data[client] = ""
-	else:
-		# Extract exactly content_length bytes and convert to string
-		var request_bytes = body_bytes.slice(0, content_length)
-		request_body = request_bytes.get_string_from_utf8()
-		# Remove processed data (also by bytes)
-		if body_byte_size > content_length:
-			var remaining_bytes = body_bytes.slice(content_length)
-			_pending_data[client] = remaining_bytes.get_string_from_utf8()
-		else:
-			_pending_data[client] = ""
-
-	# Route request
-	var method = headers.get("method", "GET")
-	var path = headers.get("path", "/")
-
-	print("[MCP] Processing: %s %s (body length: %d)" % [method, path, request_body.length()])
-
-	var response: Dictionary
-
-	if method == "POST" and path == "/mcp":
-		print("[MCP] Handling MCP request...")
-		response = _handle_mcp_request(request_body)
-		print("[MCP] MCP response ready")
-	elif method == "GET" and path == "/health":
-		response = _create_health_response()
-	elif method == "GET" and path == "/api/tools":
-		response = _create_tools_list_response()
-	elif method == "OPTIONS":
-		response = _create_cors_response()
-	else:
-		response = {"error": "Not found", "status": 404}
-
-	print("[MCP] Sending response...")
-	_send_http_response(client, response)
-	print("[MCP] Response sent")
+		_categories[category] = _tools[category].get_tools()
+		for definition in _categories[category]:
+			var tool: Dictionary = definition.duplicate(true)
+			var key: String = category + "_" + tool.name
+			assert(not _catalog.has(key), "Duplicate tool: " + key)
+			tool.annotations = {"title": category + ": " + tool.name, "openWorldHint": false}
+			if category in ["help", "knowledge", "validate", "qa"] or key in ["refactor_deps", "runtime_inspect"]:
+				tool.annotations.readOnlyHint = true
+			tool.name = key
+			tool.outputSchema = OUTPUT
+			_catalog[key] = tool
+	set_disabled_tools(_disabled_tools)
 
 
-func _decode_chunked_body(data: String):
-	# Decode chunked transfer encoding
-	# Returns null if more data is needed, or the decoded body string
-	var result = ""
-	var pos = 0
-
-	while pos < data.length():
-		# Find chunk size line end
-		var line_end = data.find("\r\n", pos)
-		if line_end == -1:
-			return null  # Need more data
-
-		# Parse chunk size (hex)
-		var size_str = data.substr(pos, line_end - pos).strip_edges()
-		# Remove any chunk extensions
-		var semicolon = size_str.find(";")
-		if semicolon != -1:
-			size_str = size_str.substr(0, semicolon)
-
-		var chunk_size = size_str.hex_to_int()
-
-		if chunk_size == 0:
-			# Last chunk - check for trailer and final CRLF
-			return result
-
-		# Check if we have the full chunk
-		var chunk_start = line_end + 2
-		var chunk_end = chunk_start + chunk_size
-
-		if chunk_end + 2 > data.length():
-			return null  # Need more data
-
-		# Extract chunk data
-		result += data.substr(chunk_start, chunk_size)
-		pos = chunk_end + 2  # Skip chunk data and trailing CRLF
-
-	return null  # Need more data
+func _route(peer: StreamPeerTCP, method: String, target: String, body: String, _headers: Dictionary) -> void:
+	var path := target.get_slice("?", 0)
+	match method + " " + path:
+		"GET /health":
+			_http.respond(peer, {"status": "ok", "server": SERVER_NAME, "version": _version,
+				"running": is_running(), "host": "127.0.0.1", "port": get_active_port(),
+				"connections": get_connection_count(), "tools_count": get_enabled_tools().size()})
+		"GET /api/tools":
+			_http.respond(peer, {"tools": get_enabled_tools()})
+		"POST /reload":
+			_register_tools()
+			_http.respond(peer, {"status": "ok", "reloaded_at": Time.get_datetime_string_from_system(), "tools_count": get_enabled_tools().size()})
+		"POST /mcp":
+			var ctx := Context.new()
+			var response = await _handle_mcp_request(body, ctx)
+			if _debug_mode:
+				print("[Godot MCP] %s · %d ms" % [ctx.request_id, Time.get_ticks_msec() - ctx.started_at_ms])
+			_http.respond(peer, response, 202 if response == null else 200)
+		_:
+			_http.respond(peer, {"error": "Not found"}, 404)
 
 
-func _close_client(client: StreamPeerTCP) -> void:
-	if client in _clients:
-		client.disconnect_from_host()
-		_clients.erase(client)
-		_pending_data.erase(client)
-		if _debug_mode:
-			print("[MCP] Client connection closed")
-
-
-func _parse_http_headers(header_section: String) -> Dictionary:
-	var result: Dictionary = {}
-	var lines = header_section.split("\r\n")
-
-	if lines.size() == 0:
-		return result
-
-	# Parse request line
-	var request_line = lines[0].split(" ")
-	if request_line.size() >= 2:
-		result["method"] = request_line[0]
-		result["path"] = request_line[1]
-
-	# Parse headers
-	for i in range(1, lines.size()):
-		var line = lines[i]
-		var colon_pos = line.find(":")
-		if colon_pos > 0:
-			var key = line.substr(0, colon_pos).strip_edges().to_lower()
-			var value = line.substr(colon_pos + 1).strip_edges()
-			result[key] = value
-
-	return result
-
-
-func _handle_mcp_request(body: String) -> Dictionary:
-	print("[MCP] Parsing request body (%d bytes)..." % body.length())
-	if body.length() < 500:
-		print("[MCP] Body: %s" % body)
-
-	var json = JSON.new()
-	var error = json.parse(body)
-
-	if error != OK:
-		push_error("[MCP] JSON parse error: %s" % json.get_error_message())
-		return _create_json_rpc_error(-32700, "Parse error: %s" % json.get_error_message(), null)
-
-	var request = json.get_data()
-	if not request is Dictionary:
+func _handle_mcp_request(body: String, ctx):
+	var json := JSON.new()
+	if json.parse(body) != OK: return _create_json_rpc_error(-32700, "Parse error", null)
+	var request = json.data
+	if not request is Dictionary or not request.get("method") is String:
 		return _create_json_rpc_error(-32600, "Invalid Request", null)
-
-	var method = request.get("method", "")
-	var params = request.get("params", {})
+	var method: String = request.method
 	var id = request.get("id")
-
-	print("[MCP] Method: %s, ID: %s" % [method, id])
-
+	if not request.get("params", {}) is Dictionary:
+		return _create_json_rpc_error(-32602, "Expected object params", id)
+	var params: Dictionary = request.get("params", {})
 	request_received.emit(method, params)
-
-	var response: Dictionary
-
+	if not request.has("id") and method.begins_with("notifications/"): return null
+	var result := {}
 	match method:
 		"initialize":
-			response = _handle_initialize(params, id)
-		"initialized":
-			response = _create_json_rpc_response({}, id)
+			result = {"protocolVersion": MCP_VERSION,
+				"capabilities": {"tools": {"listChanged": true}, "resources": {"listChanged": false}, "prompts": {"listChanged": false}, "logging": {}},
+				"serverInfo": {"name": SERVER_NAME, "version": _version}, "meta": Meta.build(get_active_port(), _version)}
+		"ping", "initialized", "notifications/initialized", "logging/setLevel":
+			pass
 		"tools/list":
-			response = _handle_tools_list(params, id)
+			result.tools = get_enabled_tools()
 		"tools/call":
-			response = _handle_tools_call(params, id)
-		"ping":
-			response = _create_json_rpc_response({}, id)
+			var key := str(params.get("name", ""))
+			var output: Dictionary = await _call_tool(key, params.get("arguments", {}), ctx)
+			var img = output.get("_image")
+			output.erase("_image")
+			var clean = _sanitize_for_json(output)
+			result = {"isError": not clean.get("success", false), "structuredContent": clean,
+				"content": [{"type": "text", "text": JSON.stringify(clean)}]}
+			if img is Dictionary:
+				img.type = "image"
+				result.content.append(img)
+			notify_log("error" if result.isError else "info", key.left(128))
+		"resources/list":
+			result.resources = []
+			for uri in RESOURCES:
+				var info = RESOURCES[uri]
+				if is_tool_enabled(info[1]):
+					result.resources.append({"name": info[0], "uri": uri, "description": info[0], "mimeType": "application/json"})
+		"resources/read":
+			var uri = params.get("uri", "")
+			if not RESOURCES.has(uri) or not is_tool_enabled(RESOURCES[uri][1]):
+				return _create_json_rpc_error(-32602, "Unknown or disabled resource", id)
+			var info = RESOURCES[uri]
+			var data = await _call_tool(info[1], {"action": info[2]}, ctx)
+			result.contents = [{"uri": uri, "mimeType": "application/json", "text": JSON.stringify(_sanitize_for_json(data))}]
+		"prompts/list":
+			result.prompts = []
+			for key in PROMPTS:
+				result.prompts.append({"name": key, "description": PROMPTS[key][0], "arguments": []})
+		"prompts/get":
+			var prompt = PROMPTS.get(params.get("name"))
+			if not prompt: return _create_json_rpc_error(-32602, "Unknown prompt", id)
+			result.messages = [{"role": "user", "content": {"type": "text", "text": prompt[1]}}]
 		_:
-			response = _create_json_rpc_error(-32601, "Method not found: %s" % method, id)
-
-	if _debug_mode:
-		print("[MCP] Response ready for method: %s" % method)
-
-	return response
-
-
-func _handle_initialize(params: Dictionary, id) -> Dictionary:
-	var result = {
-		"protocolVersion": MCP_VERSION,
-		"capabilities": {
-			"tools": {
-				"listChanged": false
-			}
-		},
-		"serverInfo": {
-			"name": SERVER_NAME,
-			"version": SERVER_VERSION
-		}
-	}
+			return _create_json_rpc_error(-32601, "Method not found: " + method, id)
 	return _create_json_rpc_response(result, id)
 
 
-func _handle_tools_list(_params: Dictionary, id) -> Dictionary:
-	var tools_list: Array[Dictionary] = []
-
-	for tool_def in _tool_definitions:
-		# Only include enabled tools
-		if is_tool_enabled(tool_def["name"]):
-			tools_list.append({
-				"name": tool_def["name"],
-				"description": tool_def.get("description", ""),
-				"inputSchema": tool_def.get("inputSchema", {
-					"type": "object",
-					"properties": {}
-				})
-			})
-
-	return _create_json_rpc_response({"tools": tools_list}, id)
-
-
-func _handle_tools_call(params: Dictionary, id) -> Dictionary:
-	var tool_name = params.get("name", "")
-	var arguments = params.get("arguments", {})
-
-	print("[MCP] Tool call: %s" % tool_name)
-
-	if tool_name.is_empty():
-		return _create_tool_response({"success": false, "error": "Missing tool name"}, id)
-
-	# Check if tool is enabled
-	if not is_tool_enabled(tool_name):
-		return _create_tool_response({"success": false, "error": "Tool '%s' is disabled" % tool_name}, id)
-
-	# Parse tool name: category_toolname
-	var parts = tool_name.split("_", true, 1)
-	if parts.size() < 2:
-		return _create_tool_response({"success": false, "error": "Invalid tool name format: %s" % tool_name}, id)
-
-	var category = parts[0]
-	var actual_tool_name = parts[1]
-
-	print("[MCP] Category: %s, Tool: %s" % [category, actual_tool_name])
-
-	if not _tools.has(category):
-		return _create_tool_response({"success": false, "error": "Unknown tool category: %s" % category}, id)
-
-	var executor = _tools[category]
-	var result: Dictionary
-
-	print("[MCP] Executing tool...")
-	# Execute with error handling
-	result = executor.execute(actual_tool_name, arguments)
-
-	print("[MCP] Tool result: success=%s" % result.get("success", false))
-
-	return _create_tool_response(result, id)
+func _call_tool(key: String, args, ctx) -> Dictionary:
+	if not args is Dictionary: return Response.fail("Expected an arguments object", ctx)
+	if not _catalog.has(key): return Response.fail("Unknown tool: " + key, ctx)
+	if not is_tool_enabled(key): return Response.fail("Disabled tool: " + key, ctx)
+	for field in ["path", "source", "dest", "save_to", "save_path", "scenePath", "scene_path", "script_path", "texture_path", "shape_path", "stream_path", "shader_path", "scene"]:
+		if not args.get(field) is String: continue
+		var path: String = args[field].replace("\\", "/")
+		if ".." in path.split("/"):
+			return Response.fail("Path outside the project: " + field, ctx)
+	var action = args.get("action", "")
+	if not action is String: return Response.fail("Expected a string action", ctx)
+	if action.is_empty() and "action" in _catalog[key].inputSchema.get("required", []):
+		return Response.fail("Missing action for " + key, ctx)
+	if action != "" and action not in _catalog[key].inputSchema.properties.action.get("enum", []):
+		return Response.fail("Invalid action for " + key, ctx)
+	var parts := key.split("_", true, 1)
+	var executor = _tools[parts[0]]
+	if parts[0] in ["game", "runtime"] or (key == "scene_capture" and args.get("mode") in ["image", "image_inproc"]):
+		var raw = await executor.execute_async(parts[1], args)
+		return Response.wrap(raw, ctx) if raw is Dictionary else Response.fail("Tool execution failed", ctx)
+	var output = executor.execute_framework(parts[1], args, ctx)
+	if output is Dictionary and output.get("success") and action in SCENE_MUTATIONS.get(key, []):
+		output.context.mutated = true
+		if Engine.has_meta("GodotMCPPlugin"): Engine.get_meta("GodotMCPPlugin").auto_save.mark_mutated()
+	return output if output is Dictionary and output.has("success") else Response.fail("Tool execution failed", ctx)
 
 
-func _create_tool_response(result: Dictionary, id) -> Dictionary:
-	# Always return as success to avoid AI client errors
-	# Error information is included in the result message
-	var sanitized_result = _sanitize_for_json(result)
-	var result_text = JSON.stringify(sanitized_result)
-
-	if _debug_mode:
-		print("[MCP] Tool response text length: %d" % result_text.length())
-
-	return _create_json_rpc_response({
-		"content": [{
-			"type": "text",
-			"text": result_text
-		}],
-		"isError": false
-	}, id)
+func notify_log(level: String, message: String) -> void:
+	_http.notify("notifications/message", {"level": level, "logger": SERVER_NAME, "data": message})
 
 
 func _create_json_rpc_response(result, id) -> Dictionary:
@@ -562,58 +365,6 @@ func _create_json_rpc_error(code: int, message: String, id) -> Dictionary:
 		},
 		"id": id
 	}
-
-
-func _create_health_response() -> Dictionary:
-	return {
-		"status": "ok",
-		"server": SERVER_NAME,
-		"version": SERVER_VERSION,
-		"running": _running,
-		"connections": _clients.size()
-	}
-
-
-func _create_tools_list_response() -> Dictionary:
-	return {
-		"tools": _tool_definitions
-	}
-
-
-func _create_cors_response() -> Dictionary:
-	return {
-		"status": 204,
-		"cors": true
-	}
-
-
-func _send_http_response(client: StreamPeerTCP, data: Dictionary) -> void:
-	# Sanitize data before JSON serialization
-	var sanitized = _sanitize_for_json(data)
-	var body = JSON.stringify(sanitized)
-	var body_bytes = body.to_utf8_buffer()
-	var status_code = data.get("status", 200)
-	var status_text = "OK" if status_code == 200 else "Error"
-
-	var status_texts = {200: "OK", 204: "No Content", 404: "Not Found", 500: "Internal Server Error"}
-	status_text = status_texts.get(status_code, "OK")
-
-	var headers = "HTTP/1.1 %d %s\r\n" % [status_code, status_text]
-	headers += "Content-Type: application/json; charset=utf-8\r\n"
-	headers += "Content-Length: %d\r\n" % body_bytes.size()
-	headers += "Access-Control-Allow-Origin: *\r\n"
-	headers += "Access-Control-Allow-Methods: GET, POST, OPTIONS\r\n"
-	headers += "Access-Control-Allow-Headers: Content-Type, Accept, X-Requested-With, Authorization\r\n"
-	headers += "Access-Control-Max-Age: 86400\r\n"
-	headers += "Connection: keep-alive\r\n"
-	headers += "\r\n"
-
-	# Send headers and body
-	var header_bytes = headers.to_utf8_buffer()
-	var err1 = client.put_data(header_bytes)
-	var err2 = client.put_data(body_bytes)
-
-	print("[MCP] Response sent: status=%d, size=%d bytes, errors=(h:%s, b:%s)" % [status_code, body_bytes.size(), err1, err2])
 
 
 func _sanitize_for_json(value):

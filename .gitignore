@@ -1,0 +1,13 @@
+.DS_Store
+.godot/
+*.import
+*.uid
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+*.key
+*.log

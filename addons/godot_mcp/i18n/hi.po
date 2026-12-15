@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "tab_server"
+msgstr "सर्वर"
+
+msgid "tab_tools"
+msgstr "टूल प्रबंधन"
+
+msgid "tab_config"
+msgstr "त्वरित कॉन्फ़िग"
+
+msgid "lbl_port"
+msgstr "पोर्ट: "
+
+msgid "port_fallback_notice"
+msgstr "पोर्ट %d व्यस्त है — %d पर बदल दिया गया"
+
+msgid "chk_autostart"
+msgstr "ऑटो स्टार्ट"
+
+msgid "btn_start"
+msgstr "सर्वर शुरू करें"
+
+msgid "btn_stop"
+msgstr "सर्वर रोकें"
+
+msgid "btn_copy"
+msgstr "कॉपी करें"
+
+msgid "running"
+msgstr "चल रहा है"
+
+msgid "stopped"
+msgstr "रुका हुआ"
+
+msgid "tools_title"
+msgstr "उपलब्ध टूल"
+
+msgid "btn_copy_json"
+msgstr "JSON कॉन्फ़िग कॉपी करें"
+
+msgid "copied"
+msgstr "कॉपी हो गया ✓"
+
+msgid "btn_open_loc"
+msgstr "स्थान खोलें"
+
+msgid "cli_title"
+msgstr "CLI कमांड"
+
+msgid "btn_auto_config"
+msgstr "स्वतः कॉन्फ़िग"
+
+msgid "btn_delete"
+msgstr "हटाएँ"
+
+msgid "status_configured"
+msgstr "कॉन्फ़िगर किया गया"
+
+msgid "status_not_configured"
+msgstr "कॉन्फ़िगर नहीं है"
+
+msgid "config_failed"
+msgstr "कॉन्फ़िग विफल"
+
+msgid "cat_node"
+msgstr "नोड्स"
+
+msgid "catdesc_node"
+msgstr "सीन नोड्स बनाएँ, खोजें, रूपांतरित करें और आपस में जोड़ें"
+
+msgid "cat_scene"
+msgstr "सीन"
+
+msgid "catdesc_scene"
+msgstr "सीन खोलें, सहेजें, बनाएँ और ट्री देखें"
+
+msgid "cat_editor"
+msgstr "एडिटर"
+
+msgid "catdesc_editor"
+msgstr "एडिटर नियंत्रित करें: रन, प्रीव्यू, संस्करण जानकारी"
+
+msgid "cat_project"
+msgstr "प्रोजेक्ट"
+
+msgid "catdesc_project"
+msgstr "प्रोजेक्ट सेटिंग्स, इनपुट मैप और संस्करण"
+
+msgid "cat_filesystem"
+msgstr "फ़ाइल सिस्टम"
+
+msgid "catdesc_filesystem"
+msgstr "प्रोजेक्ट फ़ाइलें पढ़ें, लिखें, कॉपी करें और स्थानांतरित करें"
+
+msgid "cat_resource"
+msgstr "रिसोर्स"
+
+msgid "catdesc_resource"
+msgstr "रिसोर्स खोजें, बनाएँ और जाँचें"
+
+msgid "cat_animation"
+msgstr "एनिमेशन"
+
+msgid "catdesc_animation"
+msgstr "एनिमेशन और AnimationPlayer बनाएँ और संपादित करें"
+
+msgid "cat_builder"
+msgstr "बिल्डर"
+
+msgid "catdesc_builder"
+msgstr "JSON ट्री से नोड पदानुक्रम बनाएँ"
+
+msgid "cat_composite"
+msgstr "कंपोज़िट"
+
+msgid "catdesc_composite"
+msgstr "उच्च-स्तरीय कंपोज़िट और बैच ऑपरेशन"
+
+msgid "cat_debug"
+msgstr "डीबग"
+
+msgid "catdesc_debug"
+msgstr "लॉग और डीबग आउटपुट प्रिंट करें"
+
+msgid "cat_knowledge"
+msgstr "नॉलेज"
+
+msgid "catdesc_knowledge"
+msgstr "अंतर्निहित नॉलेज बेस और गाइड खोजें"
+
+msgid "cat_validate"
+msgstr "सत्यापन"
+
+msgid "catdesc_validate"
+msgstr "सीन सत्यापित करें और लेआउट जाँचें"
+
+msgid "cat_script"
+msgstr "स्क्रिप्ट"
+
+msgid "catdesc_script"
+msgstr "स्क्रिप्ट बनाएँ, संपादित करें और अटैच करें"
+
+msgid "tooldetail_builder_tree"
+msgstr "एक JSON ट्री दें जो नोड्स, प्रॉपर्टीज़, थीम ओवरराइड, ऐंकर, ग्रुप, सिग्नल और स्क्रिप्ट का वर्णन करे।\nपूरा निर्माण एक ही undo चरण होता है।"
+
+msgid "tooldetail_knowledge_get"
+msgstr "विषय: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nफ़िल्टर:\n- class:  किसी एक क्लास नाम तक सीमित करें (जैसे \"Button\", \"Tree\")\n- search: नामों/कुंजियों पर सबस्ट्रिंग फ़िल्टर\n\nउदाहरण:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "छह जाँच श्रेणियाँ (डिफ़ॉल्ट रूप से सभी चलती हैं):\n- missing_scripts        नोड में स्क्रिप्ट संदर्भ है पर फ़ाइल मौजूद नहीं\n- broken_node_paths      NodePath प्रकार की प्रॉपर्टी अस्तित्वहीन नोड की ओर इशारा करती है\n- dangling_signals       मुक्त/अनुपस्थित लक्ष्यों से जुड़े स्थायी सिग्नल कनेक्शन\n- off_viewport           वे Control नोड जिनका rect पूरी तरह व्यूपोर्ट के बाहर है\n- container_anchor_misuse Container की संतान में गैर-डिफ़ॉल्ट ऐंकर (अनदेखा किया जाएगा)\n- anti_patterns          Godot 4 की सामान्य गलतियाँ\n\nफ़िल्टर करें:\n- root_path:    जाँचने योग्य सबट्री (डिफ़ॉल्ट: सीन रूट)\n- checks:       श्रेणी नामों की सूची (डिफ़ॉल्ट: सभी)\n- severity_min: info|warning|error से नीचे के परिणाम छिपाएँ (डिफ़ॉल्ट info)"
+
+msgid "config_failed_detail"
+msgstr "कॉन्फ़िगरेशन विफल: कॉन्फ़िग फ़ाइल नहीं मिली। संभव है {0} ने अपना इंस्टॉल पथ बदल दिया हो।"
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "studio_title"
+msgstr "AI से गेम लॉबी को नया रूप दें"
+
+msgid "studio_summary"
+msgstr "बटन का लेआउट बनाए रखें और Godot के लिए बैकग्राउंड और आइकन फिर से बनाएँ।"
+
+msgid "studio_action"
+msgstr "Studio आज़माएँ"
+
+msgid "open_studio"
+msgstr "vberAI खोलें"
+
+msgid "settings_title"
+msgstr "सर्वर सेटिंग्स"
+
+msgid "search_tools"
+msgstr "टूल खोजें"
+
+msgid "no_results"
+msgstr "कोई परिणाम नहीं"
+
+msgid "clients"
+msgstr "MCP क्लाइंट त्वरित कॉन्फ़िगरेशन"
+
+msgid "manual_config"
+msgstr "मैनुअल कॉन्फ़िग (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "गेम चलाएँ"
+
+msgid "cat_runtime"
+msgstr "रनटाइम"
+
+msgid "cat_refactor"
+msgstr "रीफ़ैक्टरिंग"
+
+msgid "cat_qa"
+msgstr "जाँच"
+
+msgid "cat_help"
+msgstr "सहायता"
+
+msgid "debug_log"
+msgstr "डीबग लॉग"
+
+msgid "tools_enabled"
+msgstr "%d / %d टूल चालू"
+
+msgid "btn_expand_all"
+msgstr "सभी खोलें"
+
+msgid "btn_collapse_all"
+msgstr "सभी समेटें"
+
+msgid "btn_select_all"
+msgstr "सभी चुनें"
+
+msgid "btn_deselect_all"
+msgstr "चयन हटाएँ"
+
+msgid "cat_audio"
+msgstr "ऑडियो"
+
+msgid "cat_lighting"
+msgstr "रोशनी"
+
+msgid "cat_tilemap"
+msgstr "टाइलमैप"
+
+msgid "cat_geometry"
+msgstr "ज्यामिति"
+
+msgid "cat_particles"
+msgstr "कण"
+
+msgid "cat_physics"
+msgstr "भौतिकी"
+
+msgid "cat_navigation"
+msgstr "नेविगेशन"
+
+msgid "cat_shader"
+msgstr "शेडर"
+
+msgid "cat_ui"
+msgstr "इंटरफ़ेस"
+
+msgid "cat_material"
+msgstr "मटीरियल"
+
+msgid "tab_contact"
+msgstr "संपर्क करें"
+
+msgid "contact_title"
+msgstr "आइए साथ सीखें"
+
+msgid "contact_note"
+msgstr "WeChat से कोड स्कैन करें या मुझे ईमेल करें। बताइए कि आप Godot में AI का उपयोग कैसे करते हैं।"
+
+msgid "contact_qr"
+msgstr "WeChat QR कोड"
+
+msgid "startup_help"
+msgstr "प्रोजेक्ट खुलने पर MCP शुरू करें"
+
+msgid "connections"
+msgstr "कनेक्शन"
+
+msgid "save_settings"
+msgstr "सेटिंग्स सहेजें"
+
+msgid "client_note"
+msgstr "कॉन्फ़िग फ़ाइलें स्वतः संशोधित करने के लिए बटन दबाएँ (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "स्वतः कॉन्फ़िग (IDE एडिटर + Codex CLI)"
+
+msgid "server_address"
+msgstr "सर्वर पता"
+
+msgid "server_name"
+msgstr "सर्वर नाम"
+
+msgid "debug_help"
+msgstr "केवल अनुरोध आईडी और अवधि रिकॉर्ड करें"
+
+msgid "short_server"
+msgstr "सर्वर"
+
+msgid "short_tools"
+msgstr "टूल"
+
+msgid "short_config"
+msgstr "सेटअप"
+
+msgid "short_contact"
+msgstr "संपर्क"
+
+msgid "short_start"
+msgstr "शुरू करें"
+
+msgid "short_stop"
+msgstr "रोकें"

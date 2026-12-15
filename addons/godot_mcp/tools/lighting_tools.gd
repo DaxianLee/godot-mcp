@@ -116,6 +116,25 @@ EXAMPLES:
 			"inputSchema": {
 				"type": "object",
 				"properties": {
+					"density": {"type": "number"},
+					"light_energy": {"type": "number"},
+					"sun_scatter": {"type": "number"},
+					"strength": {"type": "number"},
+					"bloom": {"type": "number"},
+					"radius": {"type": "number"},
+					"power": {"type": "number"},
+					"fade_in": {"type": "number"},
+					"fade_out": {"type": "number"},
+					"bounce_feedback": {"type": "number"},
+					"exposure": {"type": "number"},
+					"white": {"type": "number"},
+					"brightness": {"type": "number"},
+					"contrast": {"type": "number"},
+					"saturation": {"type": "number"},
+					"max_steps": {"type": "integer"},
+					"cascades": {"type": "integer"},
+					"use_occlusion": {"type": "boolean"},
+					"blend_mode": {"type": "string"},
 					"action": {
 						"type": "string",
 						"enum": ["create", "get_info", "set_background", "set_background_color", "set_ambient", "set_fog", "set_glow", "set_ssao", "set_ssr", "set_sdfgi", "set_tonemap", "set_adjustments"],
@@ -186,6 +205,14 @@ EXAMPLES:
 			"inputSchema": {
 				"type": "object",
 				"properties": {
+					"size": {"type": "integer"},
+					"mode": {"type": "string"},
+					"sun_curve": {"type": "number"},
+					"rayleigh_coefficient": {"type": "number"},
+					"mie_coefficient": {"type": "number"},
+					"turbidity": {"type": "number"},
+					"sun_disk_scale": {"type": "number"},
+					"ground_color": {"type": "object"},
 					"action": {
 						"type": "string",
 						"enum": ["create", "get_info", "set_procedural", "set_physical", "set_panorama", "set_radiance_size", "set_process_mode"],
@@ -952,7 +979,7 @@ func _get_sky_info(path: String) -> Dictionary:
 	var sky = env.sky
 	var info = {
 		"path": path,
-		"radiance_size": sky.radiance_size,
+		"radiance_size": 32 << sky.radiance_size,
 		"process_mode": sky.process_mode
 	}
 
@@ -1088,7 +1115,7 @@ func _set_sky_radiance(path: String, size: int) -> Dictionary:
 	if not size in valid_sizes:
 		return _error("Invalid radiance size. Valid: %s" % str(valid_sizes))
 
-	env.sky.radiance_size = size
+	env.sky.radiance_size = valid_sizes.find(size) as Sky.RadianceSize
 
 	return _success({
 		"path": path,

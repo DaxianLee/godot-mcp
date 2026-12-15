@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: th\n"
+
+msgid "tab_server"
+msgstr "เซิร์ฟเวอร์"
+
+msgid "tab_tools"
+msgstr "การจัดการเครื่องมือ"
+
+msgid "tab_config"
+msgstr "ตั้งค่าด่วน"
+
+msgid "lbl_port"
+msgstr "พอร์ต: "
+
+msgid "port_fallback_notice"
+msgstr "พอร์ต %d ถูกใช้งานอยู่ จึงเปลี่ยนเป็น %d"
+
+msgid "chk_autostart"
+msgstr "เริ่มอัตโนมัติ"
+
+msgid "btn_start"
+msgstr "เริ่มเซิร์ฟเวอร์"
+
+msgid "btn_stop"
+msgstr "หยุดเซิร์ฟเวอร์"
+
+msgid "btn_copy"
+msgstr "คัดลอก"
+
+msgid "running"
+msgstr "กำลังทำงาน"
+
+msgid "stopped"
+msgstr "หยุดแล้ว"
+
+msgid "tools_title"
+msgstr "เครื่องมือที่ใช้ได้"
+
+msgid "btn_copy_json"
+msgstr "คัดลอกการกำหนดค่า JSON"
+
+msgid "copied"
+msgstr "คัดลอกแล้ว ✓"
+
+msgid "btn_open_loc"
+msgstr "เปิดตำแหน่งไฟล์"
+
+msgid "cli_title"
+msgstr "คำสั่ง CLI"
+
+msgid "btn_auto_config"
+msgstr "กำหนดค่าอัตโนมัติ"
+
+msgid "btn_delete"
+msgstr "ลบ"
+
+msgid "status_configured"
+msgstr "กำหนดค่าแล้ว"
+
+msgid "status_not_configured"
+msgstr "ยังไม่ได้กำหนดค่า"
+
+msgid "config_failed"
+msgstr "กำหนดค่าไม่สำเร็จ"
+
+msgid "cat_node"
+msgstr "โหนด"
+
+msgid "catdesc_node"
+msgstr "สร้าง สอบถาม แปลง และเชื่อมโยงโหนดในฉาก"
+
+msgid "cat_scene"
+msgstr "ฉาก"
+
+msgid "catdesc_scene"
+msgstr "เปิด บันทึก สร้างฉาก และสอบถามโครงสร้างต้นไม้"
+
+msgid "cat_editor"
+msgstr "โปรแกรมแก้ไข"
+
+msgid "catdesc_editor"
+msgstr "ควบคุมโปรแกรมแก้ไข: รัน แสดงตัวอย่าง ข้อมูลเวอร์ชัน"
+
+msgid "cat_project"
+msgstr "โปรเจกต์"
+
+msgid "catdesc_project"
+msgstr "การตั้งค่าโปรเจกต์ การแมปอินพุต และเวอร์ชัน"
+
+msgid "cat_filesystem"
+msgstr "ระบบไฟล์"
+
+msgid "catdesc_filesystem"
+msgstr "อ่าน เขียน คัดลอก และย้ายไฟล์โปรเจกต์"
+
+msgid "cat_resource"
+msgstr "ทรัพยากร"
+
+msgid "catdesc_resource"
+msgstr "สอบถาม สร้าง และตรวจสอบทรัพยากร"
+
+msgid "cat_animation"
+msgstr "แอนิเมชัน"
+
+msgid "catdesc_animation"
+msgstr "สร้างและแก้ไขแอนิเมชันและ AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "ตัวสร้าง"
+
+msgid "catdesc_builder"
+msgstr "สร้างลำดับชั้นโหนดจากโครงสร้าง JSON"
+
+msgid "cat_composite"
+msgstr "คำสั่งรวม"
+
+msgid "catdesc_composite"
+msgstr "การดำเนินการแบบรวมและแบบกลุ่มระดับสูง"
+
+msgid "cat_debug"
+msgstr "ดีบัก"
+
+msgid "catdesc_debug"
+msgstr "พิมพ์บันทึกและผลลัพธ์การดีบัก"
+
+msgid "cat_knowledge"
+msgstr "ฐานความรู้"
+
+msgid "catdesc_knowledge"
+msgstr "สอบถามฐานความรู้และคู่มือในตัว"
+
+msgid "cat_validate"
+msgstr "ตรวจสอบความถูกต้อง"
+
+msgid "catdesc_validate"
+msgstr "ตรวจสอบฉากและตรวจเลย์เอาต์"
+
+msgid "cat_script"
+msgstr "สคริปต์"
+
+msgid "catdesc_script"
+msgstr "สร้าง แก้ไข และแนบสคริปต์"
+
+msgid "tooldetail_builder_tree"
+msgstr "ส่งโครงสร้าง JSON ที่อธิบายโหนด คุณสมบัติ theme override จุดยึด กลุ่ม สัญญาณ และสคริปต์\nการสร้างทั้งหมดนับเป็นการเลิกทำเพียงขั้นเดียว"
+
+msgid "tooldetail_knowledge_get"
+msgstr "หัวข้อ: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nตัวกรอง:\n- class:  จำกัดเฉพาะชื่อคลาสเดียว (เช่น \"Button\", \"Tree\")\n- search: กรองด้วยข้อความบางส่วนของชื่อ/คีย์\n\nตัวอย่าง:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "การตรวจสอบหกประเภท (รันทั้งหมดโดยค่าเริ่มต้น):\n- missing_scripts        โหนดอ้างอิงสคริปต์แต่ไม่มีไฟล์อยู่จริง\n- broken_node_paths      คุณสมบัติชนิด NodePath ชี้ไปยังโหนดที่ไม่มีอยู่\n- dangling_signals       การเชื่อมต่อสัญญาณถาวรไปยังเป้าหมายที่ถูกปล่อยหรือหายไป\n- off_viewport           โหนด Control ที่กรอบอยู่นอกวิวพอร์ตทั้งหมด\n- container_anchor_misuse ลูกของ Container ตั้งจุดยึดไม่ใช่ค่าเริ่มต้น (จะถูกเพิกเฉย)\n- anti_patterns          ข้อผิดพลาดที่พบบ่อยใน Godot 4\n\nกรองด้วย:\n- root_path:    ซับทรีที่ต้องการตรวจ (ค่าเริ่มต้น: รากของฉาก)\n- checks:       อาร์เรย์ของชื่อประเภท (ค่าเริ่มต้น: ทั้งหมด)\n- severity_min: ซ่อนผลที่ต่ำกว่า info|warning|error (ค่าเริ่มต้น info)"
+
+msgid "config_failed_detail"
+msgstr "กำหนดค่าไม่สำเร็จ: ไม่พบไฟล์กำหนดค่า {0} อาจเปลี่ยนพาธการติดตั้งไปแล้ว"
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "studio_title"
+msgstr "เปลี่ยนโฉมล็อบบี้เกมด้วย AI"
+
+msgid "studio_summary"
+msgstr "คงตำแหน่งปุ่มเดิม แล้ววาดพื้นหลังและไอคอนใหม่สำหรับฉากใน Godot"
+
+msgid "studio_action"
+msgstr "ลองใช้ Studio"
+
+msgid "open_studio"
+msgstr "เปิด vberAI"
+
+msgid "settings_title"
+msgstr "การตั้งค่าเซิร์ฟเวอร์"
+
+msgid "search_tools"
+msgstr "ค้นหาเครื่องมือ"
+
+msgid "no_results"
+msgstr "ไม่พบผลลัพธ์"
+
+msgid "clients"
+msgstr "ตั้งค่าไคลเอนต์ MCP อย่างรวดเร็ว"
+
+msgid "manual_config"
+msgstr "กำหนดค่าด้วยตนเอง (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "เริ่มเกม"
+
+msgid "cat_runtime"
+msgstr "รันไทม์"
+
+msgid "cat_refactor"
+msgstr "ปรับโครงสร้าง"
+
+msgid "cat_qa"
+msgstr "ตรวจสอบ"
+
+msgid "cat_help"
+msgstr "ช่วยเหลือ"
+
+msgid "debug_log"
+msgstr "บันทึกการดีบัก"
+
+msgid "tools_enabled"
+msgstr "เปิดใช้ %d จาก %d เครื่องมือ"
+
+msgid "btn_expand_all"
+msgstr "ขยายทั้งหมด"
+
+msgid "btn_collapse_all"
+msgstr "ยุบทั้งหมด"
+
+msgid "btn_select_all"
+msgstr "เลือกทั้งหมด"
+
+msgid "btn_deselect_all"
+msgstr "ยกเลิกการเลือก"
+
+msgid "cat_audio"
+msgstr "เสียง"
+
+msgid "cat_lighting"
+msgstr "แสง"
+
+msgid "cat_tilemap"
+msgstr "แผนที่ไทล์"
+
+msgid "cat_geometry"
+msgstr "เรขาคณิต"
+
+msgid "cat_particles"
+msgstr "อนุภาค"
+
+msgid "cat_physics"
+msgstr "ฟิสิกส์"
+
+msgid "cat_navigation"
+msgstr "การนำทาง"
+
+msgid "cat_shader"
+msgstr "เชดเดอร์"
+
+msgid "cat_ui"
+msgstr "ส่วนติดต่อผู้ใช้"
+
+msgid "cat_material"
+msgstr "วัสดุ"
+
+msgid "tab_contact"
+msgstr "ติดต่อฉัน"
+
+msgid "contact_title"
+msgstr "มาเรียนรู้ไปด้วยกัน"
+
+msgid "contact_note"
+msgstr "สแกนรหัสด้วย WeChat หรือส่งอีเมลมาเล่าประสบการณ์การใช้ AI ใน Godot ของคุณ"
+
+msgid "contact_qr"
+msgstr "คิวอาร์โค้ด WeChat"
+
+msgid "startup_help"
+msgstr "เริ่ม MCP เมื่อเปิดโปรเจกต์"
+
+msgid "connections"
+msgstr "การเชื่อมต่อ"
+
+msgid "save_settings"
+msgstr "บันทึกการตั้งค่า"
+
+msgid "client_note"
+msgstr "คลิกปุ่มเพื่อแก้ไขไฟล์กำหนดค่าโดยอัตโนมัติ (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "กำหนดค่าอัตโนมัติ (โปรแกรมแก้ไข IDE + Codex CLI)"
+
+msgid "server_address"
+msgstr "ที่อยู่เซิร์ฟเวอร์"
+
+msgid "server_name"
+msgstr "ชื่อเซิร์ฟเวอร์"
+
+msgid "debug_help"
+msgstr "บันทึกเฉพาะรหัสคำขอและเวลาที่ใช้"
+
+msgid "short_server"
+msgstr "เซิร์ฟเวอร์"
+
+msgid "short_tools"
+msgstr "เครื่องมือ"
+
+msgid "short_config"
+msgstr "ตั้งค่า"
+
+msgid "short_contact"
+msgstr "ติดต่อ"
+
+msgid "short_start"
+msgstr "เริ่ม"
+
+msgid "short_stop"
+msgstr "หยุด"

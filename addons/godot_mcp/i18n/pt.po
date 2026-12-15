@@ -1,0 +1,511 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt\n"
+
+msgid "tab_server"
+msgstr "Servidor"
+
+msgid "tab_tools"
+msgstr "Gestão de ferramentas"
+
+msgid "tab_config"
+msgstr "Config rápida"
+
+msgid "lbl_port"
+msgstr "Porta: "
+
+msgid "port_fallback_notice"
+msgstr "Porta %d ocupada — alterada para %d"
+
+msgid "chk_autostart"
+msgstr "Início auto"
+
+msgid "btn_start"
+msgstr "Iniciar servidor"
+
+msgid "btn_stop"
+msgstr "Parar servidor"
+
+msgid "btn_copy"
+msgstr "Copiar"
+
+msgid "running"
+msgstr "Em execução"
+
+msgid "stopped"
+msgstr "Parado"
+
+msgid "tools_title"
+msgstr "Ferramentas disponíveis"
+
+msgid "btn_copy_json"
+msgstr "Copiar configuração JSON"
+
+msgid "copied"
+msgstr "Copiado ✓"
+
+msgid "btn_open_loc"
+msgstr "Abrir local"
+
+msgid "cli_title"
+msgstr "Comandos CLI"
+
+msgid "btn_auto_config"
+msgstr "Config auto"
+
+msgid "btn_delete"
+msgstr "Excluir"
+
+msgid "status_configured"
+msgstr "Configurado"
+
+msgid "status_not_configured"
+msgstr "Não configurado"
+
+msgid "config_failed"
+msgstr "Falha na configuração"
+
+msgid "cat_node"
+msgstr "Nós"
+
+msgid "catdesc_node"
+msgstr "Criar, consultar, transformar e conectar nós de cena"
+
+msgid "cat_scene"
+msgstr "Cenas"
+
+msgid "catdesc_scene"
+msgstr "Abrir, salvar, criar cenas e consultar a árvore"
+
+msgid "cat_editor"
+msgstr "Editor"
+
+msgid "catdesc_editor"
+msgstr "Controlar o editor: execução, pré-visualização, informações de versão"
+
+msgid "cat_project"
+msgstr "Projeto"
+
+msgid "catdesc_project"
+msgstr "Configurações do projeto, mapas de entrada e versão"
+
+msgid "cat_filesystem"
+msgstr "Sistema de arquivos"
+
+msgid "catdesc_filesystem"
+msgstr "Ler, escrever, copiar e mover arquivos do projeto"
+
+msgid "cat_resource"
+msgstr "Recursos"
+
+msgid "catdesc_resource"
+msgstr "Consultar, criar e inspecionar recursos"
+
+msgid "cat_animation"
+msgstr "Animação"
+
+msgid "catdesc_animation"
+msgstr "Criar e editar animações e AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "Construtor"
+
+msgid "catdesc_builder"
+msgstr "Construir hierarquias de nós a partir de uma árvore JSON"
+
+msgid "cat_composite"
+msgstr "Composto"
+
+msgid "catdesc_composite"
+msgstr "Operações compostas e em lote de alto nível"
+
+msgid "cat_debug"
+msgstr "Depuração"
+
+msgid "catdesc_debug"
+msgstr "Exibir logs e saída de depuração"
+
+msgid "cat_knowledge"
+msgstr "Conhecimento"
+
+msgid "catdesc_knowledge"
+msgstr "Consultar a base de conhecimento integrada e os guias"
+
+msgid "cat_validate"
+msgstr "Validação"
+
+msgid "catdesc_validate"
+msgstr "Validar cenas e verificar o layout"
+
+msgid "cat_script"
+msgstr "Script"
+
+msgid "catdesc_script"
+msgstr "Criar, editar e anexar scripts"
+
+msgid "tooldetail_builder_tree"
+msgstr "Passe uma árvore JSON descrevendo nós, propriedades, substituições de tema, âncoras, grupos, sinais e scripts.\nToda a construção é uma única etapa de desfazer."
+
+msgid "tooldetail_knowledge_get"
+msgstr "Tópicos: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nFiltros:\n- class:  Restringir a um único nome de classe (por ex. \"Button\", \"Tree\")\n- search: Filtro por substring sobre nomes/chaves\n\nExemplos:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "Seis categorias de verificação (todas executadas por padrão):\n- missing_scripts        O nó tem uma referência de script, mas o arquivo não existe\n- broken_node_paths      Propriedade do tipo NodePath aponta para um nó inexistente\n- dangling_signals       Conexões de sinais persistentes para alvos liberados/ausentes\n- off_viewport           Nós Control cujo retângulo fica totalmente fora da viewport\n- container_anchor_misuse Filho de Container tem âncoras não padrão (serão ignoradas)\n- anti_patterns          Erros comuns do Godot 4\n\nFiltrar via:\n- root_path:    Subárvore a verificar (padrão: raiz da cena)\n- checks:       Array de nomes de categoria (padrão: all)\n- severity_min: Suprimir resultados abaixo de info|warning|error (padrão: info)"
+
+msgid "config_failed_detail"
+msgstr "Falha na configuração: arquivo de configuração não encontrado. {0} pode ter alterado seu caminho de instalação."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "debug_log"
+msgstr "Log de depuração"
+
+msgid "tools_enabled"
+msgstr "Ferramentas: %d/%d ativadas"
+
+msgid "btn_expand_all"
+msgstr "Expandir tudo"
+
+msgid "btn_collapse_all"
+msgstr "Recolher tudo"
+
+msgid "btn_select_all"
+msgstr "Selecionar tudo"
+
+msgid "btn_deselect_all"
+msgstr "Desmarcar tudo"
+
+msgid "cat_material"
+msgstr "Material"
+
+msgid "cat_shader"
+msgstr "Shader"
+
+msgid "cat_lighting"
+msgstr "Iluminação"
+
+msgid "cat_particles"
+msgstr "Partícula"
+
+msgid "cat_tilemap"
+msgstr "TileMap"
+
+msgid "cat_geometry"
+msgstr "Geometria"
+
+msgid "cat_physics"
+msgstr "Física"
+
+msgid "cat_navigation"
+msgstr "Navegação"
+
+msgid "cat_audio"
+msgstr "Áudio"
+
+msgid "cat_ui"
+msgstr "Interface"
+
+msgid "tooldetail_scene_management"
+msgstr "Abrir, salvar, criar e gerenciar cenas"
+
+msgid "tooldetail_scene_hierarchy"
+msgstr "Obter estrutura da árvore de cena e seleção de nós"
+
+msgid "tooldetail_scene_run"
+msgstr "Executar e testar cenas no editor"
+
+msgid "tooldetail_node_query"
+msgstr "Buscar e inspecionar nós por nome, tipo ou padrão"
+
+msgid "tooldetail_node_lifecycle"
+msgstr "Criar, excluir, duplicar e instanciar nós"
+
+msgid "tooldetail_node_transform"
+msgstr "Modificar posição, rotação e escala"
+
+msgid "tooldetail_node_property"
+msgstr "Obter e definir qualquer propriedade do nó"
+
+msgid "tooldetail_node_hierarchy"
+msgstr "Gerenciar relações pai-filho e ordem"
+
+msgid "tooldetail_node_signal"
+msgstr "Conectar, desconectar e emitir sinais"
+
+msgid "tooldetail_node_group"
+msgstr "Adicionar, remover e consultar grupos de nós"
+
+msgid "tooldetail_node_process"
+msgstr "Controlar modos de processamento de nós"
+
+msgid "tooldetail_node_metadata"
+msgstr "Obter e definir metadados do nó"
+
+msgid "tooldetail_node_call"
+msgstr "Chamar dinamicamente métodos em nós"
+
+msgid "tooldetail_node_visibility"
+msgstr "Controlar visibilidade e camadas de nós"
+
+msgid "tooldetail_node_physics"
+msgstr "Configurar propriedades físicas"
+
+msgid "tooldetail_resource_query"
+msgstr "Buscar e inspecionar recursos"
+
+msgid "tooldetail_resource_manage"
+msgstr "Carregar, salvar e duplicar recursos"
+
+msgid "tooldetail_resource_texture"
+msgstr "Gerenciar recursos de textura"
+
+msgid "tooldetail_project_info"
+msgstr "Obter informações e caminhos do projeto"
+
+msgid "tooldetail_project_settings"
+msgstr "Ler e modificar configurações do projeto"
+
+msgid "tooldetail_project_input"
+msgstr "Gerenciar mapeamentos de ações de entrada"
+
+msgid "tooldetail_project_autoload"
+msgstr "Gerenciar singletons de autoload"
+
+msgid "tooldetail_script_manage"
+msgstr "Criar, ler e modificar scripts"
+
+msgid "tooldetail_script_attach"
+msgstr "Anexar ou desanexar scripts de nós"
+
+msgid "tooldetail_script_edit"
+msgstr "Adicionar funções, variáveis e sinais"
+
+msgid "tooldetail_script_open"
+msgstr "Abrir scripts no editor"
+
+msgid "tooldetail_editor_status"
+msgstr "Obter status do editor e informações da cena"
+
+msgid "tooldetail_editor_settings"
+msgstr "Ler e modificar configurações do editor"
+
+msgid "tooldetail_editor_undo_redo"
+msgstr "Gerenciar operações desfazer/refazer"
+
+msgid "tooldetail_editor_notification"
+msgstr "Exibir notificações e diálogos do editor"
+
+msgid "tooldetail_editor_inspector"
+msgstr "Controlar o painel inspetor"
+
+msgid "tooldetail_editor_filesystem"
+msgstr "Interagir com o dock do sistema de arquivos"
+
+msgid "tooldetail_editor_plugin"
+msgstr "Buscar e gerenciar plugins do editor"
+
+msgid "tooldetail_debug_log"
+msgstr "Imprimir mensagens de depuração e erros"
+
+msgid "tooldetail_debug_performance"
+msgstr "Monitorar métricas de desempenho"
+
+msgid "tooldetail_debug_profiler"
+msgstr "Perfilar execução de código"
+
+msgid "tooldetail_debug_class_db"
+msgstr "Consultar banco de dados de classes do Godot"
+
+msgid "tooldetail_filesystem_directory"
+msgstr "Criar, excluir e listar diretórios"
+
+msgid "tooldetail_filesystem_file"
+msgstr "Ler, escrever e gerenciar arquivos"
+
+msgid "tooldetail_filesystem_json"
+msgstr "Ler e escrever arquivos JSON"
+
+msgid "tooldetail_filesystem_search"
+msgstr "Buscar arquivos por padrão"
+
+msgid "tooldetail_animation_player"
+msgstr "Controlar nós AnimationPlayer"
+
+msgid "tooldetail_animation_animation"
+msgstr "Criar e modificar animações"
+
+msgid "tooldetail_animation_track"
+msgstr "Adicionar e editar trilhas de animação"
+
+msgid "tooldetail_animation_tween"
+msgstr "Criar e controlar tweens"
+
+msgid "tooldetail_animation_animation_tree"
+msgstr "Configurar árvores de animação"
+
+msgid "tooldetail_animation_state_machine"
+msgstr "Gerenciar máquinas de estados de animação"
+
+msgid "tooldetail_animation_blend_space"
+msgstr "Configurar espaços de mistura"
+
+msgid "tooldetail_animation_blend_tree"
+msgstr "Configurar nós de árvore de mistura"
+
+msgid "tooldetail_material_material"
+msgstr "Criar e modificar materiais"
+
+msgid "tooldetail_material_mesh"
+msgstr "Gerenciar recursos de malha"
+
+msgid "tooldetail_shader_apply"
+msgstr "Aplicar shaders a materiais"
+
+msgid "tooldetail_lighting_light"
+msgstr "Criar e configurar luzes"
+
+msgid "tooldetail_lighting_environment"
+msgstr "Configurar ambiente mundial"
+
+msgid "tooldetail_lighting_sky"
+msgstr "Configurar céu e atmosfera"
+
+msgid "tooldetail_particles_material"
+msgstr "Configurar materiais de partículas"
+
+msgid "tooldetail_tilemap_tileset"
+msgstr "Criar e editar tilesets"
+
+msgid "tooldetail_geometry_csg"
+msgstr "Criar geometria sólida construtiva CSG"
+
+msgid "tooldetail_geometry_gridmap"
+msgstr "Editar mapas de grade 3D"
+
+msgid "tooldetail_geometry_multimesh"
+msgstr "Configurar instâncias multi-malha"
+
+msgid "tooldetail_physics_physics_body"
+msgstr "Criar e configurar corpos físicos"
+
+msgid "tooldetail_physics_collision_shape"
+msgstr "Adicionar e modificar formas de colisão"
+
+msgid "tooldetail_physics_physics_joint"
+msgstr "Criar juntas e restrições físicas"
+
+msgid "tooldetail_physics_physics_query"
+msgstr "Realizar consultas físicas e raycasts"
+
+msgid "tooldetail_navigation_manage"
+msgstr "Configurar malhas e agentes de navegação"
+
+msgid "tooldetail_audio_bus"
+msgstr "Gerenciar buses de áudio e efeitos"
+
+msgid "tooldetail_audio_player"
+msgstr "Controlar reprodução de áudio"
+
+msgid "tooldetail_ui_theme"
+msgstr "Criar e modificar temas de UI"
+
+msgid "tooldetail_ui_control"
+msgstr "Configurar nós de controle"
+
+msgid "studio_title"
+msgstr "Renove o lobby com IA"
+
+msgid "studio_summary"
+msgstr "Mantenha o layout e redesenhe o fundo e os ícones para o Godot."
+
+msgid "studio_action"
+msgstr "Testar Studio"
+
+msgid "open_studio"
+msgstr "Abrir vberAI"
+
+msgid "settings_title"
+msgstr "Configurações do servidor"
+
+msgid "search_tools"
+msgstr "Buscar ferramentas"
+
+msgid "no_results"
+msgstr "Sem resultados"
+
+msgid "clients"
+msgstr "Config rápida de clientes MCP"
+
+msgid "manual_config"
+msgstr "Config manual (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "Executar jogo"
+
+msgid "cat_runtime"
+msgstr "Execução"
+
+msgid "cat_refactor"
+msgstr "Refatoração"
+
+msgid "cat_qa"
+msgstr "Verificações"
+
+msgid "cat_help"
+msgstr "Ajuda"
+
+msgid "tab_contact"
+msgstr "Fale comigo"
+
+msgid "contact_title"
+msgstr "Vamos aprender juntos"
+
+msgid "contact_note"
+msgstr "Leia o código com o WeChat ou envie um e-mail. Conte como você usa IA no Godot."
+
+msgid "contact_qr"
+msgstr "Código QR do WeChat"
+
+msgid "startup_help"
+msgstr "Iniciar o MCP ao abrir o projeto"
+
+msgid "connections"
+msgstr "Conexões"
+
+msgid "save_settings"
+msgstr "Salvar"
+
+msgid "client_note"
+msgstr "Clique para modificar automaticamente os arquivos de config (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "Config auto (IDE + Codex CLI)"
+
+msgid "server_address"
+msgstr "Endereço do servidor"
+
+msgid "server_name"
+msgstr "Nome do servidor"
+
+msgid "debug_help"
+msgstr "Registra apenas o ID e a duração de cada solicitação"
+
+msgid "short_server"
+msgstr "Servidor"
+
+msgid "short_tools"
+msgstr "Recursos"
+
+msgid "short_config"
+msgstr "Ajustes"
+
+msgid "short_contact"
+msgstr "Contato"
+
+msgid "short_start"
+msgstr "Iniciar"
+
+msgid "short_stop"
+msgstr "Parar"

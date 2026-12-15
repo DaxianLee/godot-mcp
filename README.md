@@ -1,377 +1,150 @@
-# Godot MCP Server
+![vberAI · Godot MCP](docs/assets/godot-mcp.png)
 
-[English](./README_EN.md) | 中文
+<div align="center">
 
-一个为 Godot 引擎设计的 Model Context Protocol (MCP) 服务器插件，让 AI 助手能够直接与 Godot 编辑器交互，实现 AI 驱动的游戏开发。
+**简体中文** · [English](README.EN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [Tiếng Việt](README.vi.md)
 
-## 功能特性
+</div>
 
-### 核心功能
-- **场景管理** - 创建、打开、保存场景，查看场景树结构
-- **节点操作** - 添加、删除、移动节点，修改节点属性
-- **脚本编辑** - 创建、读取、修改 GDScript 脚本
-- **资源管理** - 加载、创建、修改游戏资源
-- **文件系统** - 浏览项目文件，读写文件内容
-- **编辑器控制** - 控制编辑器界面，管理选中对象、撤销重做
-- **调试工具** - 查看日志，获取运行时信息
-- **动画工具** - 创建和编辑动画，状态机管理
+# 用 AI 操作 Godot 编辑器
 
-### 视觉效果
-- **材质工具** - 创建和配置材质
-- **着色器工具** - 管理着色器参数
-- **灯光工具** - 配置场景灯光
-- **粒子工具** - 创建粒子效果
+**vberAI Godot MCP** 把 AI 助手接入正在使用的 Godot 项目。让它读取场景树、搭建界面、修改脚本，再运行游戏，通过截图和节点属性核对结果。
 
-### 2D 开发
-- **瓦片地图工具** - TileMap 编辑和配置
-- **几何体工具** - 2D 几何图形创建
+插件完全使用 **Godot 原生 GDScript**，可离线运行。复制插件目录即可使用，无需编译扩展或另外启动服务进程。当前提供 **28 个分类、88 个工具和 559 个动作**，可在编辑器中按需启用。
 
-### 游戏玩法
-- **物理工具** - 物理体和碰撞配置
-- **导航工具** - 导航网格和寻路
-- **音频工具** - 音频播放和配置
+[快速开始](#快速开始)　/　[完整工具表](docs/TOOLS.md)　/　[常见问题](#常见问题)　/　[vberAI Studio ↗](https://www.vberai.com/zh-CN/studio)　/　[反馈问题 ↗](https://github.com/DaxianLee/godot-mcp/issues)
 
-### 实用工具
-- **UI 工具** - 用户界面组件
-- **信号工具** - 信号连接管理
-- **分组工具** - 节点分组管理
+> [!TIP]
+> **全部工具均可离线使用。** 点击 vberAI 标志、右上角的「打开 vberAI」或下方的「体验 Studio」卡片，即可在浏览器中访问 [vberAI Studio](https://www.vberai.com/zh-CN/studio)。「联系我」页提供微信二维码和邮箱。
 
-### 多语言支持
-插件界面支持 9 种语言，自动检测系统语言：
-- English (英语)
-- 简体中文
-- 繁體中文
-- 日本語 (日语)
-- Русский (俄语)
-- Français (法语)
-- Português (葡萄牙语)
-- Español (西班牙语)
-- Deutsch (德语)
+## vberAI Studio · 同一个大厅，从古埃及到热带海岛
 
-## 支持的 AI 客户端
+想把古埃及大厅搬到热带海岛，又不想重新摆放按钮？把 PSD 或 Figma 设计稿导入 **vberAI Studio**，用 AI 重绘背景、图标和按钮。对照下图，看看“加入房间”和“创建房间”的位置。
 
-### IDE 编辑器（一键配置）
-- **Trae CN** - AI 编辑器中文版
-- **Cursor** - AI 代码编辑器
-- **Windsurf** - Codeium 的 AI 编辑器
+| 原版 · 古埃及 | Studio 换肤 · 热带海岛 |
+| :---: | :---: |
+| [![原版 · 古埃及](addons/godot_mcp/ui/lobby-original.webp)](https://www.vberai.com/zh-CN/studio) | [![Studio 换肤 · 热带海岛](addons/godot_mcp/ui/lobby-tropical.webp)](https://www.vberai.com/zh-CN/studio) |
 
-### CLI 命令行工具（命令复制）
-- **Claude CLI** - Anthropic Claude 命令行工具
-- **Codex CLI** - OpenAI Codex 命令行工具
-- **Gemini CLI** - Google Gemini 命令行工具
+**[用自己的游戏界面试试 vberAI Studio ↗](https://www.vberai.com/zh-CN/studio)**
 
-## 系统要求
+1. **在 Studio 制作美术**　逐层抠图、换肤，导出新的背景和图标。还可以为大厅制作序列帧动画、配音和音效。
+2. **在 Godot 验证交互**　把素材导入项目，替换大厅场景中的纹理。让 Godot MCP 检查节点、资源引用和按钮的 `pressed` 信号连接。
 
-- Godot Engine 4.x
-- 支持的操作系统：Windows、macOS、Linux
+> 检查大厅里“加入房间”和“创建房间”按钮的 `pressed` 信号分别连到了哪个方法，列出缺失的资源引用，再运行场景并截图。
 
-## 安装步骤
+[探索 vberAI 的 Cocos、Unity 和 Godot 工具 ↗](https://vberai.com/)
 
+## 快速开始
 
-1. 下载或克隆本仓库：
-   ```bash
-   git clone https://github.com/DaxianLee/godot-mcp.git
-   ```
+1. **安装插件**　将仓库内的 [`addons/godot_mcp`](addons/godot_mcp) 复制到项目中。确认路径为 `res://addons/godot_mcp/plugin.cfg`。升级时请先停用插件，替换整个目录，避免旧脚本残留。
+2. **启动本机服务**　在 Godot 4.5 或更高版本中打开项目，进入 **项目 → 项目设置 → 插件**，启用 **vberAI Godot MCP Server**。在右侧 **vberAI MCP → 服务器** 点击 **启动服务器**。
+3. **连接客户端**　在 **一键配置** 页找到已安装的客户端，点击 **添加配置**。重新加载客户端的 MCP 连接，再发出下方的第一条指令。
 
-2. 将 `addons/godot_mcp` 文件夹复制到你的 Godot 项目的 `addons` 目录下：
-   ```
-   your_project/
-   ├── addons/
-   │   └── godot_mcp/
-   │       ├── plugin.cfg
-   │       ├── plugin.gd
-   │       ├── mcp_server.gd
-   │       ├── i18n/
-   │       └── tools/
-   └── ...
-   ```
+> 请读取当前场景，只列出根节点、直接子节点和每个节点挂载的脚本。不要修改项目。
 
-3. 在 Godot 编辑器中，打开 `项目 -> 项目设置 -> 插件`
+默认地址是 `http://127.0.0.1:2000/mcp`。端口被占用时，插件会依次尝试后续 10 个端口。**请以服务器页显示的地址为准**，点击地址旁的图标即可复制。
 
-4. 找到 **Godot MCP Server** 并启用它
+<p align="center">
+  <img src="docs/assets/zh-server.png" width="650" alt="Godot 编辑器中的 vberAI MCP 服务器面板">
+</p>
 
+<details>
+<summary><strong>手动配置客户端</strong></summary>
 
-## 使用教程
+配置页面支持 Cursor、Windsurf、Trae、VS Code、Kiro、Qoder、Codex 和 Devin，也可复制 Claude、Codex 和 Gemini 的命令行配置。如果客户端还没有配置文件，请先在客户端内创建，或使用手动配置。
 
-### 1. 启动 MCP 服务器
+对于使用 `mcpServers` 和 `url` 的客户端，把下面的条目合并到现有配置，保留其他服务。
 
-插件启用后，你会在编辑器右侧看到 **GodotMCP** 面板：
-
-- **服务器** - 显示服务器运行状态、端点地址、作者信息
-- **工具** - 管理可用的 MCP 工具（按分类显示）
-- **配置** - IDE 一键配置和 CLI 命令复制
-
-默认配置：
-- 端口：`3000`
-- 地址：`http://127.0.0.1:3000/mcp`
-- 自动启动：开启
-
-### 2. 配置 AI 客户端
-
-#### IDE 编辑器 - 一键配置
-
-在 GodotMCP 面板中切换到「配置」标签，可以看到支持的 IDE 客户端。
-
-##### Trae CN
-
-1. 点击 Trae CN 下的「一键配置」按钮
-2. 重启 Trae CN
-
-配置文件位置：
-- **macOS**: `~/Library/Application Support/Trae CN/User/mcp.json`
-- **Windows**: `%APPDATA%\Trae CN\User\mcp.json`
-- **Linux**: `~/.config/Trae CN/User/mcp.json`
-
-##### Cursor
-
-1. 点击 Cursor 下的「一键配置」按钮
-2. 重启 Cursor
-
-配置文件位置：`~/.cursor/mcp.json`
-
-##### Windsurf
-
-1. 点击 Windsurf 下的「一键配置」按钮
-2. 重启 Windsurf
-
-配置文件位置：`~/.codeium/windsurf/mcp_config.json`
-
-#### CLI 命令行工具 - 复制命令
-
-CLI 工具需要在终端中执行命令进行配置。在「配置」标签中：
-
-1. 使用「配置范围」下拉框选择 scope：
-   - **用户级** - 全局生效，所有项目都可使用
-   - **项目级** - 仅当前项目生效
-
-2. 复制对应工具的命令到终端执行
-
-##### Claude CLI (Claude Code)
-
-```bash
-claude mcp add --scope <user|project> --transport http godot-mcp http://127.0.0.1:3000/mcp
+```json
+{
+  "mcpServers": {
+    "godot-mcp": {
+      "url": "http://127.0.0.1:2000/mcp"
+    }
+  }
+}
 ```
 
-##### Codex CLI
+支持 TOML 的 Codex 配置使用以下条目。
 
-```bash
-codex mcp add --scope <user|project> --transport http godot-mcp http://127.0.0.1:3000/mcp
+```toml
+[mcp_servers.godot-mcp]
+url = "http://127.0.0.1:2000/mcp"
 ```
 
-##### Gemini CLI
+</details>
 
-```bash
-gemini mcp add --scope <user|project> --transport http godot-mcp http://127.0.0.1:3000/mcp
+<details>
+<summary><strong>用终端验证连接</strong></summary>
+
+```sh
+curl -sS http://127.0.0.1:2000/health
+
+curl -sS http://127.0.0.1:2000/mcp \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"help_get","arguments":{"action":"index"}}}'
 ```
 
-### 3. 开始使用
+第一条命令应返回 `"status":"ok"`。第二条返回当前已启用的工具分类和动作。还可以在浏览器里打开本机的 `/api/tools` 查看参数定义。
 
-配置完成后，在 AI 客户端中你可以直接操作 Godot 项目：
+</details>
 
-```
-用户：帮我创建一个新场景，添加一个 Sprite2D 节点
+<details>
+<summary>查看工具管理和一键配置面板</summary>
 
-AI：好的，我来为你创建场景...
-    [调用 scene_create 创建场景]
-    [调用 node_add 添加 Sprite2D 节点]
-    完成！已创建包含 Sprite2D 节点的新场景。
-```
+<p align="center">
+  <img src="docs/assets/zh-tools.png" width="650" alt="查看工具管理和一键配置面板">
+</p>
 
-## 工具列表
+<p align="center">
+  <img src="docs/assets/zh-config.png" width="650" alt="查看工具管理和一键配置面板">
+</p>
 
-### 核心工具
+</details>
 
-#### 场景工具 (Scene)
-| 工具名 | 描述 |
-|--------|------|
-| `scene_create` | 创建新场景 |
-| `scene_open` | 打开指定场景 |
-| `scene_save` | 保存当前场景 |
-| `scene_get_tree` | 获取场景树结构 |
-| `scene_get_current` | 获取当前场景信息 |
+## 从场景到运行画面
 
-#### 节点工具 (Node)
-| 工具名 | 描述 |
-|--------|------|
-| `node_add` | 添加新节点 |
-| `node_delete` | 删除节点 |
-| `node_get` | 获取节点信息 |
-| `node_set_property` | 设置节点属性 |
-| `node_get_property` | 获取节点属性 |
-| `node_move` | 移动节点位置 |
-| `node_rename` | 重命名节点 |
-| `node_duplicate` | 复制节点 |
-| `node_find` | 查找节点 |
+| 想完成的工作 | 可以直接发给助手的指令 | 相关工具 |
+| --- | --- | --- |
+| 创建菜单 | 在当前 Control 下搭一个带标题、开始和设置按钮的菜单。把新增节点放进一次撤销操作，完成后截一张预览图。 | `builder_tree` · `composite_ui` · `scene_capture` |
+| 检查场景 | 找出失效的节点路径、丢失的脚本和越出视口的控件，按严重程度列出问题。 | `validate_scene` · `refactor_deps` |
+| 验证输入 | 启动当前场景，模拟按下并释放 ui_accept，比较操作前后的游戏画面，再停止游戏。 | `game_run` · `runtime_input` · `runtime_capture` |
+| 批量调整 | 找出当前场景中名字以 Enemy 开头的 Sprite2D，先列出路径，再统一修改透明度并检查结果。 | `refactor_batch` · `qa_check` |
+| 调整效果 | 给选定节点添加火花粒子，调低发射数量，并检查着色器参数。 | `particles_manage` · `particles_material` · `shader_apply` |
 
-#### 脚本工具 (Script)
-| 工具名 | 描述 |
-|--------|------|
-| `script_create` | 创建新脚本 |
-| `script_read` | 读取脚本内容 |
-| `script_write` | 写入脚本内容 |
-| `script_attach` | 附加脚本到节点 |
+**编辑器与游戏各有独立的场景树。** `scene_run` 使用编辑器的播放控制。需要读取运行时状态时，先保存场景，再调用 `game_run`，传入 `{"action":"play","scene":"res://main.tscn","bridge":true}`，将路径替换为你的场景。结束后调用 `game_run` 的 `stop`。运行时桥接仅对本次启动生效。
 
-#### 资源工具 (Resource)
-| 工具名 | 描述 |
-|--------|------|
-| `resource_load` | 加载资源 |
-| `resource_create` | 创建资源 |
-| `resource_save` | 保存资源 |
+### 查找合适的工具
 
-#### 文件系统工具 (Filesystem)
-| 工具名 | 描述 |
-|--------|------|
-| `filesystem_list` | 列出目录内容 |
-| `filesystem_read` | 读取文件 |
-| `filesystem_write` | 写入文件 |
-| `filesystem_delete` | 删除文件 |
+- **在面板里**，按名称、动作或说明搜索。展开分类可切换单个工具，右上角菜单可批量选择与折叠。
+- **在客户端里**，调用 `help_get` 的 `index`、`category` 或 `tool` 查看当前可用工具和参数。用 `knowledge_get` 查询控件、信号、布局与脚本模板。
+- **在仓库里**，查阅 [完整工具与动作表](docs/TOOLS.md)。升级后请刷新客户端的工具缓存，同一功能只保留当前名称。
 
-#### 项目工具 (Project)
-| 工具名 | 描述 |
-|--------|------|
-| `project_get_info` | 获取项目信息 |
-| `project_get_settings` | 获取项目设置 |
+## 本机运行与数据边界
 
-#### 编辑器工具 (Editor)
-| 工具名 | 描述 |
-|--------|------|
-| `editor_get_selection` | 获取当前选中 |
-| `editor_select_node` | 选中指定节点 |
-| `editor_undo_redo` | 撤销/重做操作 |
-
-#### 调试工具 (Debug)
-| 工具名 | 描述 |
-|--------|------|
-| `debug_get_logs` | 获取调试日志 |
-
-#### 动画工具 (Animation)
-| 工具名 | 描述 |
-|--------|------|
-| `animation` | 创建和编辑动画 |
-| `animation_state_machine` | 状态机管理 |
-
-### 视觉工具
-
-#### 材质工具 (Material)
-| 工具名 | 描述 |
-|--------|------|
-| `material` | 创建和配置材质 |
-
-#### 着色器工具 (Shader)
-| 工具名 | 描述 |
-|--------|------|
-| `shader` | 着色器参数管理 |
-
-#### 灯光工具 (Lighting)
-| 工具名 | 描述 |
-|--------|------|
-| `lighting` | 场景灯光配置 |
-
-#### 粒子工具 (Particle)
-| 工具名 | 描述 |
-|--------|------|
-| `particle` | 粒子效果创建 |
-
-### 2D 工具
-
-#### 瓦片地图工具 (TileMap)
-| 工具名 | 描述 |
-|--------|------|
-| `tilemap` | TileMap 编辑 |
-
-#### 几何体工具 (Geometry)
-| 工具名 | 描述 |
-|--------|------|
-| `geometry` | 2D 几何图形 |
-
-### 游戏玩法工具
-
-#### 物理工具 (Physics)
-| 工具名 | 描述 |
-|--------|------|
-| `physics` | 物理体和碰撞配置 |
-
-#### 导航工具 (Navigation)
-| 工具名 | 描述 |
-|--------|------|
-| `navigation` | 导航网格和寻路 |
-
-#### 音频工具 (Audio)
-| 工具名 | 描述 |
-|--------|------|
-| `audio` | 音频播放和配置 |
-
-### 实用工具
-
-#### UI 工具
-| 工具名 | 描述 |
-|--------|------|
-| `ui` | 用户界面组件 |
-
-#### 信号工具 (Signal)
-| 工具名 | 描述 |
-|--------|------|
-| `signal` | 信号连接管理 |
-
-#### 分组工具 (Group)
-| 工具名 | 描述 |
-|--------|------|
-| `group` | 节点分组管理 |
+- 服务仅监听 `127.0.0.1`。插件启动和 MCP 调用不依赖外部账号或云端接口。只有主动点击面板中的品牌标志、按钮或换肤卡片时，才会在系统浏览器中打开 [Studio](https://www.vberai.com/zh-CN/studio)，链接不携带项目参数。AI 客户端如何处理数据取决于其自身设置。
+- 同机程序可访问运行中的服务。部分工具能改写文件、运行项目或执行表达式。只连接可信客户端，按需禁用工具，不使用时停止服务。
+- 场景修改可能触发自动保存。文件写入和删除无法通过场景撤销恢复。建议使用版本控制，并在批量改动前保留可恢复的副本。
+- 插件设置保存在 `user://godot_mcp_settings.json`。调试模式仅输出请求编号与耗时。`game_run` 的游戏输出写入项目本地的 `user://vber_mcp_game.log`，分享前请检查内容。
 
 ## 常见问题
 
-### Q: 服务器无法启动？
-A: 请检查端口是否被占用，尝试更换端口后重启。
+**连接成功却看不到工具？** 在工具管理页检查启用数量，刷新客户端工具列表。多个项目同时运行时，逐一核对服务器页中的端口。
 
-### Q: AI 客户端无法连接？
-A:
-1. 确保 MCP 服务器正在运行（状态显示为绿色）
-2. 检查配置文件中的端口号是否正确
-3. 重启 AI 客户端
+**新建场景后修改了别的页面？** `scene_management.create` 创建文件。接着用 `open` 打开它，等 `get_current` 返回目标路径后再编辑。
 
-### Q: 修改了端口后需要做什么？
-A: 需要同时更新 AI 客户端的配置文件中的端口号，然后重启客户端。
+**截图为空？** 场景预览和游戏截图需要图形渲染环境。无显示设备时可使用 `scene_capture` 的 `json` 模式检查结构。
 
-### Q: 如何切换界面语言？
-A: 在「服务器」标签的设置区域，使用「语言」下拉框选择你需要的语言。
+## 联系我，互相学习
 
-## 许可证
+我是 Aaron（李大仙）。欢迎加微信或发邮件，聊聊你在 Godot 里用 AI 解决了什么问题，还有哪些步骤值得一起改进。
 
-本项目采用 **非商业使用许可证**。
+[**Aaron@vberai.com**](mailto:Aaron@vberai.com) · [查看「联系我」选项卡](docs/assets/zh-contact.png)
 
-### 允许：
-- 个人学习和研究使用
-- 非商业性质的开源项目使用
-- 教育和教学目的使用
+<img src="addons/godot_mcp/ui/wechat.jpg" width="264" alt="WeChat · Aaron (李大仙)">
 
-### 禁止：
-- 商业用途（包括但不限于销售、集成到商业产品中）
-- 未经授权的再分发
+## 开发与许可
 
-如需商业使用授权，请联系作者。
+已在 macOS 的 Godot 4.5.1 上进行编辑器和运行时测试。查看 [559 项动作实测报告](tests/ACTION_REPORT.md) 或按 [测试指南](tests/README.md) 复测。
 
-## 作者
-
-**LIDAXIAN**
-
-- GitHub: [https://github.com/DaxianLee/godot-mcp](https://github.com/DaxianLee/godot-mcp)
-- 微信: `lidaxian-AI`
-
-## 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-1. Fork 本仓库
-2. 创建你的功能分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交你的更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启一个 Pull Request
-
-## 致谢
-
-- [Godot Engine](https://godotengine.org/) - 开源游戏引擎
-- [Model Context Protocol](https://modelcontextprotocol.io/) - AI 交互协议规范
-
----
-
-如果这个项目对你有帮助，请给一个 Star！
+由 **vberAI** 与 **LiDaxian** 维护。基于 [Godot Engine](https://godotengine.org/) 和 [Model Context Protocol](https://modelcontextprotocol.io/)。本仓库沿用 [非商业使用许可](LICENSE)，商业使用须事先取得著作权人的书面许可。

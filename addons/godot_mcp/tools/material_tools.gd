@@ -12,13 +12,13 @@ func get_tools() -> Array[Dictionary]:
 			"description": """MATERIAL OPERATIONS: Create and manage materials.
 
 ACTIONS:
-- create: Create a new material
+- create: Create a new material at save_path
 - get_info: Get material information
 - set_property: Set a material property
 - get_property: Get a material property
 - list_properties: List all material properties
-- assign_to_node: Assign material to a node
-- duplicate: Duplicate a material
+- assign_to_node: Assign a material to the whole node. Use material_mesh.set_surface_material for one surface
+- duplicate: Duplicate a material to save_path
 - save: Save material to file
 
 MATERIAL TYPES:
@@ -35,10 +35,10 @@ COMMON PROPERTIES (StandardMaterial3D):
 - normal_scale: Normal map strength
 
 EXAMPLES:
-- Create material: {"action": "create", "type": "StandardMaterial3D", "name": "MyMaterial"}
+- Create material: {"action": "create", "type": "StandardMaterial3D", "name": "MyMaterial", "save_path": "res://metal.tres"}
 - Get info: {"action": "get_info", "path": "res://materials/metal.tres"}
 - Set property: {"action": "set_property", "path": "res://materials/metal.tres", "property": "metallic", "value": 0.9}
-- Assign to node: {"action": "assign_to_node", "material_path": "res://materials/metal.tres", "node_path": "/root/Mesh", "surface": 0}""",
+- Assign to node: {"action": "assign_to_node", "material_path": "res://materials/metal.tres", "node_path": "/root/Mesh"}""",
 			"inputSchema": {
 				"type": "object",
 				"properties": {
@@ -68,10 +68,6 @@ EXAMPLES:
 						"type": "string",
 						"description": "Target node path"
 					},
-					"surface": {
-						"type": "integer",
-						"description": "Surface index for MeshInstance3D"
-					},
 					"property": {
 						"type": "string",
 						"description": "Property name"
@@ -96,7 +92,7 @@ ACTIONS:
 - list_surfaces: List all surfaces in a mesh
 - get_surface_material: Get material assigned to a surface
 - set_surface_material: Set surface material override
-- create_primitive: Create a primitive mesh
+- create_primitive: Create a primitive mesh at save_path or assign to node_path
 - get_aabb: Get mesh bounding box
 
 PRIMITIVE TYPES:
@@ -113,11 +109,18 @@ EXAMPLES:
 - Get mesh info: {"action": "get_info", "path": "/root/MeshInstance3D"}
 - List surfaces: {"action": "list_surfaces", "path": "/root/MeshInstance3D"}
 - Set surface material: {"action": "set_surface_material", "path": "/root/MeshInstance3D", "surface": 0, "material_path": "res://materials/metal.tres"}
-- Create primitive: {"action": "create_primitive", "type": "sphere", "radius": 0.5, "height": 1.0}
+- Create primitive: {"action": "create_primitive", "type": "sphere", "radius": 0.5, "height": 1.0, "node_path": "Mesh"}
 - Get AABB: {"action": "get_aabb", "path": "/root/MeshInstance3D"}""",
 			"inputSchema": {
 				"type": "object",
 				"properties": {
+					"node_path": {"type": "string"},
+					"save_path": {"type": "string"},
+					"top_radius": {"type": "number"},
+					"bottom_radius": {"type": "number"},
+					"inner_radius": {"type": "number"},
+					"outer_radius": {"type": "number"},
+					"left_to_right": {"type": "number"},
 					"action": {
 						"type": "string",
 						"enum": ["get_info", "list_surfaces", "get_surface_material", "set_surface_material", "create_primitive", "get_aabb"],
@@ -190,7 +193,10 @@ func _execute_material(args: Dictionary) -> Dictionary:
 		"list_properties":
 			return _list_material_properties(args.get("path", ""))
 		"assign_to_node":
-			return _assign_material_to_node(args.get("material_path", ""), args.get("node_path", ""), args.get("surface", 0))
+			var source := str(args.get("material_path", ""))
+			var material := _load_material(source)
+			if not material: return _error("Material not found: " + source)
+			return _assign_node_material(args.get("node_path", ""), material, source)
 		"duplicate":
 			return _duplicate_material(args.get("path", ""), args.get("save_path", ""))
 		"save":
@@ -203,16 +209,9 @@ func _load_material(path: String) -> Material:
 	if path.is_empty():
 		return null
 
-	# Check if it's a node path with material
-	if path.contains("/"):
-		var node = _find_node_by_path(path)
-		if node:
-			if node is GeometryInstance3D and node.get_surface_override_material(0):
-				return node.get_surface_override_material(0)
-			if node is MeshInstance3D and node.mesh:
-				return node.mesh.surface_get_material(0) if node.mesh.get_surface_count() > 0 else null
-			if node is CanvasItem and "material" in node:
-				return node.material
+	if not path.begins_with("res://"):
+		var node := _find_node_by_path(path)
+		if node: return _node_material(node)
 
 	# Load from resource path
 	if not path.begins_with("res://"):
@@ -245,29 +244,8 @@ func _create_material(args: Dictionary) -> Dictionary:
 
 	material.resource_name = mat_name
 
-	# Optionally save
-	var save_path = args.get("save_path", "")
-	if not save_path.is_empty():
-		if not save_path.begins_with("res://"):
-			save_path = "res://" + save_path
-		if not save_path.ends_with(".tres") and not save_path.ends_with(".res"):
-			save_path += ".tres"
-
-		var error = ResourceSaver.save(material, save_path)
-		if error != OK:
-			return _error("Failed to save material: %s" % error_string(error))
-
-		return _success({
-			"type": type_name,
-			"name": mat_name,
-			"path": save_path
-		}, "Material created and saved")
-
-	return _success({
-		"type": type_name,
-		"name": mat_name,
-		"note": "Material created in memory. Use 'save' to persist."
-	}, "Material created")
+	return _store_resource(material, args.get("save_path", ""),
+		{"type": type_name, "name": mat_name}, "Material created and saved")
 
 
 func _get_material_info(path: String) -> Dictionary:
@@ -351,6 +329,7 @@ func _set_material_property(path: String, property: String, value) -> Dictionary
 		return _error("Property not found: %s" % property)
 
 	material.set(property, value)
+	if _save_edited_resource(material) != OK: return _error("Could not save material: " + path)
 
 	return _success({
 		"property": property,
@@ -404,69 +383,12 @@ func _list_material_properties(path: String) -> Dictionary:
 	})
 
 
-func _assign_material_to_node(material_path: String, node_path: String, surface: int) -> Dictionary:
-	if material_path.is_empty() or node_path.is_empty():
-		return _error("Both material_path and node_path are required")
-
-	var material = _load_material(material_path)
-	if not material:
-		return _error("Material not found: %s" % material_path)
-
-	var node = _find_node_by_path(node_path)
-	if not node:
-		return _error("Node not found: %s" % node_path)
-
-	if node is GeometryInstance3D:
-		node.set_surface_override_material(surface, material)
-		return _success({
-			"node": node_path,
-			"surface": surface,
-			"material": material_path
-		}, "Material assigned to surface %d" % surface)
-
-	elif node is MeshInstance2D:
-		node.material = material
-		return _success({
-			"node": node_path,
-			"material": material_path
-		}, "Material assigned")
-
-	elif node is CanvasItem and "material" in node:
-		node.material = material
-		return _success({
-			"node": node_path,
-			"material": material_path
-		}, "Material assigned")
-
-	return _error("Node does not support material assignment")
-
-
 func _duplicate_material(path: String, save_path: String) -> Dictionary:
 	var material = _load_material(path)
 	if not material:
 		return _error("Material not found: %s" % path)
 
-	var duplicated = material.duplicate(true)
-
-	if not save_path.is_empty():
-		if not save_path.begins_with("res://"):
-			save_path = "res://" + save_path
-		if not save_path.ends_with(".tres") and not save_path.ends_with(".res"):
-			save_path += ".tres"
-
-		var error = ResourceSaver.save(duplicated, save_path)
-		if error != OK:
-			return _error("Failed to save: %s" % error_string(error))
-
-		return _success({
-			"original": path,
-			"duplicate": save_path
-		}, "Material duplicated and saved")
-
-	return _success({
-		"original": path,
-		"note": "Material duplicated in memory"
-	}, "Material duplicated")
+	return _store_resource(material.duplicate(true), save_path, {"original": path}, "Material duplicated", "duplicate")
 
 
 func _save_material(path: String, save_path: String) -> Dictionary:
@@ -474,23 +396,8 @@ func _save_material(path: String, save_path: String) -> Dictionary:
 	if not material:
 		return _error("Material not found: %s" % path)
 
-	if save_path.is_empty():
-		save_path = material.resource_path
-	if save_path.is_empty():
-		return _error("Save path is required")
-
-	if not save_path.begins_with("res://"):
-		save_path = "res://" + save_path
-	if not save_path.ends_with(".tres") and not save_path.ends_with(".res"):
-		save_path += ".tres"
-
-	var error = ResourceSaver.save(material, save_path)
-	if error != OK:
-		return _error("Failed to save: %s" % error_string(error))
-
-	return _success({
-		"path": save_path
-	}, "Material saved")
+	if save_path.is_empty(): save_path = material.resource_path
+	return _store_resource(material, save_path, {}, "Material saved")
 
 
 # ==================== MESH ====================
@@ -595,7 +502,7 @@ func _list_mesh_surfaces(args: Dictionary) -> Dictionary:
 		var mat = mesh.surface_get_material(i)
 		var surface_info = {
 			"index": i,
-			"primitive_type": mesh.surface_get_primitive_type(i),
+			"primitive_type": mesh.surface_get_primitive_type(i) if mesh is ArrayMesh else Mesh.PRIMITIVE_TRIANGLES,
 			"material": null
 		}
 
@@ -624,14 +531,10 @@ func _get_surface_material(args: Dictionary) -> Dictionary:
 	if not node:
 		return _error("Node not found: %s" % path)
 
-	var material: Material = null
-
-	if node is GeometryInstance3D:
-		# First check override
-		material = node.get_surface_override_material(surface)
-		if not material and node is MeshInstance3D and node.mesh:
-			if surface < node.mesh.get_surface_count():
-				material = node.mesh.surface_get_material(surface)
+	if not node is MeshInstance3D or not node.mesh or surface < 0 or surface >= node.mesh.get_surface_count():
+		return _error("Expected a valid MeshInstance3D surface")
+	var material: Material = node.get_surface_override_material(surface)
+	if not material: material = node.mesh.surface_get_material(surface)
 
 	if material:
 		return _success({
@@ -656,12 +559,7 @@ func _set_surface_material(args: Dictionary) -> Dictionary:
 	if path.is_empty():
 		return _error("Node path is required")
 
-	var node = _find_node_by_path(path)
-	if not node:
-		return _error("Node not found: %s" % path)
-
-	if not node is GeometryInstance3D:
-		return _error("Node is not a GeometryInstance3D")
+	if surface < 0: return _error("Invalid surface index")
 
 	var material: Material = null
 	if not material_path.is_empty():
@@ -669,13 +567,7 @@ func _set_surface_material(args: Dictionary) -> Dictionary:
 		if not material:
 			return _error("Material not found: %s" % material_path)
 
-	node.set_surface_override_material(surface, material)
-
-	return _success({
-		"node": path,
-		"surface": surface,
-		"material": material_path if material else null
-	}, "Surface material set")
+	return _assign_node_material(path, material, material_path, surface)
 
 
 func _create_primitive_mesh(args: Dictionary) -> Dictionary:
@@ -736,48 +628,21 @@ func _create_primitive_mesh(args: Dictionary) -> Dictionary:
 		_:
 			return _error("Invalid primitive type: %s" % type)
 
-	# Optionally save
-	var save_path = args.get("save_path", "")
+	var save_path := str(args.get("save_path", ""))
+	var node_path := str(args.get("node_path", ""))
+	if save_path.is_empty() and node_path.is_empty(): return _error("Provide node_path or save_path")
+	var node := _find_node_by_path(node_path) if not node_path.is_empty() else null
+	if not node_path.is_empty() and not (node is MeshInstance3D or node is MeshInstance2D):
+		return _error("Expected a MeshInstance3D or MeshInstance2D")
+	var data := {"type": type, "mesh_type": mesh.get_class()}
 	if not save_path.is_empty():
-		if not save_path.begins_with("res://"):
-			save_path = "res://" + save_path
-		if not save_path.ends_with(".tres") and not save_path.ends_with(".res"):
-			save_path += ".tres"
-
-		var error = ResourceSaver.save(mesh, save_path)
-		if error != OK:
-			return _error("Failed to save: %s" % error_string(error))
-
-		return _success({
-			"type": type,
-			"mesh_type": str(mesh.get_class()),
-			"path": save_path
-		}, "Primitive mesh created and saved")
-
-	# Optionally assign to node
-	var node_path = args.get("node_path", "")
-	if not node_path.is_empty():
-		var node = _find_node_by_path(node_path)
-		if node is MeshInstance3D:
-			node.mesh = mesh
-			return _success({
-				"type": type,
-				"mesh_type": str(mesh.get_class()),
-				"assigned_to": node_path
-			}, "Primitive mesh created and assigned")
-		elif node is MeshInstance2D:
-			node.mesh = mesh
-			return _success({
-				"type": type,
-				"mesh_type": str(mesh.get_class()),
-				"assigned_to": node_path
-			}, "Primitive mesh created and assigned")
-
-	return _success({
-		"type": type,
-		"mesh_type": str(mesh.get_class()),
-		"note": "Mesh created in memory"
-	}, "Primitive mesh created")
+		var saved := _store_resource(mesh, save_path, data, "Mesh created")
+		if not saved.success: return saved
+		mesh = load(data.path)
+	if node:
+		node.mesh = mesh
+		data.assigned_to = node_path
+	return _success(data, "Primitive mesh created")
 
 
 func _get_mesh_aabb(args: Dictionary) -> Dictionary:

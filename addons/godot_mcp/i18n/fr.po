@@ -1,0 +1,511 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr\n"
+
+msgid "tab_server"
+msgstr "Serveur"
+
+msgid "tab_tools"
+msgstr "Gestion des outils"
+
+msgid "tab_config"
+msgstr "Config rapide"
+
+msgid "lbl_port"
+msgstr "Port : "
+
+msgid "port_fallback_notice"
+msgstr "Port %d occupé — basculé vers %d"
+
+msgid "chk_autostart"
+msgstr "Démarrage auto"
+
+msgid "btn_start"
+msgstr "Démarrer le serveur"
+
+msgid "btn_stop"
+msgstr "Arrêter le serveur"
+
+msgid "btn_copy"
+msgstr "Copier"
+
+msgid "running"
+msgstr "En cours d'exécution"
+
+msgid "stopped"
+msgstr "Arrêté"
+
+msgid "tools_title"
+msgstr "Outils disponibles"
+
+msgid "btn_copy_json"
+msgstr "Copier la configuration JSON"
+
+msgid "copied"
+msgstr "Copié ✓"
+
+msgid "btn_open_loc"
+msgstr "Ouvrir l'emplacement"
+
+msgid "cli_title"
+msgstr "Commandes CLI"
+
+msgid "btn_auto_config"
+msgstr "Config auto"
+
+msgid "btn_delete"
+msgstr "Supprimer"
+
+msgid "status_configured"
+msgstr "Configuré"
+
+msgid "status_not_configured"
+msgstr "Non configuré"
+
+msgid "config_failed"
+msgstr "Échec de configuration"
+
+msgid "cat_node"
+msgstr "Nœuds"
+
+msgid "catdesc_node"
+msgstr "Créer, interroger, transformer et relier les nœuds de scène"
+
+msgid "cat_scene"
+msgstr "Scènes"
+
+msgid "catdesc_scene"
+msgstr "Ouvrir, enregistrer, créer des scènes et interroger l'arborescence"
+
+msgid "cat_editor"
+msgstr "Éditeur"
+
+msgid "catdesc_editor"
+msgstr "Contrôler l'éditeur : exécution, aperçu, infos de version"
+
+msgid "cat_project"
+msgstr "Projet"
+
+msgid "catdesc_project"
+msgstr "Paramètres du projet, mappages d'entrée et version"
+
+msgid "cat_filesystem"
+msgstr "Système de fichiers"
+
+msgid "catdesc_filesystem"
+msgstr "Lire, écrire, copier et déplacer les fichiers du projet"
+
+msgid "cat_resource"
+msgstr "Ressources"
+
+msgid "catdesc_resource"
+msgstr "Interroger, créer et inspecter les ressources"
+
+msgid "cat_animation"
+msgstr "Animation"
+
+msgid "catdesc_animation"
+msgstr "Créer et modifier des animations et AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "Constructeur"
+
+msgid "catdesc_builder"
+msgstr "Construire des hiérarchies de nœuds à partir d'un arbre JSON"
+
+msgid "cat_composite"
+msgstr "Composite"
+
+msgid "catdesc_composite"
+msgstr "Opérations composites et par lots de haut niveau"
+
+msgid "cat_debug"
+msgstr "Débogage"
+
+msgid "catdesc_debug"
+msgstr "Afficher les journaux et la sortie de débogage"
+
+msgid "cat_knowledge"
+msgstr "Connaissances"
+
+msgid "catdesc_knowledge"
+msgstr "Interroger la base de connaissances intégrée et les guides"
+
+msgid "cat_validate"
+msgstr "Validation"
+
+msgid "catdesc_validate"
+msgstr "Valider les scènes et vérifier la disposition"
+
+msgid "cat_script"
+msgstr "Script"
+
+msgid "catdesc_script"
+msgstr "Créer, modifier et attacher des scripts"
+
+msgid "tooldetail_builder_tree"
+msgstr "Passez un arbre JSON décrivant les nœuds, les propriétés, les surcharges de thème, les ancres, les groupes, les signaux et les scripts.\nL'ensemble de la construction constitue une seule étape d'annulation."
+
+msgid "tooldetail_knowledge_get"
+msgstr "Sujets : index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nFiltres :\n- class:  Restreindre à un seul nom de classe (par ex. \"Button\", \"Tree\")\n- search: Filtre par sous-chaîne sur les noms/clés\n\nExemples :\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "Six catégories de vérification (toutes exécutées par défaut) :\n- missing_scripts        Le nœud a une référence de script mais le fichier n'existe pas\n- broken_node_paths      Une propriété de type NodePath pointe vers un nœud inexistant\n- dangling_signals       Connexions de signaux persistantes vers des cibles libérées/manquantes\n- off_viewport           Nœuds Control dont le rectangle est entièrement hors de la fenêtre d'affichage\n- container_anchor_misuse Un enfant de Container a des ancres non par défaut (elles seront ignorées)\n- anti_patterns          Erreurs courantes de Godot 4\n\nFiltrer via :\n- root_path:    Sous-arbre à vérifier (par défaut : racine de la scène)\n- checks:       Tableau de noms de catégories (par défaut : all)\n- severity_min: Supprimer les résultats en dessous de info|warning|error (par défaut : info)"
+
+msgid "config_failed_detail"
+msgstr "Échec de la configuration : fichier de configuration introuvable. {0} a peut-être modifié son chemin d'installation."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "debug_log"
+msgstr "Journal de débogage"
+
+msgid "tools_enabled"
+msgstr "Outils: %d/%d activés"
+
+msgid "btn_expand_all"
+msgstr "Tout déplier"
+
+msgid "btn_collapse_all"
+msgstr "Tout replier"
+
+msgid "btn_select_all"
+msgstr "Tout sélectionner"
+
+msgid "btn_deselect_all"
+msgstr "Tout désélectionner"
+
+msgid "cat_material"
+msgstr "Matériau"
+
+msgid "cat_shader"
+msgstr "Shader"
+
+msgid "cat_lighting"
+msgstr "Éclairage"
+
+msgid "cat_particles"
+msgstr "Particule"
+
+msgid "cat_tilemap"
+msgstr "TileMap"
+
+msgid "cat_geometry"
+msgstr "Géométrie"
+
+msgid "cat_physics"
+msgstr "Physique"
+
+msgid "cat_navigation"
+msgstr "Navigation"
+
+msgid "cat_audio"
+msgstr "Audio"
+
+msgid "cat_ui"
+msgstr "Interface"
+
+msgid "tooldetail_scene_management"
+msgstr "Ouvrir, enregistrer, créer et gérer les scènes"
+
+msgid "tooldetail_scene_hierarchy"
+msgstr "Obtenir la structure de l'arbre de scène et la sélection des nœuds"
+
+msgid "tooldetail_scene_run"
+msgstr "Exécuter et tester les scènes dans l'éditeur"
+
+msgid "tooldetail_node_query"
+msgstr "Rechercher et inspecter les nœuds par nom, type ou motif"
+
+msgid "tooldetail_node_lifecycle"
+msgstr "Créer, supprimer, dupliquer et instancier des nœuds"
+
+msgid "tooldetail_node_transform"
+msgstr "Modifier la position, rotation et échelle"
+
+msgid "tooldetail_node_property"
+msgstr "Obtenir et définir toute propriété de nœud"
+
+msgid "tooldetail_node_hierarchy"
+msgstr "Gérer les relations parent-enfant et l'ordre"
+
+msgid "tooldetail_node_signal"
+msgstr "Connecter, déconnecter et émettre des signaux"
+
+msgid "tooldetail_node_group"
+msgstr "Ajouter, supprimer et rechercher des groupes de nœuds"
+
+msgid "tooldetail_node_process"
+msgstr "Contrôler les modes de traitement des nœuds"
+
+msgid "tooldetail_node_metadata"
+msgstr "Obtenir et définir les métadonnées du nœud"
+
+msgid "tooldetail_node_call"
+msgstr "Appeler dynamiquement des méthodes sur les nœuds"
+
+msgid "tooldetail_node_visibility"
+msgstr "Contrôler la visibilité et les calques des nœuds"
+
+msgid "tooldetail_node_physics"
+msgstr "Configurer les propriétés physiques"
+
+msgid "tooldetail_resource_query"
+msgstr "Rechercher et inspecter les ressources"
+
+msgid "tooldetail_resource_manage"
+msgstr "Charger, enregistrer et dupliquer les ressources"
+
+msgid "tooldetail_resource_texture"
+msgstr "Gérer les ressources de texture"
+
+msgid "tooldetail_project_info"
+msgstr "Obtenir les informations et chemins du projet"
+
+msgid "tooldetail_project_settings"
+msgstr "Lire et modifier les paramètres du projet"
+
+msgid "tooldetail_project_input"
+msgstr "Gérer les mappages d'actions d'entrée"
+
+msgid "tooldetail_project_autoload"
+msgstr "Gérer les singletons autoload"
+
+msgid "tooldetail_script_manage"
+msgstr "Créer, lire et modifier des scripts"
+
+msgid "tooldetail_script_attach"
+msgstr "Attacher ou détacher des scripts des nœuds"
+
+msgid "tooldetail_script_edit"
+msgstr "Ajouter des fonctions, variables et signaux"
+
+msgid "tooldetail_script_open"
+msgstr "Ouvrir des scripts dans l'éditeur"
+
+msgid "tooldetail_editor_status"
+msgstr "Obtenir l'état de l'éditeur et les infos de scène"
+
+msgid "tooldetail_editor_settings"
+msgstr "Lire et modifier les paramètres de l'éditeur"
+
+msgid "tooldetail_editor_undo_redo"
+msgstr "Gérer les opérations annuler/rétablir"
+
+msgid "tooldetail_editor_notification"
+msgstr "Afficher les notifications et dialogues de l'éditeur"
+
+msgid "tooldetail_editor_inspector"
+msgstr "Contrôler le panneau inspecteur"
+
+msgid "tooldetail_editor_filesystem"
+msgstr "Interagir avec le dock du système de fichiers"
+
+msgid "tooldetail_editor_plugin"
+msgstr "Rechercher et gérer les plugins de l'éditeur"
+
+msgid "tooldetail_debug_log"
+msgstr "Afficher les messages de débogage et erreurs"
+
+msgid "tooldetail_debug_performance"
+msgstr "Surveiller les métriques de performance"
+
+msgid "tooldetail_debug_profiler"
+msgstr "Profiler l'exécution du code"
+
+msgid "tooldetail_debug_class_db"
+msgstr "Interroger la base de données des classes Godot"
+
+msgid "tooldetail_filesystem_directory"
+msgstr "Créer, supprimer et lister les répertoires"
+
+msgid "tooldetail_filesystem_file"
+msgstr "Lire, écrire et gérer les fichiers"
+
+msgid "tooldetail_filesystem_json"
+msgstr "Lire et écrire des fichiers JSON"
+
+msgid "tooldetail_filesystem_search"
+msgstr "Rechercher des fichiers par motif"
+
+msgid "tooldetail_animation_player"
+msgstr "Contrôler les nœuds AnimationPlayer"
+
+msgid "tooldetail_animation_animation"
+msgstr "Créer et modifier des animations"
+
+msgid "tooldetail_animation_track"
+msgstr "Ajouter et modifier des pistes d'animation"
+
+msgid "tooldetail_animation_tween"
+msgstr "Créer et contrôler des tweens"
+
+msgid "tooldetail_animation_animation_tree"
+msgstr "Configurer les arbres d'animation"
+
+msgid "tooldetail_animation_state_machine"
+msgstr "Gérer les machines à états d'animation"
+
+msgid "tooldetail_animation_blend_space"
+msgstr "Configurer les espaces de mélange"
+
+msgid "tooldetail_animation_blend_tree"
+msgstr "Configurer les nœuds d'arbre de mélange"
+
+msgid "tooldetail_material_material"
+msgstr "Créer et modifier des matériaux"
+
+msgid "tooldetail_material_mesh"
+msgstr "Gérer les ressources de maillage"
+
+msgid "tooldetail_shader_apply"
+msgstr "Appliquer des shaders aux matériaux"
+
+msgid "tooldetail_lighting_light"
+msgstr "Créer et configurer des lumières"
+
+msgid "tooldetail_lighting_environment"
+msgstr "Configurer l'environnement mondial"
+
+msgid "tooldetail_lighting_sky"
+msgstr "Configurer le ciel et l'atmosphère"
+
+msgid "tooldetail_particles_material"
+msgstr "Configurer les matériaux de particules"
+
+msgid "tooldetail_tilemap_tileset"
+msgstr "Créer et modifier des tilesets"
+
+msgid "tooldetail_geometry_csg"
+msgstr "Créer de la géométrie CSG constructive"
+
+msgid "tooldetail_geometry_gridmap"
+msgstr "Modifier les cartes de grille 3D"
+
+msgid "tooldetail_geometry_multimesh"
+msgstr "Configurer les instances multi-maillage"
+
+msgid "tooldetail_physics_physics_body"
+msgstr "Créer et configurer des corps physiques"
+
+msgid "tooldetail_physics_collision_shape"
+msgstr "Ajouter et modifier des formes de collision"
+
+msgid "tooldetail_physics_physics_joint"
+msgstr "Créer des joints et contraintes physiques"
+
+msgid "tooldetail_physics_physics_query"
+msgstr "Effectuer des requêtes physiques et raycasts"
+
+msgid "tooldetail_navigation_manage"
+msgstr "Configurer les maillages et agents de navigation"
+
+msgid "tooldetail_audio_bus"
+msgstr "Gérer les bus audio et les effets"
+
+msgid "tooldetail_audio_player"
+msgstr "Contrôler la lecture audio"
+
+msgid "tooldetail_ui_theme"
+msgstr "Créer et modifier des thèmes UI"
+
+msgid "tooldetail_ui_control"
+msgstr "Configurer les nœuds de contrôle"
+
+msgid "studio_title"
+msgstr "Relookez le lobby avec l’IA"
+
+msgid "studio_summary"
+msgstr "Gardez la disposition et redessinez le fond et les icônes pour Godot."
+
+msgid "studio_action"
+msgstr "Essayer Studio"
+
+msgid "open_studio"
+msgstr "Ouvrir vberAI"
+
+msgid "settings_title"
+msgstr "Paramètres du serveur"
+
+msgid "search_tools"
+msgstr "Rechercher un outil"
+
+msgid "no_results"
+msgstr "Aucun résultat"
+
+msgid "clients"
+msgstr "Config rapide des clients MCP"
+
+msgid "manual_config"
+msgstr "Config manuelle (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "Lancer le jeu"
+
+msgid "cat_runtime"
+msgstr "Exécution"
+
+msgid "cat_refactor"
+msgstr "Refactorisation"
+
+msgid "cat_qa"
+msgstr "Contrôles"
+
+msgid "cat_help"
+msgstr "Aide"
+
+msgid "tab_contact"
+msgstr "Me contacter"
+
+msgid "contact_title"
+msgstr "Apprenons ensemble"
+
+msgid "contact_note"
+msgstr "Scannez le code avec WeChat ou écrivez-moi par e-mail pour échanger sur vos projets Godot avec l’IA."
+
+msgid "contact_qr"
+msgstr "Code QR WeChat"
+
+msgid "startup_help"
+msgstr "Démarrer MCP à l’ouverture du projet"
+
+msgid "connections"
+msgstr "Connexions"
+
+msgid "save_settings"
+msgstr "Enregistrer"
+
+msgid "client_note"
+msgstr "Cliquez pour modifier automatiquement les fichiers de config (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "Config auto (IDE + Codex CLI)"
+
+msgid "server_address"
+msgstr "Adresse du serveur"
+
+msgid "server_name"
+msgstr "Nom du serveur"
+
+msgid "debug_help"
+msgstr "Journaliser uniquement les identifiants et les durées des requêtes"
+
+msgid "short_server"
+msgstr "Serveur"
+
+msgid "short_tools"
+msgstr "Outils"
+
+msgid "short_config"
+msgstr "Réglages"
+
+msgid "short_contact"
+msgstr "Contact"
+
+msgid "short_start"
+msgstr "Démarrer"
+
+msgid "short_stop"
+msgstr "Arrêter"

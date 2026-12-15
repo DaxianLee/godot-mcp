@@ -7,164 +7,40 @@ extends "res://addons/godot_mcp/tools/base_tools.gd"
 
 func get_tools() -> Array[Dictionary]:
 	return [
-		{
-			"name": "tileset",
-			"description": """TILESET MANAGEMENT: Manage TileSet resources.
-
-ACTIONS:
-- get_info: Get TileSet information
-- list_sources: List all sources (atlases/scenes) in TileSet
-- get_source: Get details of a specific source
-- list_tiles: List all tiles in a source
-- get_tile_data: Get custom data for a tile
-
-TILESET SOURCES:
-- Atlas Source: Image-based tiles (TileSetAtlasSource)
-- Scene Source: Scene-based tiles (TileSetScenesCollectionSource)
-
-EXAMPLES:
-- Get TileSet info: {"action": "get_info", "path": "/root/TileMap"}
-- List sources: {"action": "list_sources", "path": "/root/TileMap"}
-- List tiles: {"action": "list_tiles", "path": "/root/TileMap", "source_id": 0}
-- Get tile data: {"action": "get_tile_data", "path": "/root/TileMap", "source_id": 0, "atlas_coords": {"x": 0, "y": 0}}""",
-			"inputSchema": {
-				"type": "object",
-				"properties": {
-					"action": {
-						"type": "string",
-						"enum": ["get_info", "list_sources", "get_source", "list_tiles", "get_tile_data"],
-						"description": "TileSet action"
-					},
-					"path": {
-						"type": "string",
-						"description": "TileMap node path"
-					},
-					"tileset_path": {
-						"type": "string",
-						"description": "TileSet resource path (res://...)"
-					},
-					"source_id": {
-						"type": "integer",
-						"description": "Source ID in the TileSet"
-					},
-					"atlas_coords": {
-						"type": "object",
-						"description": "Atlas coordinates {x, y}"
-					},
-					"alternative_id": {
-						"type": "integer",
-						"description": "Alternative tile ID (default: 0)"
-					}
-				},
-				"required": ["action"]
-			}
-		},
-		{
-			"name": "tilemap",
-			"description": """TILEMAP OPERATIONS: Manipulate TileMap cells.
-
-ACTIONS:
-- get_info: Get TileMap layer information
-- get_cell: Get cell data at coordinates
-- set_cell: Set a cell to a specific tile
-- erase_cell: Erase a cell (remove tile)
-- fill_rect: Fill a rectangular area with tiles
-- clear_layer: Clear all cells in a layer
-- get_used_cells: Get all used cell coordinates
-- get_used_rect: Get bounding rectangle of used cells
-
-CELL DATA:
-- source_id: The TileSet source containing the tile
-- atlas_coords: Position in the atlas (for atlas sources)
-- alternative_id: Alternative tile variant
-
-EXAMPLES:
-- Get TileMap info: {"action": "get_info", "path": "/root/TileMap"}
-- Set cell: {"action": "set_cell", "path": "/root/TileMap", "coords": {"x": 5, "y": 3}, "source_id": 0, "atlas_coords": {"x": 0, "y": 0}}
-- Get cell: {"action": "get_cell", "path": "/root/TileMap", "coords": {"x": 5, "y": 3}}
-- Erase cell: {"action": "erase_cell", "path": "/root/TileMap", "coords": {"x": 5, "y": 3}}
-- Fill rect: {"action": "fill_rect", "path": "/root/TileMap", "rect": {"x": 0, "y": 0, "width": 10, "height": 5}, "source_id": 0, "atlas_coords": {"x": 1, "y": 0}}
-- Clear layer: {"action": "clear_layer", "path": "/root/TileMap", "layer": 0}
-- Get used cells: {"action": "get_used_cells", "path": "/root/TileMap", "layer": 0}""",
-			"inputSchema": {
-				"type": "object",
-				"properties": {
-					"action": {
-						"type": "string",
-						"enum": ["get_info", "get_cell", "set_cell", "erase_cell", "fill_rect", "clear_layer", "get_used_cells", "get_used_rect"],
-						"description": "TileMap action"
-					},
-					"path": {
-						"type": "string",
-						"description": "TileMap node path"
-					},
-					"layer": {
-						"type": "integer",
-						"description": "Layer index (default: 0)"
-					},
-					"coords": {
-						"type": "object",
-						"description": "Cell coordinates {x, y}"
-					},
-					"rect": {
-						"type": "object",
-						"description": "Rectangle {x, y, width, height}"
-					},
-					"source_id": {
-						"type": "integer",
-						"description": "TileSet source ID"
-					},
-					"atlas_coords": {
-						"type": "object",
-						"description": "Atlas coordinates {x, y}"
-					},
-					"alternative_id": {
-						"type": "integer",
-						"description": "Alternative tile ID"
-					}
-				},
-				"required": ["action", "path"]
-			}
-		}
+		_definition("cells", "Edit TileMapLayer or legacy TileMap cells. Use node_path, [x,y] coordinates and a [x,y,width,height] rectangle.",
+			["set_cell", "set_cells", "get_cell", "erase", "clear", "fill_rect", "get_used", "get_info", "get_used_rect"],
+			{"node_path": "string", "coords": "array", "source_id": "integer", "atlas_coords": "array",
+			"alternative": "integer", "cells": "array", "rect": "array", "layer": "integer"}),
+		_definition("tileset", "Inspect TileSet resources or manage a TileMapLayer atlas and its tiles.",
+			["info", "create_atlas", "add_tile", "list_tiles", "list_sources", "get_source", "get_tile_data"],
+			{"node_path": "string", "tileset_path": "string", "source_id": "integer", "texture_path": "string",
+			"region_size": "array", "size": "array", "atlas_coords": "array", "alternative_id": "integer", "auto_tiles": "boolean"})
 	]
 
 
 func execute(tool_name: String, args: Dictionary) -> Dictionary:
-	match tool_name:
-		"tileset":
-			return _execute_tileset(args)
-		"tilemap":
-			return _execute_tilemap(args)
-		_:
-			return _error("Unknown tool: %s" % tool_name)
-
-
-# ==================== TILESET ====================
-
-func _execute_tileset(args: Dictionary) -> Dictionary:
-	var action = args.get("action", "")
-
-	match action:
-		"get_info":
-			return _get_tileset_info(args)
-		"list_sources":
-			return _list_tileset_sources(args)
-		"get_source":
-			return _get_tileset_source(args)
-		"list_tiles":
-			return _list_tiles(args)
-		"get_tile_data":
-			return _get_tile_data(args)
-		_:
-			return _error("Unknown action: %s" % action)
+	var node := _find_node_by_path(args.get("node_path", "")) if args.has("node_path") else null
+	if tool_name == "cells":
+		if node is TileMap: return _execute_tilemap(args)
+		if not node is TileMapLayer: return _error("Expected a TileMapLayer or TileMap")
+		return _layer_cells(args)
+	if node is TileMapLayer and args.get("action") in ["info", "create_atlas", "add_tile", "list_tiles"]:
+		return _layer_tileset(args)
+	match args.get("action"):
+		"info": return _get_tileset_info(args)
+		"list_sources": return _list_tileset_sources(args)
+		"get_source": return _get_tileset_source(args)
+		"list_tiles": return _list_tiles(args)
+		"get_tile_data": return _get_tile_data(args)
+	return _error("A TileMapLayer is required to edit an atlas")
 
 
 func _get_tileset(args: Dictionary) -> TileSet:
 	# Try to get TileSet from TileMap node
-	var path = args.get("path", "")
+	var path = args.get("node_path", "")
 	if not path.is_empty():
 		var node = _find_node_by_path(path)
-		if node and node is TileMap:
+		if node is TileMap or node is TileMapLayer:
 			return node.tile_set
 
 	# Try to load TileSet from resource path
@@ -333,8 +209,7 @@ func _get_tile_data(args: Dictionary) -> Dictionary:
 	if not source is TileSetAtlasSource:
 		return _error("Source is not an atlas source")
 
-	var atlas_coords_dict = args.get("atlas_coords", {"x": 0, "y": 0})
-	var atlas_coords = Vector2i(int(atlas_coords_dict.get("x", 0)), int(atlas_coords_dict.get("y", 0)))
+	var atlas_coords := _xy(args.get("atlas_coords"))
 	var alternative_id = args.get("alternative_id", 0)
 
 	if not source.has_tile(atlas_coords):
@@ -368,7 +243,7 @@ func _get_tile_data(args: Dictionary) -> Dictionary:
 
 func _execute_tilemap(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
-	var path = args.get("path", "")
+	var path = args.get("node_path", "")
 
 	if path.is_empty():
 		return _error("Path is required")
@@ -386,15 +261,24 @@ func _execute_tilemap(args: Dictionary) -> Dictionary:
 			return _get_tilemap_info(tilemap)
 		"get_cell":
 			return _get_tilemap_cell(tilemap, args)
+		"set_cells":
+			if not args.get("cells") is Array: return _error("Expected an array of cells")
+			var count := 0
+			for spec in args.cells:
+				if not spec is Dictionary or not spec.has("coords"): continue
+				var result := _set_tilemap_cell(tilemap, spec.merged({"layer": args.get("layer", 0)}, true))
+				if not result.success: return result
+				count += 1
+			return _success({"written": count, "requested": args.cells.size()})
 		"set_cell":
 			return _set_tilemap_cell(tilemap, args)
-		"erase_cell":
+		"erase":
 			return _erase_tilemap_cell(tilemap, args)
 		"fill_rect":
 			return _fill_tilemap_rect(tilemap, args)
-		"clear_layer":
+		"clear":
 			return _clear_tilemap_layer(tilemap, args)
-		"get_used_cells":
+		"get_used":
 			return _get_used_cells(tilemap, args)
 		"get_used_rect":
 			return _get_used_rect(tilemap, args)
@@ -430,8 +314,7 @@ func _get_tilemap_info(tilemap: TileMap) -> Dictionary:
 
 func _get_tilemap_cell(tilemap: TileMap, args: Dictionary) -> Dictionary:
 	var layer = args.get("layer", 0)
-	var coords_dict = args.get("coords", {"x": 0, "y": 0})
-	var coords = Vector2i(int(coords_dict.get("x", 0)), int(coords_dict.get("y", 0)))
+	var coords := _xy(args.get("coords"))
 
 	if layer < 0 or layer >= tilemap.get_layers_count():
 		return _error("Invalid layer: %d" % layer)
@@ -459,12 +342,10 @@ func _get_tilemap_cell(tilemap: TileMap, args: Dictionary) -> Dictionary:
 
 func _set_tilemap_cell(tilemap: TileMap, args: Dictionary) -> Dictionary:
 	var layer = args.get("layer", 0)
-	var coords_dict = args.get("coords", {"x": 0, "y": 0})
-	var coords = Vector2i(int(coords_dict.get("x", 0)), int(coords_dict.get("y", 0)))
+	var coords := _xy(args.get("coords"))
 	var source_id = args.get("source_id", 0)
-	var atlas_coords_dict = args.get("atlas_coords", {"x": 0, "y": 0})
-	var atlas_coords = Vector2i(int(atlas_coords_dict.get("x", 0)), int(atlas_coords_dict.get("y", 0)))
-	var alternative_id = args.get("alternative_id", 0)
+	var atlas_coords := _xy(args.get("atlas_coords"))
+	var alternative_id = args.get("alternative", 0)
 
 	if layer < 0 or layer >= tilemap.get_layers_count():
 		return _error("Invalid layer: %d" % layer)
@@ -482,8 +363,7 @@ func _set_tilemap_cell(tilemap: TileMap, args: Dictionary) -> Dictionary:
 
 func _erase_tilemap_cell(tilemap: TileMap, args: Dictionary) -> Dictionary:
 	var layer = args.get("layer", 0)
-	var coords_dict = args.get("coords", {"x": 0, "y": 0})
-	var coords = Vector2i(int(coords_dict.get("x", 0)), int(coords_dict.get("y", 0)))
+	var coords := _xy(args.get("coords"))
 
 	if layer < 0 or layer >= tilemap.get_layers_count():
 		return _error("Invalid layer: %d" % layer)
@@ -498,11 +378,13 @@ func _erase_tilemap_cell(tilemap: TileMap, args: Dictionary) -> Dictionary:
 
 func _fill_tilemap_rect(tilemap: TileMap, args: Dictionary) -> Dictionary:
 	var layer = args.get("layer", 0)
-	var rect_dict = args.get("rect", {"x": 0, "y": 0, "width": 1, "height": 1})
+	var rect_dict = args.get("rect")
+	if rect_dict is Array and rect_dict.size() == 4:
+		rect_dict = {"x": rect_dict[0], "y": rect_dict[1], "width": rect_dict[2], "height": rect_dict[3]}
+	if not rect_dict is Dictionary: return _error("Expected rect=[x,y,w,h]")
 	var source_id = args.get("source_id", 0)
-	var atlas_coords_dict = args.get("atlas_coords", {"x": 0, "y": 0})
-	var atlas_coords = Vector2i(int(atlas_coords_dict.get("x", 0)), int(atlas_coords_dict.get("y", 0)))
-	var alternative_id = args.get("alternative_id", 0)
+	var atlas_coords := _xy(args.get("atlas_coords"))
+	var alternative_id = args.get("alternative", 0)
 
 	if layer < 0 or layer >= tilemap.get_layers_count():
 		return _error("Invalid layer: %d" % layer)
@@ -512,6 +394,7 @@ func _fill_tilemap_rect(tilemap: TileMap, args: Dictionary) -> Dictionary:
 	var width = int(rect_dict.get("width", 1))
 	var height = int(rect_dict.get("height", 1))
 
+	if width <= 0 or height <= 0 or width * height > 1000000: return _error("Invalid rectangle size")
 	var cells_set = 0
 	for x in range(start_x, start_x + width):
 		for y in range(start_y, start_y + height):
@@ -573,3 +456,114 @@ func _get_used_rect(tilemap: TileMap, args: Dictionary) -> Dictionary:
 			"end": _serialize_value(rect.end)
 		}
 	})
+
+
+func _xy(value, fallback := Vector2i.ZERO) -> Vector2i:
+	if value is Array and value.size() >= 2: return Vector2i(value[0], value[1])
+	if value is Dictionary: return Vector2i(value.get("x", 0), value.get("y", 0))
+	return fallback
+
+
+func _pair(v: Vector2i) -> Array:
+	return [v.x, v.y]
+
+
+func _paint(layer: TileMapLayer, coords: Vector2i, spec: Dictionary) -> void:
+	layer.set_cell(coords, spec.get("source_id", 0), _xy(spec.get("atlas_coords")), spec.get("alternative", 0))
+
+
+func _layer_cells(args: Dictionary) -> Dictionary:
+	var layer := _find_node_by_path(args.get("node_path", "")) as TileMapLayer
+	if not layer: return _error("Expected a TileMapLayer")
+	var cell := _xy(args.get("coords"))
+	match args.get("action"):
+		"get_info":
+			return _success({"name": layer.name, "enabled": layer.enabled, "has_tileset": layer.tile_set != null})
+		"get_used_rect":
+			var rect := layer.get_used_rect()
+			return _success({"used_rect": _pair(rect.position) + _pair(rect.size)})
+		"get_cell", "set_cell":
+			if args.action == "set_cell": _paint(layer, cell, args)
+			var id := layer.get_cell_source_id(cell)
+			return _success({"coords": _pair(cell), "empty": id < 0, "source_id": id,
+				"atlas_coords": _pair(layer.get_cell_atlas_coords(cell)), "alternative": layer.get_cell_alternative_tile(cell)})
+		"erase":
+			layer.erase_cell(cell)
+			return _success({"coords": _pair(cell)})
+		"clear":
+			var n := layer.get_used_cells().size()
+			layer.clear()
+			return _success({"cleared": n})
+		"get_used":
+			var used := layer.get_used_cells()
+			var r := layer.get_used_rect()
+			return _success({"count": used.size(), "used_cells": used.map(_pair), "used_rect": _pair(r.position) + _pair(r.size)})
+		"set_cells":
+			if not args.get("cells") is Array: return _error("Expected an array of cells")
+			var count := 0
+			for spec in args.cells:
+				if spec is Dictionary and spec.has("coords"):
+					_paint(layer, _xy(spec.coords), spec)
+					count += 1
+			return _success({"written": count, "requested": args.cells.size()})
+		"fill_rect":
+			var r = args.get("rect")
+			if not r is Array or r.size() != 4 or r[2] <= 0 or r[3] <= 0 or r[2]*r[3] > 1000000:
+				return _error("Expected a positive rect=[x,y,w,h] up to one million cells")
+			for x in range(int(r[2])):
+				for y in range(int(r[3])):
+					_paint(layer, Vector2i(r[0]+x, r[1]+y), args)
+			return _success({"written": int(r[2])*int(r[3]), "rect": r})
+	return _error("Unknown cell action")
+
+
+func _layer_tileset(args: Dictionary) -> Dictionary:
+	var layer := _find_node_by_path(args.node_path) as TileMapLayer
+	if not layer: return _error("Expected a TileMapLayer")
+	var tiles := layer.tile_set
+	var id := int(args.get("source_id", 0))
+	if args.action == "info":
+		if not tiles: return _success({"has_tileset": false})
+		var sources := []
+		for i in tiles.get_source_count():
+			var sid := tiles.get_source_id(i)
+			var src := tiles.get_source(sid)
+			sources.append({"id": sid, "type": src.get_class(), "tile_count": src.get_tiles_count()})
+		return _success({"has_tileset": true, "tile_size": _pair(tiles.tile_size), "source_count": sources.size(), "sources": sources})
+	if args.action == "create_atlas":
+		var path := str(args.get("texture_path", ""))
+		if not ResourceLoader.exists(path): return _error("Texture not found")
+		var texture := load(path) as Texture2D
+		var region := _xy(args.get("region_size"), Vector2i(16, 16))
+		if not texture or region.x < 1 or region.y < 1: return _error("Invalid atlas or region_size")
+		var created := tiles == null
+		if created:
+			tiles = TileSet.new()
+			tiles.tile_size = region
+			layer.tile_set = tiles
+		var atlas := TileSetAtlasSource.new()
+		atlas.texture = texture
+		atlas.texture_region_size = region
+		id = args.get("source_id", -1)
+		if id >= 0 and tiles.has_source(id): return _error("Source ID in use")
+		var grid := atlas.get_atlas_grid_size()
+		if args.get("auto_tiles", true):
+			if grid.x * grid.y > 100000: return _error("Too many tiles. Disable auto_tiles or increase region_size")
+			for x in grid.x:
+				for y in grid.y: atlas.create_tile(Vector2i(x, y))
+		id = tiles.add_source(atlas, id)
+		return _success({"source_id": id, "created_tileset": created, "texture": path, "region_size": _pair(region), "tiles_created": atlas.get_tiles_count()})
+	if not tiles or not tiles.has_source(id): return _error("Missing tileset source")
+	var atlas := tiles.get_source(id) as TileSetAtlasSource
+	if not atlas: return _error("Expected atlas source")
+	if args.action == "list_tiles":
+		var coords := []
+		for i in atlas.get_tiles_count(): coords.append(_pair(atlas.get_tile_id(i)))
+		return _success({"source_id": id, "count": coords.size(), "tiles": coords})
+	if args.action == "add_tile":
+		var cell := _xy(args.get("atlas_coords"))
+		var size := _xy(args.get("size"), Vector2i.ONE)
+		if not atlas.has_room_for_tile(cell, size, 1, Vector2i.ZERO, 1): return _error("Tile overlaps or exceeds the atlas")
+		atlas.create_tile(cell, size)
+		return _success({"source_id": id, "atlas_coords": _pair(cell), "size": _pair(size)})
+	return _error("Unknown atlas action")

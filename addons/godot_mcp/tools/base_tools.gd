@@ -2,7 +2,20 @@
 extends RefCounted
 class_name MCPBaseTool
 
-## Base class for all MCP tool executors
+## Base class for all MCP tool executors.
+##
+## All synchronous handlers share validation, request context, diagnostics and
+## auto-save. Override _run for tools that need the request context directly.
+
+const _MCPRequestContext = preload("res://addons/godot_mcp/core/request_context.gd")
+const _MCPResponse = preload("res://addons/godot_mcp/core/response_builder.gd")
+const _MCPActionSpec = preload("res://addons/godot_mcp/core/action_spec.gd")
+const _MCPNodeResolver = preload("res://addons/godot_mcp/core/node_resolver.gd")
+const _MCPProjectBinding = preload("res://addons/godot_mcp/core/project_binding.gd")
+const _MCPTimeout = preload("res://addons/godot_mcp/core/timeout_guard.gd")
+const _MCPUndo = preload("res://addons/godot_mcp/core/undo_helper.gd")
+const _MCPAutoSave = preload("res://addons/godot_mcp/core/auto_save.gd")
+
 
 func get_tools() -> Array[Dictionary]:
 	## Override to return tool definitions
@@ -10,8 +23,87 @@ func get_tools() -> Array[Dictionary]:
 
 
 func execute(tool_name: String, args: Dictionary) -> Dictionary:
-	## Override to execute tools
 	return _error("Tool not implemented: %s" % tool_name)
+
+
+func execute_framework(tool_name: String, args: Dictionary, ctx = null) -> Dictionary:
+	if ctx == null:
+		ctx = _MCPRequestContext.new()
+	ctx.record_call(_tool_category(), str(args.get("action", tool_name)))
+
+	var binding_hint: String = _MCPProjectBinding.verify()
+
+	var specs := _get_action_specs_full()
+	if not specs.is_empty():
+		var action_name: String = str(args.get("action", tool_name))
+		var v: Dictionary = _MCPActionSpec.validate(action_name, args, specs)
+		if not v.ok:
+			return _MCPResponse.fail(
+				"Invalid arguments for %s" % tool_name, ctx, v.hints
+			)
+
+	# Cooperative timeout pre-check
+	var timed = _MCPTimeout.check(ctx)
+	if timed != null:
+		return timed
+
+	# Dispatch to subclass body
+	var raw = _run(tool_name, args, ctx)
+	if not raw is Dictionary: return _MCPResponse.fail("Tool execution failed", ctx)
+
+	# Trigger auto-save if mutated
+	if ctx.mutated and _MCPAutoSave.singleton:
+		_MCPAutoSave.singleton.mark_mutated()
+
+	var hints: Array = []
+	if binding_hint != "":
+		hints.append(binding_hint)
+	return _MCPResponse.wrap(raw, ctx, hints)
+
+
+func _run(tool_name: String, args: Dictionary, _ctx) -> Dictionary:
+	return execute(tool_name, args)
+
+
+## Subclass override: short category name for batch-call detection.
+## Default derives from script filename ("scene_tools.gd" -> "scene").
+func _tool_category() -> String:
+	var script := get_script()
+	if script == null:
+		return "unknown"
+	var path = script.resource_path
+	if path == "":
+		return "unknown"
+	var base = path.get_file().get_basename()
+	return base.replace("_tools", "")
+
+
+func _get_action_specs_full() -> Dictionary:
+	var script := get_script()
+	if script == null:
+		return {}
+	var consts = script.get_script_constant_map()
+	if not consts.has("ACTION_SPECS"):
+		return {}
+	return consts["ACTION_SPECS"]
+
+
+func _resolve_node(args: Dictionary, ctx) -> Dictionary:
+	return _MCPNodeResolver.resolve(args, ctx)
+
+
+func _resolve_parent(args: Dictionary, ctx) -> Dictionary:
+	return _MCPNodeResolver.resolve_parent(args, ctx)
+
+
+func _make_undo():
+	return _MCPUndo.new()
+
+
+func _mark_mutated(ctx) -> void:
+	if ctx != null:
+		ctx.mutated = true
+		ctx.invalidate_tree_cache()
 
 
 func _success(data = null, message: String = "") -> Dictionary:
@@ -467,10 +559,12 @@ func _find_node_by_path(path: String) -> Node:
 	if not root:
 		return null
 
-	if path == "/" or path.is_empty():
+	if path in ["", ".", "/", "/root", str(root.get_path()), str(root.name), "/root/" + str(root.name)]:
 		return root
-
-	return root.get_node_or_null(path)
+	var relative := path.trim_prefix(str(root.get_path()) + "/").trim_prefix("/root/").trim_prefix(str(root.name) + "/")
+	if relative.is_absolute_path() or ".." in relative.split("/"):
+		return null
+	return root.get_node_or_null(relative)
 
 
 func _find_nodes_by_name(name_pattern: String, parent: Node = null) -> Array[Node]:
@@ -591,6 +685,11 @@ func _deserialize_value(value, reference):
 			if err == OK:
 				value = json.get_data()
 
+	if reference == null:
+		if value is String and value.begins_with("res://") and ResourceLoader.exists(value):
+			return load(value)
+		if value is Dictionary and value.has("r") and value.has("g") and value.has("b"):
+			return Color(value.r, value.g, value.b, value.get("a", 1.0))
 	match typeof(reference):
 		TYPE_VECTOR2:
 			if value is Dictionary:
@@ -685,3 +784,90 @@ func _deserialize_value(value, reference):
 					return res
 
 	return value
+
+## Shared schema builder. Untyped fields accept arbitrary JSON, e.g. property values.
+func _definition(key: String, description: String, actions: Array, fields: Dictionary = {}, required: Array = ["action"]) -> Dictionary:
+	var properties := {"action": {"type": "string", "enum": actions}}
+	for field in fields:
+		var kind = fields[field]
+		properties[field] = kind if kind is Dictionary else {"type": kind}
+	return {"name": key, "description": description, "inputSchema": {
+		"type": "object", "properties": properties, "required": required}}
+
+
+func _attach_node(parent: Node, node: Node) -> void:
+	var root := _get_edited_scene_root()
+	parent.add_child(node, true)
+	node.owner = root
+	var undo = _make_undo()
+	if undo.begin("MCP: add %s" % node.name):
+		undo.do_method(parent, "add_child", [node, true])
+		undo.do_property(node, "owner", root)
+		undo.undo_method(parent, "remove_child", [node])
+		undo.do_reference(node)
+		undo.commit_no_execute()
+
+
+func _configure(target: Object, props: Dictionary) -> Array:
+	var changed := []
+	for key in props:
+		if key in target and key not in ["script", "owner"]:
+			target.set(key, _deserialize_value(props[key], target.get(key)))
+			changed.append(key)
+	return changed
+
+
+func _create_child(type: String, args: Dictionary) -> Dictionary:
+	var parent := _find_node_by_path(args.get("parent_path", ""))
+	if not parent: return _error("Parent not found")
+	var node: Node = ClassDB.instantiate(type)
+	node.name = args.get("name", type)
+	_attach_node(parent, node)
+	return _success({"path": _get_scene_path(node), "type": type, "name": node.name})
+
+
+## A resource loaded only for a single tool call may be freed immediately
+## afterwards. Persist edits to standalone project files before returning.
+func _save_edited_resource(resource: Resource) -> Error:
+	var path := resource.resource_path
+	if path.is_empty() or "::" in path: return OK
+	if not path.begins_with("res://") or path.get_extension() not in ["tres", "res"]:
+		return ERR_FILE_BAD_PATH
+	return ResourceSaver.save(resource, path)
+
+
+# A created resource must remain addressable after the MCP request returns.
+func _store_resource(resource: Resource, path: String, data: Dictionary, message: String, field := "path") -> Dictionary:
+	if path.strip_edges().is_empty(): return _error("save_path is required")
+	if not path.begins_with("res://"): path = "res://" + path
+	if path.get_extension() not in ["tres", "res"]: path += ".tres"
+	var error := ResourceSaver.save(resource, path)
+	if error != OK: return _error("Failed to save %s: %s" % [path, error_string(error)])
+	data[field] = path
+	return _success(data, message)
+
+
+func _node_material(node: Node) -> Material:
+	if node is CanvasItem: return node.material
+	if node is GeometryInstance3D and node.material_override: return node.material_override
+	if node is MeshInstance3D and node.mesh and node.mesh.get_surface_count() > 0:
+		return node.get_active_material(0)
+	return null
+
+
+func _assign_node_material(node_path: String, material: Material, source: String, surface := -1) -> Dictionary:
+	var node := _find_node_by_path(node_path)
+	if node_path.is_empty() or not node: return _error("Expected a valid node_path")
+	var data := {"node": node_path, "material": source if material else null}
+	if surface >= 0:
+		if not node is MeshInstance3D or not node.mesh or surface >= node.mesh.get_surface_count():
+			return _error("Expected a valid MeshInstance3D surface")
+		node.set_surface_override_material(surface, material)
+		data.surface = surface
+	elif node is GeometryInstance3D:
+		node.material_override = material
+	elif node is CanvasItem:
+		node.material = material
+	else:
+		return _error("Node does not support material assignment")
+	return _success(data, "Material assigned")

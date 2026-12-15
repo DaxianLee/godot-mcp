@@ -36,9 +36,13 @@ EXAMPLES:
 			"inputSchema": {
 				"type": "object",
 				"properties": {
+					"name": {"type": "string"},
+					"send": {"type": "string"},
+					"path": {"type": "string"},
+					"bus_index": {"type": "integer"},
 					"action": {
 						"type": "string",
-						"enum": ["list", "get_info", "add", "remove", "set_volume", "set_mute", "set_solo", "set_bypass", "add_effect", "remove_effect", "get_effect", "set_effect_enabled"],
+						"enum": ["list", "get_info", "add", "remove", "set_volume", "set_mute", "set_solo", "set_bypass", "add_effect", "remove_effect", "get_effect", "set_effect_enabled", "set_send", "save_layout"],
 						"description": "Bus action"
 					},
 					"bus": {
@@ -112,9 +116,15 @@ EXAMPLES:
 			"inputSchema": {
 				"type": "object",
 				"properties": {
+					"dim": {"type": "string"},
+					"parent_path": {"type": "string"},
+					"node_path": {"type": "string"},
+					"name": {"type": "string"},
+					"props": {"type": "object"},
+					"stream_path": {"type": "string"},
 					"action": {
 						"type": "string",
-						"enum": ["list", "get_info", "play", "stop", "pause", "seek", "set_volume", "set_pitch", "set_bus", "set_stream"],
+						"enum": ["list", "get_info", "play", "stop", "pause", "seek", "set_volume", "set_pitch", "set_bus", "set_stream", "create", "configure"],
 						"description": "Player action"
 					},
 					"path": {
@@ -159,8 +169,19 @@ EXAMPLES:
 func execute(tool_name: String, args: Dictionary) -> Dictionary:
 	match tool_name:
 		"bus":
+			if args.has("bus_index"): args.bus = int(args.bus_index)
+			if args.has("name") and args.action == "add": args.bus = args.name
+			if args.action in ["set_send", "save_layout"]: return _route_bus(args)
 			return _execute_bus(args)
 		"player":
+			if args.has("node_path"): args.path = args.node_path
+			if args.has("stream_path"): args.stream = args.stream_path
+			if args.action == "create":
+				return _create_child("AudioStreamPlayer" + str(args.get("dim", "")).to_upper(), args) if args.get("dim", "") in ["", "2d", "3d"] else _error("Invalid dim")
+			if args.action == "configure":
+				var player = _get_audio_player(args.get("path", ""))
+				if not player or not args.get("props") is Dictionary: return _error("Expected an audio player and props")
+				return _success({"node": args.path, "applied": _configure(player, args.props).size()})
 			return _execute_player(args)
 		_:
 			return _error("Unknown tool: %s" % tool_name)
@@ -201,8 +222,8 @@ func _execute_bus(args: Dictionary) -> Dictionary:
 
 
 func _get_bus_index(bus) -> int:
-	if bus is int:
-		return bus
+	if bus is int or bus is float:
+		return int(bus) if bus >= 0 and bus < AudioServer.bus_count else -1
 	if bus is String:
 		for i in range(AudioServer.bus_count):
 			if AudioServer.get_bus_name(i) == bus:
@@ -219,7 +240,7 @@ func _list_buses() -> Dictionary:
 			"index": i,
 			"name": bus_name,
 			"volume_db": AudioServer.get_bus_volume_db(i),
-			"mute": AudioServer.is_bus_mute(i),
+			"mute": AudioServer.is_bus_mute(i), "muted": AudioServer.is_bus_mute(i),
 			"solo": AudioServer.is_bus_solo(i),
 			"bypass": AudioServer.is_bus_bypassing_effects(i),
 			"effect_count": AudioServer.get_bus_effect_count(i),
@@ -293,7 +314,7 @@ func _remove_bus(bus) -> Dictionary:
 	AudioServer.remove_bus(idx)
 
 	return _success({
-		"removed": bus_name
+		"index": idx, "removed": bus_name
 	}, "Bus removed")
 
 
@@ -305,7 +326,7 @@ func _set_bus_volume(bus, volume_db: float) -> Dictionary:
 	AudioServer.set_bus_volume_db(idx, volume_db)
 
 	return _success({
-		"bus": AudioServer.get_bus_name(idx),
+		"index": idx, "name": AudioServer.get_bus_name(idx), "bus": AudioServer.get_bus_name(idx),
 		"volume_db": volume_db
 	}, "Volume set")
 
@@ -318,8 +339,8 @@ func _set_bus_mute(bus, mute: bool) -> Dictionary:
 	AudioServer.set_bus_mute(idx, mute)
 
 	return _success({
-		"bus": AudioServer.get_bus_name(idx),
-		"mute": mute
+		"index": idx, "name": AudioServer.get_bus_name(idx), "bus": AudioServer.get_bus_name(idx),
+		"mute": mute, "muted": mute
 	}, "Mute %s" % ("enabled" if mute else "disabled"))
 
 
@@ -675,6 +696,22 @@ func _set_player_stream(path: String, stream_path: String) -> Dictionary:
 	player.stream = stream
 
 	return _success({
-		"path": path,
+		"node": path,
 		"stream": stream_path
 	}, "Stream set")
+
+
+func _route_bus(args: Dictionary) -> Dictionary:
+	if args.action == "save_layout":
+		var path := str(args.get("path", ProjectSettings.get_setting("audio/buses/default_bus_layout", "res://default_bus_layout.tres")))
+		if path.begins_with("uid://"):
+			var id := ResourceUID.text_to_id(path)
+			path = ResourceUID.get_id_path(id) if ResourceUID.has_id(id) else "res://default_bus_layout.tres"
+		if not path.begins_with("res://"): path = "res://" + path
+		if ResourceSaver.save(AudioServer.generate_bus_layout(), path) != OK: return _error("Could not save audio layout")
+		return _success({"path": path, "bus_count": AudioServer.bus_count})
+	var index := _get_bus_index(args.get("bus", ""))
+	var send := str(args.get("send", ""))
+	if index <= 0 or AudioServer.get_bus_index(send) < 0: return _error("Invalid bus or send target")
+	AudioServer.set_bus_send(index, send)
+	return _success({"index": index, "send": send})

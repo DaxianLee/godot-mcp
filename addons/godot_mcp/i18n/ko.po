@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko\n"
+
+msgid "tab_server"
+msgstr "서버"
+
+msgid "tab_tools"
+msgstr "도구 관리"
+
+msgid "tab_config"
+msgstr "빠른 설정"
+
+msgid "lbl_port"
+msgstr "포트: "
+
+msgid "port_fallback_notice"
+msgstr "포트 %d이(가) 사용 중이어서 %d(으)로 변경했습니다"
+
+msgid "chk_autostart"
+msgstr "자동 시작"
+
+msgid "btn_start"
+msgstr "서버 시작"
+
+msgid "btn_stop"
+msgstr "서버 중지"
+
+msgid "btn_copy"
+msgstr "복사"
+
+msgid "running"
+msgstr "실행 중"
+
+msgid "stopped"
+msgstr "중지됨"
+
+msgid "tools_title"
+msgstr "사용 가능한 도구"
+
+msgid "btn_copy_json"
+msgstr "JSON 설정 복사"
+
+msgid "copied"
+msgstr "복사됨 ✓"
+
+msgid "btn_open_loc"
+msgstr "위치 열기"
+
+msgid "cli_title"
+msgstr "CLI 명령"
+
+msgid "btn_auto_config"
+msgstr "자동 구성"
+
+msgid "btn_delete"
+msgstr "삭제"
+
+msgid "status_configured"
+msgstr "구성됨"
+
+msgid "status_not_configured"
+msgstr "구성 안 됨"
+
+msgid "config_failed"
+msgstr "구성 실패"
+
+msgid "cat_node"
+msgstr "노드"
+
+msgid "catdesc_node"
+msgstr "씬 노드 생성, 조회, 변환 및 연결"
+
+msgid "cat_scene"
+msgstr "씬"
+
+msgid "catdesc_scene"
+msgstr "씬 열기, 저장, 생성 및 트리 조회"
+
+msgid "cat_editor"
+msgstr "에디터"
+
+msgid "catdesc_editor"
+msgstr "에디터 제어: 실행, 미리보기, 버전 정보"
+
+msgid "cat_project"
+msgstr "프로젝트"
+
+msgid "catdesc_project"
+msgstr "프로젝트 설정, 입력 맵 및 버전"
+
+msgid "cat_filesystem"
+msgstr "파일 시스템"
+
+msgid "catdesc_filesystem"
+msgstr "프로젝트 파일 읽기, 쓰기, 복사 및 이동"
+
+msgid "cat_resource"
+msgstr "리소스"
+
+msgid "catdesc_resource"
+msgstr "리소스 조회, 생성 및 검사"
+
+msgid "cat_animation"
+msgstr "애니메이션"
+
+msgid "catdesc_animation"
+msgstr "애니메이션 및 AnimationPlayer 생성 및 편집"
+
+msgid "cat_builder"
+msgstr "빌더"
+
+msgid "catdesc_builder"
+msgstr "JSON 트리에서 노드 계층 구조 빌드"
+
+msgid "cat_composite"
+msgstr "복합"
+
+msgid "catdesc_composite"
+msgstr "고수준 복합 및 일괄 작업"
+
+msgid "cat_debug"
+msgstr "디버그"
+
+msgid "catdesc_debug"
+msgstr "로그 및 디버그 출력 표시"
+
+msgid "cat_knowledge"
+msgstr "지식"
+
+msgid "catdesc_knowledge"
+msgstr "내장 지식 베이스 및 가이드 조회"
+
+msgid "cat_validate"
+msgstr "검증"
+
+msgid "catdesc_validate"
+msgstr "씬 검증 및 레이아웃 확인"
+
+msgid "cat_script"
+msgstr "스크립트"
+
+msgid "catdesc_script"
+msgstr "스크립트 생성, 편집 및 연결"
+
+msgid "tooldetail_builder_tree"
+msgstr "노드, 속성, 테마 오버라이드, 앵커, 그룹, 시그널, 스크립트를 기술한 JSON 트리를 전달합니다.\n전체 구성이 하나의 실행 취소 단계입니다."
+
+msgid "tooldetail_knowledge_get"
+msgstr "토픽: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\n필터:\n- class:  단일 클래스 이름으로 제한합니다 (예: \"Button\", \"Tree\")\n- search: 이름/키에 대한 부분 문자열 필터\n\n예시:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "여섯 가지 검사 범주 (기본적으로 모두 실행):\n- missing_scripts        노드에 스크립트 참조가 있지만 파일이 존재하지 않음\n- broken_node_paths      NodePath 유형의 속성이 존재하지 않는 노드를 가리킴\n- dangling_signals       해제되었거나 없는 대상에 대한 영구 시그널 연결\n- off_viewport           사각형이 뷰포트 완전히 바깥에 있는 Control 노드\n- container_anchor_misuse Container 자식이 기본값이 아닌 앵커를 가짐 (무시됨)\n- anti_patterns          흔한 Godot 4 실수\n\n필터 지정:\n- root_path:    검사할 하위 트리 (기본값: 씬 루트)\n- checks:       범주 이름 배열 (기본값: all)\n- severity_min: info|warning|error 미만의 결과를 숨김 (기본값: info)"
+
+msgid "config_failed_detail"
+msgstr "구성 실패: 구성 파일을 찾을 수 없습니다. {0} 설치 시 경로가 변경되었을 수 있습니다."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "studio_title"
+msgstr "AI로 게임 로비 디자인 바꾸기"
+
+msgid "studio_summary"
+msgstr "버튼 배치는 유지하고 Godot 씬에 쓸 배경과 아이콘을 새로 그려 보세요."
+
+msgid "studio_action"
+msgstr "Studio 체험"
+
+msgid "open_studio"
+msgstr "vberAI 열기"
+
+msgid "settings_title"
+msgstr "서버 설정"
+
+msgid "search_tools"
+msgstr "도구 또는 작업 검색"
+
+msgid "no_results"
+msgstr "검색 결과 없음"
+
+msgid "clients"
+msgstr "MCP 클라이언트 빠른 설정"
+
+msgid "manual_config"
+msgstr "수동 구성 (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "게임 실행"
+
+msgid "cat_runtime"
+msgstr "런타임"
+
+msgid "cat_refactor"
+msgstr "리팩터링"
+
+msgid "cat_qa"
+msgstr "품질 검사"
+
+msgid "cat_help"
+msgstr "도움말"
+
+msgid "debug_log"
+msgstr "디버그 로그"
+
+msgid "tools_enabled"
+msgstr "도구 %d / %d개 활성화"
+
+msgid "btn_expand_all"
+msgstr "모두 펼치기"
+
+msgid "btn_collapse_all"
+msgstr "모두 접기"
+
+msgid "btn_select_all"
+msgstr "모두 선택"
+
+msgid "btn_deselect_all"
+msgstr "모두 해제"
+
+msgid "cat_audio"
+msgstr "오디오"
+
+msgid "cat_lighting"
+msgstr "조명"
+
+msgid "cat_tilemap"
+msgstr "타일맵"
+
+msgid "cat_geometry"
+msgstr "지오메트리"
+
+msgid "cat_particles"
+msgstr "파티클"
+
+msgid "cat_physics"
+msgstr "물리"
+
+msgid "cat_navigation"
+msgstr "내비게이션"
+
+msgid "cat_shader"
+msgstr "셰이더"
+
+msgid "cat_ui"
+msgstr "사용자 인터페이스"
+
+msgid "cat_material"
+msgstr "머티리얼"
+
+msgid "tab_contact"
+msgstr "연락하기"
+
+msgid "contact_title"
+msgstr "함께 배워요"
+
+msgid "contact_note"
+msgstr "WeChat으로 QR 코드를 스캔하거나 이메일을 보내 주세요. Godot에서 AI를 활용하는 방법을 함께 나눠요."
+
+msgid "contact_qr"
+msgstr "WeChat QR 코드"
+
+msgid "startup_help"
+msgstr "프로젝트를 열 때 MCP 시작"
+
+msgid "connections"
+msgstr "연결 수"
+
+msgid "save_settings"
+msgstr "설정 저장"
+
+msgid "client_note"
+msgstr "버튼을 클릭하여 구성 파일을 자동 수정합니다 (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "자동 구성 (IDE 에디터 + Codex CLI)"
+
+msgid "server_address"
+msgstr "서버 주소"
+
+msgid "server_name"
+msgstr "서버 이름"
+
+msgid "debug_help"
+msgstr "요청 ID와 처리 시간만 기록합니다"
+
+msgid "short_server"
+msgstr "서버"
+
+msgid "short_tools"
+msgstr "도구"
+
+msgid "short_config"
+msgstr "설정"
+
+msgid "short_contact"
+msgstr "연락처"
+
+msgid "short_start"
+msgstr "시작"
+
+msgid "short_stop"
+msgstr "중지"

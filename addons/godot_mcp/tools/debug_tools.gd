@@ -267,40 +267,24 @@ func _get_render_info() -> Dictionary:
 # ==================== PROFILER ====================
 
 func _execute_profiler(args: Dictionary) -> Dictionary:
-	var action = args.get("action", "")
+	# Godot exposes profiler controls in the editor debugger. Use its run
+	# toggle so the debugger, graph and MCP observe the same session state.
+	var action := str(args.get("action", ""))
+	var base := EditorInterface.get_base_control()
+	for profiler in base.find_children("*", "EditorProfiler", true, false):
+		var controls := profiler.find_children("*", "Button", true, false)
+		if controls.is_empty(): continue
+		var toggle := controls[0] as Button
+		if not toggle.toggle_mode: continue
+		if action != "is_active":
+			if toggle.disabled: continue
+			var enable := action == "start"
+			if toggle.button_pressed != enable:
+				toggle.button_pressed = enable
+			if toggle.button_pressed != enable: return _error("Profiler did not change state")
+		return _success({"active": toggle.button_pressed, "available": not toggle.disabled})
+	return _error("Start a game using scene_run and wait for the editor debugger to connect")
 
-	match action:
-		"start":
-			return _start_profiler()
-		"stop":
-			return _stop_profiler()
-		"is_active":
-			return _is_profiler_active()
-		_:
-			return _error("Unknown action: %s" % action)
-
-
-func _start_profiler() -> Dictionary:
-	# Note: The profiler is controlled differently in Godot 4
-	# This is a simplified interface
-	return _success({
-		"note": "Use the Debugger panel in editor to access full profiling"
-	}, "Profiler control is available in the Debugger panel")
-
-
-func _stop_profiler() -> Dictionary:
-	return _success({
-		"note": "Use the Debugger panel in editor to control profiling"
-	}, "Profiler control is available in the Debugger panel")
-
-
-func _is_profiler_active() -> Dictionary:
-	return _success({
-		"note": "Profiler status is shown in the Debugger panel"
-	})
-
-
-# ==================== CLASS DB ====================
 
 func _execute_class_db(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")

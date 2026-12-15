@@ -66,7 +66,7 @@ EXAMPLES:
 
 ACTIONS:
 - create: Create a new resource
-- import: Import external file as resource
+- import: Register a new file already placed in the project with the editor
 - copy: Copy a resource
 - move: Move/rename a resource
 - delete: Delete a resource
@@ -337,6 +337,14 @@ func _execute_manage(args: Dictionary) -> Dictionary:
 	match action:
 		"create":
 			return _create_resource(args.get("type", ""), args.get("path", ""))
+		"import":
+			var path := str(args.get("path", ""))
+			if not path.begins_with("res://"): path = "res://" + path
+			if not FileAccess.file_exists(path): return _error("Project file not found: " + path)
+			var fs := _get_filesystem()
+			if not fs or fs.is_scanning(): return _error("Wait for the editor filesystem scan to finish")
+			fs.update_file(path)
+			return _success({"path": path}, "File submitted to the editor for import")
 		"copy":
 			return _copy_resource(args.get("source", ""), args.get("dest", ""))
 		"move":

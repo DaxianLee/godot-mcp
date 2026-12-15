@@ -12,7 +12,7 @@ func get_tools() -> Array[Dictionary]:
 			"description": """THEME OPERATIONS: Create and manage UI themes.
 
 ACTIONS:
-- create: Create a new Theme resource
+- create: Create a new Theme resource at save_path
 - get_info: Get theme information
 - set_color: Set a color in the theme
 - get_color: Get a color from the theme
@@ -41,6 +41,7 @@ EXAMPLES:
 			"inputSchema": {
 				"type": "object",
 				"properties": {
+					"data_type": {"type": "string"},
 					"action": {
 						"type": "string",
 						"enum": ["create", "get_info", "set_color", "get_color", "set_constant", "get_constant", "set_font", "set_font_size", "set_stylebox", "clear_item", "copy_default", "assign_to_node"],
@@ -230,27 +231,7 @@ func _load_theme(path: String) -> Theme:
 
 
 func _create_theme(args: Dictionary) -> Dictionary:
-	var save_path = args.get("save_path", "")
-
-	var theme = Theme.new()
-
-	if not save_path.is_empty():
-		if not save_path.begins_with("res://"):
-			save_path = "res://" + save_path
-		if not save_path.ends_with(".tres") and not save_path.ends_with(".res"):
-			save_path += ".tres"
-
-		var error = ResourceSaver.save(theme, save_path)
-		if error != OK:
-			return _error("Failed to save theme: %s" % error_string(error))
-
-		return _success({
-			"path": save_path
-		}, "Theme created and saved")
-
-	return _success({
-		"note": "Theme created in memory"
-	}, "Theme created")
+	return _store_resource(Theme.new(), args.get("save_path", ""), {}, "Theme created and saved")
 
 
 func _get_theme_info(path: String) -> Dictionary:
@@ -308,6 +289,7 @@ func _set_theme_color(args: Dictionary) -> Dictionary:
 
 	theme.set_color(name, type_name, color)
 
+	if _save_edited_resource(theme) != OK: return _error("Could not save theme: " + path)
 	return _success({
 		"name": name,
 		"type": type_name,
@@ -354,6 +336,7 @@ func _set_theme_constant(args: Dictionary) -> Dictionary:
 
 	theme.set_constant(name, type_name, int(value))
 
+	if _save_edited_resource(theme) != OK: return _error("Could not save theme: " + path)
 	return _success({
 		"name": name,
 		"type": type_name,
@@ -406,6 +389,7 @@ func _set_theme_font(args: Dictionary) -> Dictionary:
 
 	theme.set_font(name, type_name, font)
 
+	if _save_edited_resource(theme) != OK: return _error("Could not save theme: " + path)
 	return _success({
 		"name": name,
 		"type": type_name,
@@ -428,6 +412,7 @@ func _set_theme_font_size(args: Dictionary) -> Dictionary:
 
 	theme.set_font_size(name, type_name, int(value))
 
+	if _save_edited_resource(theme) != OK: return _error("Could not save theme: " + path)
 	return _success({
 		"name": name,
 		"type": type_name,
@@ -480,6 +465,7 @@ func _set_theme_stylebox(args: Dictionary) -> Dictionary:
 
 	theme.set_stylebox(name, type_name, stylebox)
 
+	if _save_edited_resource(theme) != OK: return _error("Could not save theme: " + path)
 	return _success({
 		"name": name,
 		"type": type_name,
@@ -516,6 +502,7 @@ func _clear_theme_item(args: Dictionary) -> Dictionary:
 		_:
 			return _error("Invalid data type: %s" % data_type)
 
+	if _save_edited_resource(theme) != OK: return _error("Could not save theme: " + path)
 	return _success({
 		"name": name,
 		"type": type_name,
@@ -558,6 +545,7 @@ func _copy_from_default(args: Dictionary) -> Dictionary:
 			theme.set_stylebox(sb_name, type_name, sb.duplicate())
 			items_copied += 1
 
+	if _save_edited_resource(theme) != OK: return _error("Could not save theme: " + path)
 	return _success({
 		"type": type_name,
 		"items_copied": items_copied

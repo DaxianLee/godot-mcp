@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+
+msgid "tab_server"
+msgstr "الخادم"
+
+msgid "tab_tools"
+msgstr "إدارة الأدوات"
+
+msgid "tab_config"
+msgstr "إعداد سريع"
+
+msgid "lbl_port"
+msgstr "المنفذ: "
+
+msgid "port_fallback_notice"
+msgstr "المنفذ %d مشغول — تم التبديل إلى %d"
+
+msgid "chk_autostart"
+msgstr "بدء تلقائي"
+
+msgid "btn_start"
+msgstr "بدء الخادم"
+
+msgid "btn_stop"
+msgstr "إيقاف الخادم"
+
+msgid "btn_copy"
+msgstr "نسخ"
+
+msgid "running"
+msgstr "قيد التشغيل"
+
+msgid "stopped"
+msgstr "متوقف"
+
+msgid "tools_title"
+msgstr "الأدوات المتاحة"
+
+msgid "btn_copy_json"
+msgstr "نسخ إعداد JSON"
+
+msgid "copied"
+msgstr "تم النسخ ✓"
+
+msgid "btn_open_loc"
+msgstr "فتح الموقع"
+
+msgid "cli_title"
+msgstr "أوامر CLI"
+
+msgid "btn_auto_config"
+msgstr "إعداد تلقائي"
+
+msgid "btn_delete"
+msgstr "حذف"
+
+msgid "status_configured"
+msgstr "تم التكوين"
+
+msgid "status_not_configured"
+msgstr "غير مكوَّن"
+
+msgid "config_failed"
+msgstr "فشل التكوين"
+
+msgid "cat_node"
+msgstr "العُقَد"
+
+msgid "catdesc_node"
+msgstr "إنشاء عُقَد المشهد والاستعلام عنها وتحويلها وربطها"
+
+msgid "cat_scene"
+msgstr "المشاهد"
+
+msgid "catdesc_scene"
+msgstr "فتح المشاهد وحفظها وإنشاؤها والاستعلام عن الشجرة"
+
+msgid "cat_editor"
+msgstr "المحرر"
+
+msgid "catdesc_editor"
+msgstr "التحكم في المحرر: التشغيل والمعاينة ومعلومات الإصدار"
+
+msgid "cat_project"
+msgstr "المشروع"
+
+msgid "catdesc_project"
+msgstr "إعدادات المشروع وخرائط الإدخال والإصدار"
+
+msgid "cat_filesystem"
+msgstr "نظام الملفات"
+
+msgid "catdesc_filesystem"
+msgstr "قراءة ملفات المشروع وكتابتها ونسخها ونقلها"
+
+msgid "cat_resource"
+msgstr "الموارد"
+
+msgid "catdesc_resource"
+msgstr "الاستعلام عن الموارد وإنشاؤها وفحصها"
+
+msgid "cat_animation"
+msgstr "الرسوم المتحركة"
+
+msgid "catdesc_animation"
+msgstr "إنشاء الرسوم المتحركة وتحريرها و AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "المُنشئ"
+
+msgid "catdesc_builder"
+msgstr "بناء تسلسلات هرمية للعُقَد من شجرة JSON"
+
+msgid "cat_composite"
+msgstr "المركّب"
+
+msgid "catdesc_composite"
+msgstr "عمليات مركّبة ودُفعية عالية المستوى"
+
+msgid "cat_debug"
+msgstr "التصحيح"
+
+msgid "catdesc_debug"
+msgstr "طباعة السجلات ومخرجات التصحيح"
+
+msgid "cat_knowledge"
+msgstr "المعرفة"
+
+msgid "catdesc_knowledge"
+msgstr "الاستعلام عن قاعدة المعرفة والأدلة المدمجة"
+
+msgid "cat_validate"
+msgstr "التحقق"
+
+msgid "catdesc_validate"
+msgstr "التحقق من المشاهد وفحص التخطيط"
+
+msgid "cat_script"
+msgstr "البرنامج النصي"
+
+msgid "catdesc_script"
+msgstr "إنشاء البرامج النصية وتحريرها وإرفاقها"
+
+msgid "tooldetail_builder_tree"
+msgstr "مرّر شجرة JSON تصف العُقَد والخصائص وتجاوزات السمة والمرتكزات والمجموعات والإشارات والبرامج النصية.\nعملية البناء بأكملها تُعد خطوة تراجع واحدة."
+
+msgid "tooldetail_knowledge_get"
+msgstr "المواضيع: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nعوامل التصفية:\n- class:  التقييد باسم فئة واحدة (مثل \"Button\"، \"Tree\")\n- search: تصفية بسلسلة فرعية على الأسماء/المفاتيح\n\nأمثلة:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "ست فئات للفحص (تُشغَّل جميعها افتراضيًا):\n- missing_scripts        العقدة تحتوي على مرجع لبرنامج نصي لكن الملف غير موجود\n- broken_node_paths      خاصية من النوع NodePath تشير إلى عقدة غير موجودة\n- dangling_signals       اتصالات إشارات دائمة بأهداف مُحرَّرة/مفقودة\n- off_viewport           عُقَد Control يقع مستطيلها بالكامل خارج منفذ العرض\n- container_anchor_misuse عنصر فرعي لـ Container له مرتكزات غير افتراضية (سيتم تجاهلها)\n- anti_patterns          أخطاء شائعة في Godot 4\n\nالتصفية عبر:\n- root_path:    الشجرة الفرعية المراد فحصها (افتراضيًا: جذر المشهد)\n- checks:       مصفوفة بأسماء الفئات (افتراضيًا: all)\n- severity_min: إخفاء النتائج الأقل من info|warning|error (افتراضيًا: info)"
+
+msgid "config_failed_detail"
+msgstr "فشل التكوين: تعذّر العثور على ملف الإعداد. ربما غيّر {0} مسار التثبيت."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "studio_title"
+msgstr "جدّد ردهة اللعبة بالذكاء الاصطناعي"
+
+msgid "studio_summary"
+msgstr "احتفظ بتخطيط الأزرار وأعد رسم الخلفية والأيقونات لمشهد Godot."
+
+msgid "studio_action"
+msgstr "جرّب Studio"
+
+msgid "open_studio"
+msgstr "فتح vberAI"
+
+msgid "settings_title"
+msgstr "إعدادات الخادم"
+
+msgid "search_tools"
+msgstr "بحث عن أداة"
+
+msgid "no_results"
+msgstr "لا توجد نتائج"
+
+msgid "clients"
+msgstr "إعداد سريع لعملاء MCP"
+
+msgid "manual_config"
+msgstr "إعداد يدوي (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "تشغيل اللعبة"
+
+msgid "cat_runtime"
+msgstr "وقت التشغيل"
+
+msgid "cat_refactor"
+msgstr "إعادة الهيكلة"
+
+msgid "cat_qa"
+msgstr "الفحوصات"
+
+msgid "cat_help"
+msgstr "المساعدة"
+
+msgid "debug_log"
+msgstr "سجل التصحيح"
+
+msgid "tools_enabled"
+msgstr "الأدوات المفعّلة %d من %d"
+
+msgid "btn_expand_all"
+msgstr "توسيع الكل"
+
+msgid "btn_collapse_all"
+msgstr "طي الكل"
+
+msgid "btn_select_all"
+msgstr "تحديد الكل"
+
+msgid "btn_deselect_all"
+msgstr "إلغاء تحديد الكل"
+
+msgid "cat_audio"
+msgstr "الصوت"
+
+msgid "cat_lighting"
+msgstr "الإضاءة"
+
+msgid "cat_tilemap"
+msgstr "خريطة البلاطات"
+
+msgid "cat_geometry"
+msgstr "الهندسة"
+
+msgid "cat_particles"
+msgstr "الجسيمات"
+
+msgid "cat_physics"
+msgstr "الفيزياء"
+
+msgid "cat_navigation"
+msgstr "الملاحة"
+
+msgid "cat_shader"
+msgstr "المظللات"
+
+msgid "cat_ui"
+msgstr "واجهة المستخدم"
+
+msgid "cat_material"
+msgstr "الخامات"
+
+msgid "tab_contact"
+msgstr "تواصل معي"
+
+msgid "contact_title"
+msgstr "لنتعلم معًا"
+
+msgid "contact_note"
+msgstr "امسح الرمز عبر WeChat أو راسلني بالبريد الإلكتروني لنتبادل تجارب استخدام الذكاء الاصطناعي في Godot."
+
+msgid "contact_qr"
+msgstr "رمز WeChat"
+
+msgid "startup_help"
+msgstr "تشغيل MCP عند فتح المشروع"
+
+msgid "connections"
+msgstr "الاتصالات"
+
+msgid "save_settings"
+msgstr "حفظ"
+
+msgid "client_note"
+msgstr "انقر لتعديل ملفات التكوين تلقائيًا (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "إعداد تلقائي (IDE + Codex CLI)"
+
+msgid "server_address"
+msgstr "عنوان الخادم"
+
+msgid "server_name"
+msgstr "اسم الخادم"
+
+msgid "debug_help"
+msgstr "تسجيل معرّف الطلب ومدته فقط"
+
+msgid "short_server"
+msgstr "الخادم"
+
+msgid "short_tools"
+msgstr "الأدوات"
+
+msgid "short_config"
+msgstr "الإعداد"
+
+msgid "short_contact"
+msgstr "تواصل"
+
+msgid "short_start"
+msgstr "تشغيل"
+
+msgid "short_stop"
+msgstr "إيقاف"

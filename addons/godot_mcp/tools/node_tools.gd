@@ -30,7 +30,7 @@ EXAMPLES:
 			"inputSchema": {
 				"type": "object",
 				"properties": {
-					"action": {"type": "string", "enum": ["find_by_name", "find_by_type", "find_children", "find_parent", "get_info", "get_children", "get_path_to", "tree_string"]},
+					"action": {"type": "string", "enum": ["find_by_name", "find_by_type", "find_children", "find_parent", "get_info", "get_children", "get_path_to", "tree_string", "get_properties"]},
 					"pattern": {"type": "string", "description": "Name pattern (supports * and ? wildcards)"},
 					"type": {"type": "string", "description": "Node class type"},
 					"path": {"type": "string", "description": "Node path"},
@@ -109,7 +109,11 @@ EXAMPLES:
 			"inputSchema": {
 				"type": "object",
 				"properties": {
-					"action": {"type": "string", "enum": ["set_position", "set_rotation", "set_rotation_degrees", "set_scale", "get_transform", "move", "rotate", "look_at", "reset"]},
+					"rotation": {"type": "number"},
+					"scale_x": {"type": "number"},
+					"scale_y": {"type": "number"},
+					"scale_z": {"type": "number"},
+					"action": {"type": "string", "enum": ["set_position", "set_rotation", "set_rotation_degrees", "set_scale", "get_transform", "move", "rotate", "look_at", "reset", "set_transform"]},
 					"path": {"type": "string"},
 					"x": {"type": "number"},
 					"y": {"type": "number"},
@@ -192,6 +196,8 @@ EXAMPLES:
 ACTIONS:
 - list: List all signals on a node
 - has: Check if node has a signal
+- get_info: Get signal arguments and connections
+- list_all_connections: Collect connections across the scene
 - get_connections: Get outgoing connections for a signal
 - get_incoming: Get signals connected TO this node
 - connect: Connect signal to method
@@ -216,7 +222,7 @@ EXAMPLES:
 			"inputSchema": {
 				"type": "object",
 				"properties": {
-					"action": {"type": "string", "enum": ["list", "has", "get_connections", "get_incoming", "connect", "disconnect", "disconnect_all", "is_connected", "emit", "add_user_signal", "remove_user_signal"]},
+					"action": {"type": "string", "enum": ["list", "has", "get_info", "list_all_connections", "get_connections", "get_incoming", "connect", "disconnect", "disconnect_all", "is_connected", "emit", "add_user_signal", "remove_user_signal"]},
 					"path": {"type": "string"},
 					"source_path": {"type": "string"},
 					"target_path": {"type": "string"},
@@ -275,7 +281,6 @@ EXAMPLES:
 ACTIONS:
 - get_status: Get all process flags status
 - set_process: Enable/disable _process()
-- set_physics_process: Enable/disable _physics_process()
 - set_input: Enable/disable _input()
 - set_unhandled_input: Enable/disable _unhandled_input()
 - set_unhandled_key_input: Enable/disable _unhandled_key_input()
@@ -295,7 +300,7 @@ EXAMPLES:
 			"inputSchema": {
 				"type": "object",
 				"properties": {
-					"action": {"type": "string", "enum": ["get_status", "set_process", "set_physics_process", "set_input", "set_unhandled_input", "set_unhandled_key_input", "set_shortcut_input", "set_process_mode", "set_process_priority", "set_physics_priority"]},
+					"action": {"type": "string", "enum": ["get_status", "set_process", "set_input", "set_unhandled_input", "set_unhandled_key_input", "set_shortcut_input", "set_process_mode", "set_process_priority", "set_physics_priority"]},
 					"path": {"type": "string"},
 					"enabled": {"type": "boolean"},
 					"mode": {"type": "string", "enum": ["inherit", "pausable", "when_paused", "always", "disabled"]},
@@ -378,18 +383,19 @@ ACTIONS:
 - set_y_sort: Enable Y-sorting
 - set_modulate: Set color modulation
 - set_self_modulate: Set self modulation only
-- set_visibility_layer: Set visibility layer bits
+- set_layer: Set visibility layer bits with layer
 
 EXAMPLES:
 - Hide: {"action": "hide", "path": "/root/Enemy"}
-- Z-index: {"action": "set_z_index", "path": "/root/Player", "value": 10}
+- Z-index: {"action": "set_z_index", "path": "/root/Player", "z_index": 10}
 - Modulate: {"action": "set_modulate", "path": "/root/Sprite", "color": {"r": 1, "g": 0, "b": 0, "a": 0.5}}""",
 			"inputSchema": {
 				"type": "object",
 				"properties": {
-					"action": {"type": "string", "enum": ["show", "hide", "toggle", "is_visible", "set_z_index", "set_z_relative", "set_y_sort", "set_modulate", "set_self_modulate", "set_visibility_layer"]},
+					"layer": {"type": "integer"},
+					"z_index": {"type": "integer"},
+					"action": {"type": "string", "enum": ["show", "hide", "toggle", "is_visible", "set_z_index", "set_z_relative", "set_y_sort", "set_modulate", "set_self_modulate", "set_layer"]},
 					"path": {"type": "string"},
-					"value": {},
 					"color": {"type": "object"},
 					"enabled": {"type": "boolean"}
 				},
@@ -403,10 +409,11 @@ EXAMPLES:
 
 ACTIONS:
 - get_collision_info: Get collision layer/mask info
+- set_physics_process: Toggle physics processing using enabled
 - set_collision_layer: Set collision layer (bitmask or layer number)
 - set_collision_mask: Set collision mask
-- set_collision_layer_value: Set specific layer bit
-- set_collision_mask_value: Set specific mask bit
+- add_collision_layer / remove_collision_layer: Change a layer bit
+- add_collision_mask / remove_collision_mask: Change a mask bit
 - apply_impulse: Apply impulse to RigidBody
 - apply_force: Apply force to RigidBody
 - apply_torque: Apply rotational force
@@ -417,15 +424,17 @@ LAYER HELPERS: Use layer numbers 1-32 or bitmask.
 
 EXAMPLES:
 - Get info: {"action": "get_collision_info", "path": "/root/Player"}
-- Set layer: {"action": "set_collision_layer_value", "path": "/root/Player", "layer": 1, "value": true}
+- Set layer: {"action": "add_collision_layer", "path": "/root/Player", "layer": 1}
 - Apply impulse: {"action": "apply_impulse", "path": "/root/Ball", "x": 100, "y": -200}
 - Set velocity: {"action": "set_linear_velocity", "path": "/root/Projectile", "x": 500, "y": 0}""",
 			"inputSchema": {
 				"type": "object",
 				"properties": {
-					"action": {"type": "string", "enum": ["get_collision_info", "set_collision_layer", "set_collision_mask", "set_collision_layer_value", "set_collision_mask_value", "apply_impulse", "apply_force", "apply_torque", "set_linear_velocity", "set_angular_velocity"]},
+					"enabled": {"type": "boolean"},
+					"action": {"type": "string", "enum": ["get_collision_info", "set_collision_layer", "set_collision_mask", "apply_impulse", "apply_force", "apply_torque", "set_linear_velocity", "set_angular_velocity", "add_collision_layer", "remove_collision_layer", "add_collision_mask", "remove_collision_mask", "set_physics_process"]},
 					"path": {"type": "string"},
 					"layer": {"type": "integer"},
+					"position": {"type": "object"},
 					"value": {},
 					"x": {"type": "number"},
 					"y": {"type": "number"},
@@ -468,6 +477,8 @@ func _execute_query(args: Dictionary) -> Dictionary:
 			return _find_children(args)
 		"find_parent":
 			return _find_parent(args.get("path", ""), args.get("pattern", ""))
+		"get_properties":
+			return _get_node_properties(args.get("path", ""))
 		"get_info":
 			return _get_node_info(args.get("path", ""))
 		"get_children":
@@ -646,6 +657,8 @@ func _create_node(type_name: String, node_name: String, parent_path: String) -> 
 	if not parent:
 		return _error("Parent node not found: %s" % parent_path)
 
+	if not ClassDB.can_instantiate(type_name) or not ClassDB.is_parent_class(type_name, "Node"):
+		return _error("Not an instantiable node type: %s" % type_name)
 	var node = ClassDB.instantiate(type_name)
 	if not node:
 		return _error("Failed to create node of type: %s" % type_name)
@@ -653,8 +666,7 @@ func _create_node(type_name: String, node_name: String, parent_path: String) -> 
 	if not node_name.is_empty():
 		node.name = node_name
 
-	parent.add_child(node)
-	node.owner = _get_edited_scene_root()
+	_attach_node(parent, node)
 
 	return _success({
 		"path": _get_scene_path(node),
@@ -675,7 +687,19 @@ func _delete_node(path: String) -> Dictionary:
 		return _error("Cannot delete scene root node")
 
 	var name = str(node.name)
-	node.queue_free()
+	var parent = node.get_parent()
+	var undo = _make_undo()
+	if undo.begin("MCP: delete %s" % name):
+		undo.do_method(parent, "remove_child", [node])
+		undo.undo_method(parent, "add_child", [node])
+		undo.undo_method(parent, "move_child", [node, node.get_index()])
+		for item in [node] + node.find_children("*", "", true, false):
+			if item.owner == _get_edited_scene_root():
+				undo.undo_property(item, "owner", item.owner)
+		undo.undo_reference(node)
+		undo.commit()
+	else:
+		node.queue_free()
 
 	return _success({"deleted": path}, "Node deleted: %s" % name)
 
@@ -697,6 +721,7 @@ func _duplicate_node(path: String, new_name: String, flags: Array) -> Dictionary
 	if "scripts" in flags or flags.is_empty():
 		flag_value |= Node.DUPLICATE_SCRIPTS
 
+	if node == _get_edited_scene_root(): return _error("Cannot duplicate the scene root")
 	var duplicated = node.duplicate(flag_value)
 	if not duplicated:
 		return _error("Failed to duplicate node")
@@ -705,8 +730,7 @@ func _duplicate_node(path: String, new_name: String, flags: Array) -> Dictionary
 		duplicated.name = new_name
 
 	var parent = node.get_parent()
-	parent.add_child(duplicated)
-	duplicated.owner = _get_edited_scene_root()
+	_attach_node(parent, duplicated)
 
 	return _success({
 		"original": path,
@@ -741,8 +765,7 @@ func _instantiate_scene(scene_path: String, parent_path: String, instance_name: 
 		instance.queue_free()
 		return _error("Parent node not found: %s" % parent_path)
 
-	parent.add_child(instance)
-	instance.owner = _get_edited_scene_root()
+	_attach_node(parent, instance)
 
 	return _success({
 		"scene": scene_path,
@@ -763,7 +786,16 @@ func _replace_node(path: String, new_node_path: String) -> Dictionary:
 	if not new_node:
 		return _error("New node not found: %s" % new_node_path)
 
+	if node == new_node or not node.get_parent() or node == _get_edited_scene_root():
+		return _error("Expected two different non-root nodes")
+	if node.is_ancestor_of(new_node) or new_node.is_ancestor_of(node):
+		return _error("Replacement cannot be a parent or descendant")
+	var owner: Node = node.owner
+	var replacement_parent: Node = new_node.get_parent()
+	if replacement_parent: replacement_parent.remove_child(new_node)
 	node.replace_by(new_node)
+	new_node.owner = owner
+	node.queue_free()
 
 	return _success({
 		"replaced": path,
@@ -798,6 +830,7 @@ func _execute_transform(args: Dictionary) -> Dictionary:
 		"set_rotation": return _set_rotation(node, args.get("radians", 0.0), args)
 		"set_rotation_degrees": return _set_rotation(node, deg_to_rad(args.get("degrees", 0.0)), args)
 		"set_scale": return _set_scale(node, args)
+		"set_transform": return _set_transform(node, args)
 		"get_transform": return _get_transform(node)
 		"move": return _move_node(node, args)
 		"rotate": return _rotate_node(node, args)
@@ -1092,7 +1125,13 @@ func _set_property(node: Node, property: String, value) -> Dictionary:
 	var converted_value = _deserialize_value(value, current_value)
 	var old_value = _serialize_value(current_value)
 
-	node.set(property, converted_value)
+	var undo = _make_undo()
+	if undo.begin("MCP: set %s.%s" % [node.name, property]):
+		undo.do_property(node, property, converted_value)
+		undo.undo_property(node, property, current_value)
+		undo.commit()
+	else:
+		node.set(property, converted_value)
 
 	var new_value = _serialize_value(node.get(property))
 
@@ -1152,8 +1191,10 @@ func _reset_property(node: Node, property: String) -> Dictionary:
 	var default_instance = ClassDB.instantiate(node.get_class())
 	if default_instance:
 		var default_value = default_instance.get(property)
-		node.set(property, default_value)
-		default_instance.queue_free()
+		default_instance.free()
+		if property not in node: return _error("Unknown property: " + property)
+		var result := _set_property(node, property, default_value)
+		if not result.success: return result
 		return _success({
 			"property": property,
 			"value": _serialize_value(node.get(property))
@@ -1211,9 +1252,18 @@ func _reparent_node(node: Node, new_parent_path: String, keep_global: bool) -> D
 	if node == _get_edited_scene_root():
 		return _error("Cannot reparent scene root")
 
-	var old_parent_path = _get_scene_path(node.get_parent())
-	node.reparent(new_parent, keep_global)
-	node.owner = _get_edited_scene_root()
+	if node == new_parent or node.is_ancestor_of(new_parent):
+		return _error("Cannot reparent a node under itself or its descendants")
+	var old_parent := node.get_parent()
+	var old_parent_path := _get_scene_path(old_parent)
+	var undo = _make_undo()
+	if undo.begin("MCP: reparent %s" % node.name):
+		undo.do_method(node, "reparent", [new_parent, keep_global])
+		undo.undo_method(node, "reparent", [old_parent, keep_global])
+		undo.undo_method(old_parent, "move_child", [node, node.get_index()])
+		undo.commit()
+	else:
+		node.reparent(new_parent, keep_global)
 
 	return _success({
 		"path": _get_scene_path(node),
@@ -1298,6 +1348,8 @@ func _execute_signal(args: Dictionary) -> Dictionary:
 
 	match action:
 		"list": return _list_signals(args.get("path", ""))
+		"get_info": return _get_signal_info(args.get("path", ""), args.get("signal_name", ""))
+		"list_all_connections": return _list_all_connections()
 		"has": return _has_signal(args.get("path", ""), args.get("signal_name", ""))
 		"get_connections": return _get_signal_connections(args.get("path", ""), args.get("signal_name", ""))
 		"get_incoming": return _get_incoming_connections(args.get("path", ""))
@@ -1328,6 +1380,52 @@ func _list_signals(path: String) -> Dictionary:
 		signals.append(sig_info)
 
 	return _success({"path": path, "count": signals.size(), "signals": signals})
+
+
+func _get_signal_info(path: String, signal_name: String) -> Dictionary:
+	var node := _find_node_by_path(path)
+	if not node or not node.has_signal(signal_name): return _error("Signal not found")
+	var result := _get_signal_connections(path, signal_name)
+	result.data.connection_count = result.data.count
+	result.data.args = []
+	for sig in node.get_signal_list():
+		if sig.name == signal_name:
+			for arg in sig.args:
+				result.data.args.append({"name": arg.name, "type": type_string(arg.type), "class_name": arg.get("class_name", "")})
+			break
+	return result
+
+
+func _list_all_connections() -> Dictionary:
+	var root = _get_edited_scene_root()
+	if not root:
+		return _error("No scene open")
+
+	var all_connections: Array[Dictionary] = []
+	_collect_connections(root, all_connections)
+
+	return _success({
+		"count": all_connections.size(),
+		"connections": all_connections
+	})
+
+
+func _collect_connections(node: Node, result: Array[Dictionary]) -> void:
+	var signal_list = node.get_signal_list()
+
+	for sig in signal_list:
+		var connections = node.get_signal_connection_list(sig["name"])
+		for conn in connections:
+			var target_obj = conn["callable"].get_object()
+			result.append({
+				"source": _get_scene_path(node),
+				"signal": sig["name"],
+				"target": _get_scene_path(target_obj) if target_obj and target_obj is Node else str(target_obj),
+				"method": conn["callable"].get_method()
+			})
+
+	for child in node.get_children():
+		_collect_connections(child, result)
 
 
 func _has_signal(path: String, signal_name: String) -> Dictionary:
@@ -1381,11 +1479,12 @@ func _get_incoming_connections(path: String) -> Dictionary:
 
 
 func _connect_signal(args: Dictionary) -> Dictionary:
-	var source_path = args.get("source_path", args.get("path", ""))
+	var source_path = args.get("source_path", "")
+	if source_path.is_empty(): return _error("source_path is required")
 	var signal_name = args.get("signal_name", "")
 	var target_path = args.get("target_path", "")
 	var method = args.get("method", "")
-	var flags_array = args.get("flags", [])
+	var flags_array = args.get("flags", ["persist"])
 
 	if signal_name.is_empty() or method.is_empty():
 		return _error("Signal name and method are required")
@@ -1407,6 +1506,7 @@ func _connect_signal(args: Dictionary) -> Dictionary:
 		return _error("Signal already connected")
 
 	# Build flags
+	if not flags_array is Array: return _error("Expected an array of connection flags")
 	var flags = 0
 	for flag in flags_array:
 		match flag.to_lower():
@@ -1428,7 +1528,8 @@ func _connect_signal(args: Dictionary) -> Dictionary:
 
 
 func _disconnect_signal(args: Dictionary) -> Dictionary:
-	var source_path = args.get("source_path", args.get("path", ""))
+	var source_path = args.get("source_path", "")
+	if source_path.is_empty(): return _error("source_path is required")
 	var signal_name = args.get("signal_name", "")
 	var target_path = args.get("target_path", "")
 	var method = args.get("method", "")
@@ -1482,7 +1583,8 @@ func _disconnect_all(path: String, signal_name: String) -> Dictionary:
 
 
 func _is_signal_connected(args: Dictionary) -> Dictionary:
-	var source_path = args.get("source_path", args.get("path", ""))
+	var source_path = args.get("source_path", "")
+	if source_path.is_empty(): return _error("source_path is required")
 	var signal_name = args.get("signal_name", "")
 	var target_path = args.get("target_path", "")
 	var method = args.get("method", "")
@@ -1777,7 +1879,6 @@ func _execute_process(args: Dictionary) -> Dictionary:
 	match action:
 		"get_status": return _get_process_status(node)
 		"set_process": return _set_process_flag(node, "process", args.get("enabled", true))
-		"set_physics_process": return _set_process_flag(node, "physics_process", args.get("enabled", true))
 		"set_input": return _set_process_flag(node, "input", args.get("enabled", true))
 		"set_unhandled_input": return _set_process_flag(node, "unhandled_input", args.get("enabled", true))
 		"set_unhandled_key_input": return _set_process_flag(node, "unhandled_key_input", args.get("enabled", true))
@@ -1807,7 +1908,6 @@ func _get_process_status(node: Node) -> Dictionary:
 func _set_process_flag(node: Node, flag_type: String, enabled: bool) -> Dictionary:
 	match flag_type:
 		"process": node.set_process(enabled)
-		"physics_process": node.set_physics_process(enabled)
 		"input": node.set_process_input(enabled)
 		"unhandled_input": node.set_process_unhandled_input(enabled)
 		"unhandled_key_input": node.set_process_unhandled_key_input(enabled)
@@ -2063,12 +2163,12 @@ func _execute_visibility(args: Dictionary) -> Dictionary:
 		"hide": return _set_visible(node, false)
 		"toggle": return _toggle_visible(node)
 		"is_visible": return _is_visible(node)
-		"set_z_index": return _set_z_index(node, args.get("value", 0))
+		"set_layer": return _set_visibility_layer(node, args.get("layer", 1))
+		"set_z_index": return _set_z_index(node, args.get("z_index", 0))
 		"set_z_relative": return _set_z_relative(node, args.get("enabled", true))
 		"set_y_sort": return _set_y_sort(node, args.get("enabled", true))
 		"set_modulate": return _set_modulate(node, args.get("color", {}))
 		"set_self_modulate": return _set_self_modulate(node, args.get("color", {}))
-		"set_visibility_layer": return _set_visibility_layer(node, args.get("value", 1))
 		_: return _error("Unknown action: %s" % action)
 
 
@@ -2177,12 +2277,12 @@ func _set_self_modulate(node: Node, color_dict: Dictionary) -> Dictionary:
 func _set_visibility_layer(node: Node, layer: int) -> Dictionary:
 	if node is CanvasItem:
 		node.visibility_layer = layer
-	elif node is Node3D:
+	elif node is VisualInstance3D:
 		node.layers = layer
 	else:
 		return _error("Node does not support visibility layers")
 
-	return _success({"path": _get_scene_path(node), "visibility_layer": layer}, "Visibility layer set")
+	return _success({"path": _get_scene_path(node), "layer": layer}, "Visibility layer set")
 
 
 # ==================== PHYSICS ====================
@@ -2199,11 +2299,16 @@ func _execute_physics(args: Dictionary) -> Dictionary:
 		return _error("Node not found: %s" % path)
 
 	match action:
+		"set_physics_process":
+			node.set_physics_process(args.get("enabled", true))
+			return _success({"path": _get_scene_path(node), "physics_process": node.is_physics_processing()})
+		"add_collision_layer", "remove_collision_layer":
+			return _set_collision_layer_value(node, args.get("layer", 1), action == "add_collision_layer")
+		"add_collision_mask", "remove_collision_mask":
+			return _set_collision_mask_value(node, args.get("layer", 1), action == "add_collision_mask")
 		"get_collision_info": return _get_collision_info(node)
-		"set_collision_layer": return _set_collision_layer(node, args.get("value", 1))
-		"set_collision_mask": return _set_collision_mask(node, args.get("value", 1))
-		"set_collision_layer_value": return _set_collision_layer_value(node, args.get("layer", 1), args.get("value", true))
-		"set_collision_mask_value": return _set_collision_mask_value(node, args.get("layer", 1), args.get("value", true))
+		"set_collision_layer": return _set_collision_layer(node, args.get("layer", 1))
+		"set_collision_mask": return _set_collision_mask(node, args.get("layer", 1))
 		"apply_impulse": return _apply_impulse(node, args)
 		"apply_force": return _apply_force(node, args)
 		"apply_torque": return _apply_torque(node, args)
@@ -2272,7 +2377,7 @@ func _set_collision_layer_value(node: Node, layer: int, value: bool) -> Dictiona
 	else:
 		return _error("Node is not a collision object")
 
-	return _success({"path": _get_scene_path(node), "layer": layer, "value": value}, "Collision layer value set")
+	return _success({"path": _get_scene_path(node), ("added_layer" if value else "removed_layer"): layer}, "Collision layer value set")
 
 
 func _set_collision_mask_value(node: Node, layer: int, value: bool) -> Dictionary:
@@ -2286,7 +2391,7 @@ func _set_collision_mask_value(node: Node, layer: int, value: bool) -> Dictionar
 	else:
 		return _error("Node is not a collision object")
 
-	return _success({"path": _get_scene_path(node), "layer": layer, "value": value}, "Collision mask value set")
+	return _success({"path": _get_scene_path(node), ("added_mask" if value else "removed_mask"): layer}, "Collision mask value set")
 
 
 func _apply_impulse(node: Node, args: Dictionary) -> Dictionary:
@@ -2294,10 +2399,11 @@ func _apply_impulse(node: Node, args: Dictionary) -> Dictionary:
 	var y = args.get("y", 0.0)
 	var z = args.get("z", 0.0)
 
+	var pos: Dictionary = args.get("position", {})
 	if node is RigidBody2D:
-		node.apply_impulse(Vector2(x, y))
+		node.apply_impulse(Vector2(x, y), Vector2(pos.get("x", 0), pos.get("y", 0)))
 	elif node is RigidBody3D:
-		node.apply_impulse(Vector3(x, y, z))
+		node.apply_impulse(Vector3(x, y, z), Vector3(pos.get("x", 0), pos.get("y", 0), pos.get("z", 0)))
 	else:
 		return _error("Node is not a RigidBody")
 
@@ -2309,10 +2415,11 @@ func _apply_force(node: Node, args: Dictionary) -> Dictionary:
 	var y = args.get("y", 0.0)
 	var z = args.get("z", 0.0)
 
+	var pos: Dictionary = args.get("position", {})
 	if node is RigidBody2D:
-		node.apply_force(Vector2(x, y))
+		node.apply_force(Vector2(x, y), Vector2(pos.get("x", 0), pos.get("y", 0)))
 	elif node is RigidBody3D:
-		node.apply_force(Vector3(x, y, z))
+		node.apply_force(Vector3(x, y, z), Vector3(pos.get("x", 0), pos.get("y", 0), pos.get("z", 0)))
 	else:
 		return _error("Node is not a RigidBody")
 
@@ -2459,3 +2566,56 @@ func _deserialize_value(value, reference):
 				return load(value)
 
 	return value
+
+
+func _get_node_properties(path: String) -> Dictionary:
+	var node = _find_node_by_path(path)
+	if not node:
+		return _error("Node not found: %s" % path)
+
+	var properties: Dictionary = {}
+	var property_list = node.get_property_list()
+
+	for prop in property_list:
+		var prop_name = str(prop.name)
+		# Skip internal properties
+		if prop_name.begins_with("_") or prop.usage & PROPERTY_USAGE_INTERNAL:
+			continue
+
+		var value = node.get(prop_name)
+		properties[prop_name] = _serialize_value(value)
+
+	return _success({
+		"path": path,
+		"type": node.get_class(),
+		"properties": properties
+	})
+
+
+func _set_transform(node: Node, args: Dictionary) -> Dictionary:
+	var results: Array[String] = []
+
+	if args.has("x") or args.has("y") or args.has("z"):
+		var pos_result = _set_position(node, args)
+		if pos_result.get("success", false):
+			results.append("position")
+
+	if args.has("rotation"):
+		var rot_result = _set_rotation(node, args.get("rotation", 0.0), args)
+		if rot_result.get("success", false):
+			results.append("rotation")
+
+	if args.has("scale_x") or args.has("scale_y") or args.has("scale_z"):
+		var scale_args = {
+			"x": args.get("scale_x", 1.0),
+			"y": args.get("scale_y", 1.0),
+			"z": args.get("scale_z", 1.0)
+		}
+		var scale_result = _set_scale(node, scale_args)
+		if scale_result.get("success", false):
+			results.append("scale")
+
+	return _success({
+		"path": _get_scene_path(node),
+		"modified": results
+	}, "Transform updated")

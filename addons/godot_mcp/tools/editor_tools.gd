@@ -8,6 +8,60 @@ extends "res://addons/godot_mcp/tools/base_tools.gd"
 func get_tools() -> Array[Dictionary]:
 	return [
 		{
+			"name": "screenshot",
+			"description": """EDITOR SCREENSHOT: Capture a PNG of the editor viewport (the rendered scene view) or the whole editor window.
+
+ACTIONS:
+- capture: Take a screenshot; by default it is saved to disk AND returned inline as an image
+
+VIEWS:
+- auto (default): picks 2d or 3d based on the edited scene root type
+- 2d: the 2D editor viewport (scene content as rendered in the 2D view)
+- 3d: a 3D editor viewport (viewport_index 0-3 selects a split view)
+- window: the entire editor window including docks and panels
+
+NOTES:
+- The target view should be visible (switch first via editor_status {"action":"set_main_screen","screen":"2D"}) — a hidden viewport may return a stale frame.
+- Saved under res://_mcp_generated/screenshots/ by default (excluded from import using .gdignore).
+
+EXAMPLES:
+- Screenshot current view: {"action": "capture"}
+- 3D viewport at native resolution: {"action": "capture", "view": "3d", "max_width": 0}
+- Whole editor window to a custom path: {"action": "capture", "view": "window", "save_path": "res://_mcp_generated/shots/ui.png"}""",
+			"inputSchema": {
+				"type": "object",
+				"properties": {
+					"action": {
+						"type": "string",
+						"enum": ["capture"],
+						"description": "Screenshot action"
+					},
+					"view": {
+						"type": "string",
+						"enum": ["auto", "2d", "3d", "window"],
+						"description": "What to capture (default auto)"
+					},
+					"viewport_index": {
+						"type": "integer",
+						"description": "3D viewport index 0-3 for split views (default 0)"
+					},
+					"max_width": {
+						"type": "integer",
+						"description": "Downscale to this width to limit payload size, default 1600. 0 keeps native resolution."
+					},
+					"save_path": {
+						"type": "string",
+						"description": "Output PNG path (res:// or absolute). Default res://_mcp_generated/screenshots/screenshot-<timestamp>.png"
+					},
+					"inline_image": {
+						"type": "boolean",
+						"description": "Also return the PNG inline as an MCP image block (default true)"
+					}
+				},
+				"required": ["action"]
+			}
+		},
+		{
 			"name": "status",
 			"description": """EDITOR STATUS: Get information about the current editor state.
 
@@ -92,7 +146,8 @@ EXAMPLES:
 			"description": """UNDO/REDO: Access the editor's undo/redo system with action tracking.
 
 ACTIONS:
-- get_info: Get current undo/redo state
+- get_history: Get current undo/redo state
+- clear: Clear the current scene history
 - undo: Perform undo
 - redo: Perform redo
 - create_action: Start a new tracked action
@@ -108,7 +163,7 @@ CONTEXTS:
 - global: Editor-wide history
 
 EXAMPLES:
-- Get info: {"action": "get_info"}
+- Get history: {"action": "get_history"}
 - Create action: {"action": "create_action", "name": "Move Node", "context": "local"}
 - Add do property: {"action": "add_do_property", "path": "/root/Player", "property": "position", "value": {"x": 100, "y": 200}}
 - Commit: {"action": "commit_action"}""",
@@ -117,7 +172,7 @@ EXAMPLES:
 				"properties": {
 					"action": {
 						"type": "string",
-						"enum": ["get_info", "undo", "redo", "create_action", "commit_action", "add_do_property", "add_undo_property", "add_do_method", "add_undo_method", "merge_mode"],
+						"enum": ["get_history", "undo", "redo", "create_action", "commit_action", "add_do_property", "add_undo_property", "add_do_method", "add_undo_method", "merge_mode", "clear"],
 						"description": "Undo/redo action"
 					},
 					"name": {
@@ -308,6 +363,7 @@ EXAMPLES:
 
 func execute(tool_name: String, args: Dictionary) -> Dictionary:
 	match tool_name:
+		"screenshot": return _execute_screenshot(args)
 		"status":
 			return _execute_status(args)
 		"settings":
@@ -363,12 +419,20 @@ func _get_editor_info() -> Dictionary:
 
 
 func _get_main_screen() -> Dictionary:
-	# Note: Getting the current main screen directly is limited
-	# This provides what info we can
-	return _success({
-		"message": "Use set_main_screen to switch screens",
-		"available": ["2D", "3D", "Script", "AssetLib"]
-	})
+	var main := EditorInterface.get_editor_main_screen()
+	var available := ["2D", "3D", "Script", "AssetLib"]
+	for panel in main.get_children():
+		if not panel is Control or not panel.visible: continue
+		var screen := str(panel.name)
+		match panel.get_class():
+			"CanvasItemEditor": screen = "2D"
+			"Node3DEditor": screen = "3D"
+			"EditorAssetLibrary": screen = "AssetLib"
+			"WindowWrapper":
+				if panel.is_ancestor_of(EditorInterface.get_script_editor()): screen = "Script"
+				elif panel.find_children("*", "GameView", true, false).size(): screen = "Game"
+		return _success({"screen": screen, "available": available})
+	return _error("No visible editor screen")
 
 
 func _set_main_screen(screen: String) -> Dictionary:
@@ -515,18 +579,22 @@ func _reset_editor_setting(setting: String) -> Dictionary:
 
 # Track current action state for multi-step operations
 var _current_action_name: String = ""
+var _merge_mode := "disable"
 var _undo_redo_manager: EditorUndoRedoManager = null
 
 func _execute_undo_redo(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
 
 	match action:
-		"get_info":
+		"get_history":
 			return _get_undo_info()
-		"undo":
-			return _perform_undo()
-		"redo":
-			return _perform_redo()
+		"undo", "redo":
+			return _step_history(action)
+		"clear":
+			var history := _history()
+			if not history: return _error("No edited scene")
+			history.clear_history()
+			return _success({"cleared": true})
 		"create_action":
 			return _create_undo_action(args)
 		"commit_action":
@@ -546,71 +614,33 @@ func _execute_undo_redo(args: Dictionary) -> Dictionary:
 
 
 func _get_undo_redo() -> EditorUndoRedoManager:
-	if _undo_redo_manager:
-		return _undo_redo_manager
+	var plugin = Engine.get_meta("GodotMCPPlugin", null)
+	return plugin.get_undo_redo() if plugin else null
 
-	var ei = _get_editor_interface()
-	if ei:
-		_undo_redo_manager = ei.get_editor_undo_redo()
 
-	return _undo_redo_manager
+func _history() -> UndoRedo:
+	var manager := _get_undo_redo()
+	var root := _get_edited_scene_root()
+	if not manager or not root:
+		return null
+	return manager.get_history_undo_redo(manager.get_object_history_id(root))
 
 
 func _get_undo_info() -> Dictionary:
-	var urm = _get_undo_redo()
-	if not urm:
-		return _error("EditorUndoRedoManager not available")
-
-	return _success({
-		"has_undo": urm.has_undo(),
-		"has_redo": urm.has_redo(),
-		"current_action": _current_action_name if not _current_action_name.is_empty() else null,
-		"is_committing": urm.is_committing_action()
-	})
+	var history := _history()
+	if not history:
+		return _error("No edited scene")
+	return _success({"available": true, "has_undo": history.has_undo(), "has_redo": history.has_redo(),
+		"current_action": history.get_current_action_name(), "is_committing": _get_undo_redo().is_committing_action(),
+		"history_count": history.get_history_count(), "current_action_index": history.get_current_action()})
 
 
-func _perform_undo() -> Dictionary:
-	var urm = _get_undo_redo()
-	if not urm:
-		return _error("EditorUndoRedoManager not available")
-
-	if not urm.has_undo():
-		return _error("Nothing to undo")
-
-	# Get the undo_redo for the current context
-	var scene_root = Engine.get_main_loop().get_edited_scene_root() if Engine.get_main_loop() else null
-	if scene_root:
-		var local_ur = urm.get_history_undo_redo(urm.get_object_history_id(scene_root))
-		if local_ur and local_ur.has_undo():
-			local_ur.undo()
-			return _success({"action": "undo"}, "Undo performed")
-
-	return _success({
-		"note": "Use Ctrl+Z in the editor to undo, or Edit > Undo menu",
-		"has_undo": urm.has_undo()
-	}, "Undo available via editor")
-
-
-func _perform_redo() -> Dictionary:
-	var urm = _get_undo_redo()
-	if not urm:
-		return _error("EditorUndoRedoManager not available")
-
-	if not urm.has_redo():
-		return _error("Nothing to redo")
-
-	# Get the undo_redo for the current context
-	var scene_root = Engine.get_main_loop().get_edited_scene_root() if Engine.get_main_loop() else null
-	if scene_root:
-		var local_ur = urm.get_history_undo_redo(urm.get_object_history_id(scene_root))
-		if local_ur and local_ur.has_redo():
-			local_ur.redo()
-			return _success({"action": "redo"}, "Redo performed")
-
-	return _success({
-		"note": "Use Ctrl+Y in the editor to redo, or Edit > Redo menu",
-		"has_redo": urm.has_redo()
-	}, "Redo available via editor")
+func _step_history(action: String) -> Dictionary:
+	var history := _history()
+	if not history or not history.call(action):
+		return _error("Nothing to " + action)
+	if _MCPAutoSave.singleton: _MCPAutoSave.singleton.mark_mutated()
+	return _success({"action": action})
 
 
 func _create_undo_action(args: Dictionary) -> Dictionary:
@@ -623,7 +653,7 @@ func _create_undo_action(args: Dictionary) -> Dictionary:
 
 	# Get the appropriate history context
 	var merge_mode = UndoRedo.MERGE_DISABLE
-	var merge_str = args.get("merge_mode", "disable")
+	var merge_str = args.get("merge_mode", _merge_mode)
 	match merge_str:
 		"ends":
 			merge_mode = UndoRedo.MERGE_ENDS
@@ -812,22 +842,10 @@ func _add_undo_method(args: Dictionary) -> Dictionary:
 
 
 func _handle_merge_mode(args: Dictionary) -> Dictionary:
-	var mode = args.get("merge_mode", "")
-
-	if mode.is_empty():
-		return _success({
-			"available_modes": ["disable", "ends", "all"],
-			"descriptions": {
-				"disable": "No merging, each action is separate",
-				"ends": "Merge with previous action if same name",
-				"all": "Merge all actions with same name"
-			}
-		})
-
-	return _success({
-		"merge_mode": mode,
-		"note": "Set merge_mode when calling create_action"
-	})
+	var mode := str(args.get("merge_mode", _merge_mode))
+	if mode not in ["disable", "ends", "all"]: return _error("Invalid merge mode")
+	_merge_mode = mode
+	return _success({"merge_mode": mode, "available_modes": ["disable", "ends", "all"]})
 
 
 func _convert_value(value):
@@ -857,56 +875,50 @@ func _execute_notification(args: Dictionary) -> Dictionary:
 		"toast":
 			return _show_toast(message, args.get("severity", "info"))
 		"popup":
-			return _show_popup(args.get("title", ""), message)
+			return _show_dialog(args.get("title", ""), message, false)
 		"confirm":
-			return _show_confirm(args.get("title", ""), message)
+			return _show_dialog(args.get("title", ""), message, true)
 		_:
 			return _error("Unknown action: %s" % action)
 
 
 func _show_toast(message: String, severity: String) -> Dictionary:
-	var ei = _get_editor_interface()
-	if not ei:
-		# Fallback to print
-		print("[Toast] %s: %s" % [severity, message])
-		return _success({"method": "print"}, "Toast shown (via print)")
-
-	# EditorToaster not directly accessible, use print as fallback
-	match severity:
-		"warning":
-			push_warning(message)
-		"error":
-			push_error(message)
-		_:
-			print(message)
-
-	return _success({
-		"message": message,
-		"severity": severity
-	}, "Notification shown")
-
-
-func _show_popup(title: String, message: String) -> Dictionary:
-	# Create and show a simple popup
-	# Note: This is limited in headless/plugin context
-	print("[Popup] %s: %s" % [title, message])
-
-	return _success({
-		"title": title,
-		"message": message
-	}, "Popup shown (via console)")
+	var base := EditorInterface.get_base_control()
+	if not base or DisplayServer.get_name() == "headless": return _error("A graphical editor is required")
+	var previous := base.get_node_or_null("MCPNotice")
+	if previous: previous.queue_free()
+	var panel := PanelContainer.new()
+	panel.name = "MCPNotice"
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var label := Label.new()
+	label.text = message
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size.x = minf(base.size.x * 0.6, 320 * EditorInterface.get_editor_scale())
+	label.max_lines_visible = 4
+	var color_name := "error_color" if severity == "error" else ("warning_color" if severity == "warning" else "accent_color")
+	label.add_theme_color_override("font_color", base.get_theme_color(color_name, "Editor"))
+	panel.add_child(label)
+	base.add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE, 32)
+	base.get_tree().create_timer(3.0).timeout.connect(panel.queue_free)
+	return _success({"message": message, "severity": severity}, "Notification shown")
 
 
-func _show_confirm(title: String, message: String) -> Dictionary:
-	# Confirmation dialogs need user interaction
-	# Return info about what would be shown
-	print("[Confirm] %s: %s" % [title, message])
-
-	return _success({
-		"title": title,
-		"message": message,
-		"note": "Confirmation dialogs require user interaction"
-	}, "Confirmation logged")
+func _show_dialog(title: String, message: String, confirm: bool) -> Dictionary:
+	if DisplayServer.get_name() == "headless": return _error("A graphical editor is required")
+	var dialog: AcceptDialog = ConfirmationDialog.new() if confirm else AcceptDialog.new()
+	dialog.title = title if not title.is_empty() else "vberAI · Godot MCP"
+	dialog.dialog_text = message
+	dialog.dialog_autowrap = true
+	dialog.visibility_changed.connect(func():
+		if not dialog.visible: dialog.queue_free())
+	EditorInterface.popup_dialog_centered(dialog, Vector2i(Vector2(380, 158) * EditorInterface.get_editor_scale()))
+	if not dialog.visible:
+		dialog.queue_free()
+		return _error("Could not open dialog")
+	return _success({"title": dialog.title, "message": message, "shown": true,
+		"requires_confirmation": confirm}, "Dialog opened. The user responds in the editor.")
 
 
 # ==================== INSPECTOR ====================
@@ -1196,3 +1208,150 @@ func _disable_plugin(ei: EditorInterface, plugin_name: String) -> Dictionary:
 		"plugin": plugin_name,
 		"enabled": false
 	}, "Plugin disabled")
+
+
+func _execute_screenshot(args: Dictionary) -> Dictionary:
+	var action = args.get("action", "")
+
+	match action:
+		"capture":
+			return _capture_screenshot(args)
+		_:
+			return _error("Unknown screenshot action: %s" % action)
+
+
+func _capture_screenshot(args: Dictionary) -> Dictionary:
+	if DisplayServer.get_name() == "headless": return _error("A graphical editor is required")
+	var ei = _get_editor_interface()
+	if not ei:
+		return _error("EditorInterface unavailable")
+
+	# Resolve which view to capture
+	var view = str(args.get("view", "auto"))
+	var viewport: Viewport = null
+	match view:
+		"2d":
+			viewport = ei.get_editor_viewport_2d()
+		"3d":
+			var idx = clampi(int(args.get("viewport_index", 0)), 0, 3)
+			viewport = ei.get_editor_viewport_3d(idx)
+		"window":
+			viewport = ei.get_base_control().get_viewport()
+		"auto":
+			# Pick whichever main-screen viewport is actually on screen so we
+			# don't grab a stale frame when the user is parked on the Script /
+			# AssetLib tab. The 2D and 3D tabs are mutually exclusive, so at
+			# most one is visible. Fall back to the edited-scene type (the
+			# off-screen viewport is force-rendered below), then to the window.
+			var vp2d := ei.get_editor_viewport_2d()
+			var vp3d := ei.get_editor_viewport_3d(0)
+			if _editor_viewport_visible(vp3d):
+				viewport = vp3d
+				view = "3d"
+			elif _editor_viewport_visible(vp2d):
+				viewport = vp2d
+				view = "2d"
+			elif ei.get_edited_scene_root() is Node3D:
+				viewport = vp3d
+				view = "3d"
+			else:
+				viewport = vp2d
+				view = "2d"
+		_:
+			return _error("Unknown view: %s (use auto/2d/3d/window)" % view)
+
+	if not viewport:
+		return _error("Could not access the %s editor viewport" % view)
+
+	var img: Image = _grab_viewport_image(viewport)
+	if img == null or img.is_empty():
+		return _error("Captured image is empty — make sure the %s view is visible (switch via editor_status set_main_screen)" % view)
+
+	var native_width = img.get_width()
+	var native_height = img.get_height()
+
+	# Downscale to keep the payload reasonable (default 1600px wide, 0 = native)
+	var max_width = int(args.get("max_width", 1600))
+	if max_width > 0 and img.get_width() > max_width:
+		var h = int(round(img.get_height() * float(max_width) / float(img.get_width())))
+		img.resize(max_width, maxi(h, 1), Image.INTERPOLATE_LANCZOS)
+
+	var png: PackedByteArray = img.save_png_to_buffer()
+	if png.is_empty():
+		return _error("PNG encoding failed")
+
+	# Resolve the output path
+	var save_path = str(args.get("save_path", ""))
+	if save_path == "":
+		var ts = Time.get_datetime_string_from_system().replace(":", "-").replace("T", "_")
+		save_path = "res://_mcp_generated/screenshots/screenshot-%s.png" % ts
+
+	if not save_path.begins_with("res://") or save_path.get_extension().to_lower() != "png":
+		return _error("Expected a .png path inside res://")
+	var dir = save_path.get_base_dir()
+	var mk_err = DirAccess.make_dir_recursive_absolute(dir)
+	if mk_err != OK and mk_err != ERR_ALREADY_EXISTS:
+		return _error("Cannot create directory %s: %s" % [dir, error_string(mk_err)])
+
+	# Keep generated screenshots out of the import pipeline
+	if dir == "res://_mcp_generated/screenshots":
+		var gdignore_path = dir.path_join(".gdignore")
+		if not FileAccess.file_exists(gdignore_path):
+			var gi = FileAccess.open(gdignore_path, FileAccess.WRITE)
+			if gi:
+				gi.store_string("")
+				gi.close()
+
+	var f = FileAccess.open(save_path, FileAccess.WRITE)
+	if not f:
+		return _error("Cannot write %s: %s" % [save_path, error_string(FileAccess.get_open_error())])
+	f.store_buffer(png)
+	f.close()
+
+	var result = _success({
+		"path": save_path,
+		"absolute_path": ProjectSettings.globalize_path(save_path),
+		"view": view,
+		"width": img.get_width(),
+		"height": img.get_height(),
+		"native_width": native_width,
+		"native_height": native_height,
+		"bytes": png.size()
+	}, "Screenshot saved: %s (%dx%d, %dKB, %s view)" % [save_path, img.get_width(), img.get_height(), png.size() / 1024, view])
+
+	# Inline image — extracted by mcp_server.gd into an MCP image content block
+	if bool(args.get("inline_image", true)):
+		result["_image"] = {
+			"data": Marshalls.raw_to_base64(png),
+			"mimeType": "image/png"
+		}
+
+	return result
+
+
+## True when an editor SubViewport is actually rendered on screen.
+## Its parent is a SubViewportContainer (CanvasItem); the inactive 2D/3D tab
+## sits in a hidden container and therefore holds a stale/empty texture.
+func _editor_viewport_visible(vp: Viewport) -> bool:
+	if vp == null:
+		return false
+	var container := vp.get_parent() as CanvasItem
+	return container != null and container.is_visible_in_tree()
+
+
+## Read a viewport's framebuffer as an Image. A hidden editor SubViewport
+## (the 2D/3D tab the user isn't currently looking at) won't have refreshed
+## its texture, so force one off-screen render before reading it back.
+func _grab_viewport_image(vp: Viewport) -> Image:
+	if vp == null:
+		return null
+	if vp is SubViewport and not _editor_viewport_visible(vp):
+		var sub := vp as SubViewport
+		var prev_mode := sub.render_target_update_mode
+		sub.render_target_update_mode = SubViewport.UPDATE_ONCE
+		RenderingServer.force_draw(false)
+		var forced := sub.get_texture().get_image()
+		sub.render_target_update_mode = prev_mode
+		return forced
+	var tex := vp.get_texture()
+	return tex.get_image() if tex != null else null

@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgid "tab_server"
+msgstr "Server"
+
+msgid "tab_tools"
+msgstr "Gestione strumenti"
+
+msgid "tab_config"
+msgstr "Configurazione rapida"
+
+msgid "lbl_port"
+msgstr "Porta: "
+
+msgid "port_fallback_notice"
+msgstr "Porta %d occupata — passata a %d"
+
+msgid "chk_autostart"
+msgstr "Avvio automatico"
+
+msgid "btn_start"
+msgstr "Avvia server"
+
+msgid "btn_stop"
+msgstr "Arresta server"
+
+msgid "btn_copy"
+msgstr "Copia"
+
+msgid "running"
+msgstr "In esecuzione"
+
+msgid "stopped"
+msgstr "Arrestato"
+
+msgid "tools_title"
+msgstr "Strumenti disponibili"
+
+msgid "btn_copy_json"
+msgstr "Copia configurazione JSON"
+
+msgid "copied"
+msgstr "Copiato ✓"
+
+msgid "btn_open_loc"
+msgstr "Apri posizione"
+
+msgid "cli_title"
+msgstr "Comandi CLI"
+
+msgid "btn_auto_config"
+msgstr "Configurazione automatica"
+
+msgid "btn_delete"
+msgstr "Elimina"
+
+msgid "status_configured"
+msgstr "Configurato"
+
+msgid "status_not_configured"
+msgstr "Non configurato"
+
+msgid "config_failed"
+msgstr "Configurazione non riuscita"
+
+msgid "cat_node"
+msgstr "Nodi"
+
+msgid "catdesc_node"
+msgstr "Crea, interroga, trasforma e collega i nodi della scena"
+
+msgid "cat_scene"
+msgstr "Scene"
+
+msgid "catdesc_scene"
+msgstr "Apri, salva, crea scene e interroga l'albero dei nodi"
+
+msgid "cat_editor"
+msgstr "Editor"
+
+msgid "catdesc_editor"
+msgstr "Controlla l'editor: esecuzione, anteprima, info sulla versione"
+
+msgid "cat_project"
+msgstr "Progetto"
+
+msgid "catdesc_project"
+msgstr "Impostazioni del progetto, mappe di input e versione"
+
+msgid "cat_filesystem"
+msgstr "File system"
+
+msgid "catdesc_filesystem"
+msgstr "Leggi, scrivi, copia e sposta i file del progetto"
+
+msgid "cat_resource"
+msgstr "Risorse"
+
+msgid "catdesc_resource"
+msgstr "Interroga, crea e ispeziona le risorse"
+
+msgid "cat_animation"
+msgstr "Animazione"
+
+msgid "catdesc_animation"
+msgstr "Crea e modifica animazioni e AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "Builder"
+
+msgid "catdesc_builder"
+msgstr "Costruisci gerarchie di nodi da un albero JSON"
+
+msgid "cat_composite"
+msgstr "Composite"
+
+msgid "catdesc_composite"
+msgstr "Operazioni composite e batch di alto livello"
+
+msgid "cat_debug"
+msgstr "Debug"
+
+msgid "catdesc_debug"
+msgstr "Stampa log e output di debug"
+
+msgid "cat_knowledge"
+msgstr "Conoscenza"
+
+msgid "catdesc_knowledge"
+msgstr "Interroga la knowledge base e le guide integrate"
+
+msgid "cat_validate"
+msgstr "Validazione"
+
+msgid "catdesc_validate"
+msgstr "Valida le scene e controlla il layout"
+
+msgid "cat_script"
+msgstr "Script"
+
+msgid "catdesc_script"
+msgstr "Crea, modifica e collega script"
+
+msgid "tooldetail_builder_tree"
+msgstr "Passa un albero JSON che descrive nodi, proprietà, theme override, ancoraggi, gruppi, segnali e script.\nL'intera costruzione conta come un solo passo di annullamento."
+
+msgid "tooldetail_knowledge_get"
+msgstr "Argomenti: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nFiltri:\n- class:  Limita a un singolo nome di classe (es. \"Button\", \"Tree\")\n- search: Filtro per sottostringa su nomi/chiavi\n\nEsempi:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "Sei categorie di controllo (eseguite tutte per impostazione predefinita):\n- missing_scripts        Il nodo ha un riferimento a uno script ma il file non esiste\n- broken_node_paths      Una proprietà di tipo NodePath punta a un nodo inesistente\n- dangling_signals       Connessioni di segnale persistenti verso destinazioni liberate/mancanti\n- off_viewport           Nodi Control il cui rect è interamente fuori dal viewport\n- container_anchor_misuse Un figlio di Container usa ancoraggi non predefiniti (verranno ignorati)\n- anti_patterns          Errori comuni in Godot 4\n\nFiltra tramite:\n- root_path:    Sottoalbero da controllare (predefinito: radice della scena)\n- checks:       Array di nomi di categoria (predefinito: tutte)\n- severity_min: Nascondi i risultati sotto info|warning|error (predefinito info)"
+
+msgid "config_failed_detail"
+msgstr "Configurazione non riuscita: file di configurazione non trovato. {0} potrebbe aver cambiato il percorso di installazione."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "studio_title"
+msgstr "Rinnova la lobby con l’IA"
+
+msgid "studio_summary"
+msgstr "Mantieni il layout e ridisegna lo sfondo e le icone per Godot."
+
+msgid "studio_action"
+msgstr "Prova Studio"
+
+msgid "open_studio"
+msgstr "Apri vberAI"
+
+msgid "settings_title"
+msgstr "Impostazioni del server"
+
+msgid "search_tools"
+msgstr "Cerca strumenti"
+
+msgid "no_results"
+msgstr "Nessun risultato"
+
+msgid "clients"
+msgstr "Configurazione rapida dei client MCP"
+
+msgid "manual_config"
+msgstr "Configurazione manuale (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "Avvia gioco"
+
+msgid "cat_runtime"
+msgstr "Esecuzione"
+
+msgid "cat_refactor"
+msgstr "Refactoring"
+
+msgid "cat_qa"
+msgstr "Verifiche"
+
+msgid "cat_help"
+msgstr "Aiuto"
+
+msgid "debug_log"
+msgstr "Log di debug"
+
+msgid "tools_enabled"
+msgstr "%d strumenti attivi su %d"
+
+msgid "btn_expand_all"
+msgstr "Espandi tutto"
+
+msgid "btn_collapse_all"
+msgstr "Comprimi tutto"
+
+msgid "btn_select_all"
+msgstr "Seleziona tutto"
+
+msgid "btn_deselect_all"
+msgstr "Deseleziona tutto"
+
+msgid "cat_audio"
+msgstr "Audio"
+
+msgid "cat_lighting"
+msgstr "Illuminazione"
+
+msgid "cat_tilemap"
+msgstr "Mappa di tile"
+
+msgid "cat_geometry"
+msgstr "Geometria"
+
+msgid "cat_particles"
+msgstr "Particelle"
+
+msgid "cat_physics"
+msgstr "Fisica"
+
+msgid "cat_navigation"
+msgstr "Navigazione"
+
+msgid "cat_shader"
+msgstr "Shader"
+
+msgid "cat_ui"
+msgstr "Interfaccia"
+
+msgid "cat_material"
+msgstr "Materiali"
+
+msgid "tab_contact"
+msgstr "Contattami"
+
+msgid "contact_title"
+msgstr "Impariamo insieme"
+
+msgid "contact_note"
+msgstr "Scansiona il codice con WeChat o scrivimi un’email. Raccontami come usi l’IA in Godot."
+
+msgid "contact_qr"
+msgstr "Codice QR WeChat"
+
+msgid "startup_help"
+msgstr "Avvia MCP all’apertura del progetto"
+
+msgid "connections"
+msgstr "Connessioni"
+
+msgid "save_settings"
+msgstr "Salva impostazioni"
+
+msgid "client_note"
+msgstr "Fai clic sul pulsante per modificare automaticamente i file di configurazione (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "Configurazione automatica (editor IDE + Codex CLI)"
+
+msgid "server_address"
+msgstr "Indirizzo del server"
+
+msgid "server_name"
+msgstr "Nome del server"
+
+msgid "debug_help"
+msgstr "Registra solo ID e durata delle richieste"
+
+msgid "short_server"
+msgstr "Server"
+
+msgid "short_tools"
+msgstr "Strumenti"
+
+msgid "short_config"
+msgstr "Config."
+
+msgid "short_contact"
+msgstr "Contatti"
+
+msgid "short_start"
+msgstr "Avvia"
+
+msgid "short_stop"
+msgstr "Arresta"

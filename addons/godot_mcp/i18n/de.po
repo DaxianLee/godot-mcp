@@ -1,0 +1,511 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "tab_server"
+msgstr "Server"
+
+msgid "tab_tools"
+msgstr "Tool-Verwaltung"
+
+msgid "tab_config"
+msgstr "Schnellkonfig"
+
+msgid "lbl_port"
+msgstr "Port: "
+
+msgid "port_fallback_notice"
+msgstr "Port %d belegt – zu %d gewechselt"
+
+msgid "chk_autostart"
+msgstr "Autostart"
+
+msgid "btn_start"
+msgstr "Server starten"
+
+msgid "btn_stop"
+msgstr "Server stoppen"
+
+msgid "btn_copy"
+msgstr "Kopieren"
+
+msgid "running"
+msgstr "Läuft"
+
+msgid "stopped"
+msgstr "Gestoppt"
+
+msgid "tools_title"
+msgstr "Verfügbare Tools"
+
+msgid "btn_copy_json"
+msgstr "JSON-Konfiguration kopieren"
+
+msgid "copied"
+msgstr "Kopiert ✓"
+
+msgid "btn_open_loc"
+msgstr "Speicherort öffnen"
+
+msgid "cli_title"
+msgstr "CLI-Befehle"
+
+msgid "btn_auto_config"
+msgstr "Auto-Konfig"
+
+msgid "btn_delete"
+msgstr "Löschen"
+
+msgid "status_configured"
+msgstr "Konfiguriert"
+
+msgid "status_not_configured"
+msgstr "Nicht konfiguriert"
+
+msgid "config_failed"
+msgstr "Konfiguration fehlgeschlagen"
+
+msgid "cat_node"
+msgstr "Knoten"
+
+msgid "catdesc_node"
+msgstr "Szenenknoten erstellen, abfragen, transformieren und verbinden"
+
+msgid "cat_scene"
+msgstr "Szenen"
+
+msgid "catdesc_scene"
+msgstr "Szenen öffnen, speichern, erstellen und Baum abfragen"
+
+msgid "cat_editor"
+msgstr "Editor"
+
+msgid "catdesc_editor"
+msgstr "Editor steuern: Ausführen, Vorschau, Versionsinfo"
+
+msgid "cat_project"
+msgstr "Projekt"
+
+msgid "catdesc_project"
+msgstr "Projekteinstellungen, Eingabezuordnungen und Version"
+
+msgid "cat_filesystem"
+msgstr "Dateisystem"
+
+msgid "catdesc_filesystem"
+msgstr "Projektdateien lesen, schreiben, kopieren und verschieben"
+
+msgid "cat_resource"
+msgstr "Ressourcen"
+
+msgid "catdesc_resource"
+msgstr "Ressourcen abfragen, erstellen und untersuchen"
+
+msgid "cat_animation"
+msgstr "Animation"
+
+msgid "catdesc_animation"
+msgstr "Animationen und AnimationPlayer erstellen und bearbeiten"
+
+msgid "cat_builder"
+msgstr "Builder"
+
+msgid "catdesc_builder"
+msgstr "Knotenhierarchien aus einem JSON-Baum erstellen"
+
+msgid "cat_composite"
+msgstr "Verbund"
+
+msgid "catdesc_composite"
+msgstr "Zusammengesetzte Operationen und Stapelverarbeitung auf hoher Ebene"
+
+msgid "cat_debug"
+msgstr "Debug"
+
+msgid "catdesc_debug"
+msgstr "Protokolle und Debug-Ausgabe anzeigen"
+
+msgid "cat_knowledge"
+msgstr "Wissen"
+
+msgid "catdesc_knowledge"
+msgstr "Integrierte Wissensdatenbank und Anleitungen abfragen"
+
+msgid "cat_validate"
+msgstr "Validierung"
+
+msgid "catdesc_validate"
+msgstr "Szenen validieren und Layout prüfen"
+
+msgid "cat_script"
+msgstr "Skript"
+
+msgid "catdesc_script"
+msgstr "Skripte erstellen, bearbeiten und anhängen"
+
+msgid "tooldetail_builder_tree"
+msgstr "Übergeben Sie einen JSON-Baum, der Knoten, Eigenschaften, Theme-Überschreibungen, Anker, Gruppen, Signale und Skripte beschreibt.\nDie gesamte Konstruktion ist ein einziger Rückgängig-Schritt."
+
+msgid "tooldetail_knowledge_get"
+msgstr "Themen: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nFilter:\n- class:  Auf einen einzelnen Klassennamen beschränken (z. B. \"Button\", \"Tree\")\n- search: Teilstring-Filter auf Namen/Schlüssel\n\nBeispiele:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "Sechs Prüfungskategorien (standardmäßig werden alle ausgeführt):\n- missing_scripts        Knoten hat eine Skriptreferenz, aber die Datei existiert nicht\n- broken_node_paths      Eigenschaft vom Typ NodePath verweist auf einen nicht vorhandenen Knoten\n- dangling_signals       Dauerhafte Signalverbindungen zu freigegebenen/fehlenden Zielen\n- off_viewport           Control-Knoten, deren Rechteck vollständig außerhalb des Viewports liegt\n- container_anchor_misuse Container-Kind hat nicht standardmäßige Anker (werden ignoriert)\n- anti_patterns          Häufige Godot 4-Fehler\n\nFiltern über:\n- root_path:    Zu prüfender Teilbaum (Standard: Szenenwurzel)\n- checks:       Array von Kategorienamen (Standard: all)\n- severity_min: Ergebnisse unterhalb von info|warning|error unterdrücken (Standard: info)"
+
+msgid "config_failed_detail"
+msgstr "Konfiguration fehlgeschlagen: Konfigurationsdatei nicht gefunden. {0} hat möglicherweise seinen Installationspfad geändert."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "debug_log"
+msgstr "Debug-Protokoll"
+
+msgid "tools_enabled"
+msgstr "Werkzeuge: %d/%d aktiviert"
+
+msgid "btn_expand_all"
+msgstr "Alle aufklappen"
+
+msgid "btn_collapse_all"
+msgstr "Alle zuklappen"
+
+msgid "btn_select_all"
+msgstr "Alle auswählen"
+
+msgid "btn_deselect_all"
+msgstr "Alle abwählen"
+
+msgid "cat_material"
+msgstr "Material"
+
+msgid "cat_shader"
+msgstr "Shader"
+
+msgid "cat_lighting"
+msgstr "Beleuchtung"
+
+msgid "cat_particles"
+msgstr "Partikel"
+
+msgid "cat_tilemap"
+msgstr "TileMap"
+
+msgid "cat_geometry"
+msgstr "Geometrie"
+
+msgid "cat_physics"
+msgstr "Physik"
+
+msgid "cat_navigation"
+msgstr "Navigation"
+
+msgid "cat_audio"
+msgstr "Audio"
+
+msgid "cat_ui"
+msgstr "Benutzeroberfläche"
+
+msgid "tooldetail_scene_management"
+msgstr "Szenen öffnen, speichern, erstellen und verwalten"
+
+msgid "tooldetail_scene_hierarchy"
+msgstr "Szenenbaum-Struktur und Knotenauswahl abrufen"
+
+msgid "tooldetail_scene_run"
+msgstr "Szenen im Editor ausführen und testen"
+
+msgid "tooldetail_node_query"
+msgstr "Knoten nach Name, Typ oder Muster suchen und untersuchen"
+
+msgid "tooldetail_node_lifecycle"
+msgstr "Knoten erstellen, löschen, duplizieren und instanziieren"
+
+msgid "tooldetail_node_transform"
+msgstr "Position, Rotation und Skalierung ändern"
+
+msgid "tooldetail_node_property"
+msgstr "Beliebige Knoteneigenschaften abrufen und setzen"
+
+msgid "tooldetail_node_hierarchy"
+msgstr "Eltern-Kind-Beziehungen und Reihenfolge verwalten"
+
+msgid "tooldetail_node_signal"
+msgstr "Signale verbinden, trennen und aussenden"
+
+msgid "tooldetail_node_group"
+msgstr "Knotengruppen hinzufügen, entfernen und abfragen"
+
+msgid "tooldetail_node_process"
+msgstr "Knotenverarbeitungsmodi steuern"
+
+msgid "tooldetail_node_metadata"
+msgstr "Knoten-Metadaten abrufen und setzen"
+
+msgid "tooldetail_node_call"
+msgstr "Methoden auf Knoten dynamisch aufrufen"
+
+msgid "tooldetail_node_visibility"
+msgstr "Sichtbarkeit und Layer von Knoten steuern"
+
+msgid "tooldetail_node_physics"
+msgstr "Physik-Eigenschaften konfigurieren"
+
+msgid "tooldetail_resource_query"
+msgstr "Ressourcen suchen und untersuchen"
+
+msgid "tooldetail_resource_manage"
+msgstr "Ressourcen laden, speichern und duplizieren"
+
+msgid "tooldetail_resource_texture"
+msgstr "Textur-Ressourcen verwalten"
+
+msgid "tooldetail_project_info"
+msgstr "Projektinformationen und Pfade abrufen"
+
+msgid "tooldetail_project_settings"
+msgstr "Projekteinstellungen lesen und ändern"
+
+msgid "tooldetail_project_input"
+msgstr "Eingabe-Aktionszuordnungen verwalten"
+
+msgid "tooldetail_project_autoload"
+msgstr "Autoload-Singletons verwalten"
+
+msgid "tooldetail_script_manage"
+msgstr "Skripte erstellen, lesen und ändern"
+
+msgid "tooldetail_script_attach"
+msgstr "Skripte an Knoten anhängen oder lösen"
+
+msgid "tooldetail_script_edit"
+msgstr "Funktionen, Variablen und Signale hinzufügen"
+
+msgid "tooldetail_script_open"
+msgstr "Skripte im Editor öffnen"
+
+msgid "tooldetail_editor_status"
+msgstr "Editor-Status und Szeneninformationen abrufen"
+
+msgid "tooldetail_editor_settings"
+msgstr "Editor-Einstellungen lesen und ändern"
+
+msgid "tooldetail_editor_undo_redo"
+msgstr "Rückgängig/Wiederholen-Operationen verwalten"
+
+msgid "tooldetail_editor_notification"
+msgstr "Editor-Benachrichtigungen und Dialoge anzeigen"
+
+msgid "tooldetail_editor_inspector"
+msgstr "Inspector-Panel steuern"
+
+msgid "tooldetail_editor_filesystem"
+msgstr "Mit dem Dateisystem-Dock interagieren"
+
+msgid "tooldetail_editor_plugin"
+msgstr "Editor-Plugins suchen und verwalten"
+
+msgid "tooldetail_debug_log"
+msgstr "Debug-Nachrichten und Fehler ausgeben"
+
+msgid "tooldetail_debug_performance"
+msgstr "Leistungsmetriken überwachen"
+
+msgid "tooldetail_debug_profiler"
+msgstr "Code-Ausführung profilieren"
+
+msgid "tooldetail_debug_class_db"
+msgstr "Godot-Klassendatenbank abfragen"
+
+msgid "tooldetail_filesystem_directory"
+msgstr "Verzeichnisse erstellen, löschen und auflisten"
+
+msgid "tooldetail_filesystem_file"
+msgstr "Dateien lesen, schreiben und verwalten"
+
+msgid "tooldetail_filesystem_json"
+msgstr "JSON-Dateien lesen und schreiben"
+
+msgid "tooldetail_filesystem_search"
+msgstr "Dateien nach Muster suchen"
+
+msgid "tooldetail_animation_player"
+msgstr "AnimationPlayer-Knoten steuern"
+
+msgid "tooldetail_animation_animation"
+msgstr "Animationen erstellen und ändern"
+
+msgid "tooldetail_animation_track"
+msgstr "Animationsspuren hinzufügen und bearbeiten"
+
+msgid "tooldetail_animation_tween"
+msgstr "Tweens erstellen und steuern"
+
+msgid "tooldetail_animation_animation_tree"
+msgstr "Animationsbäume einrichten und konfigurieren"
+
+msgid "tooldetail_animation_state_machine"
+msgstr "Animations-Zustandsmaschinen verwalten"
+
+msgid "tooldetail_animation_blend_space"
+msgstr "Blend-Spaces konfigurieren"
+
+msgid "tooldetail_animation_blend_tree"
+msgstr "Blend-Tree-Knoten einrichten"
+
+msgid "tooldetail_material_material"
+msgstr "Materialien erstellen und ändern"
+
+msgid "tooldetail_material_mesh"
+msgstr "Mesh-Ressourcen verwalten"
+
+msgid "tooldetail_shader_apply"
+msgstr "Shader auf Materialien anwenden"
+
+msgid "tooldetail_lighting_light"
+msgstr "Lichter erstellen und konfigurieren"
+
+msgid "tooldetail_lighting_environment"
+msgstr "Weltumgebung einrichten"
+
+msgid "tooldetail_lighting_sky"
+msgstr "Himmel und Atmosphäre konfigurieren"
+
+msgid "tooldetail_particles_material"
+msgstr "Partikelmaterialien einrichten"
+
+msgid "tooldetail_tilemap_tileset"
+msgstr "Tilesets erstellen und bearbeiten"
+
+msgid "tooldetail_geometry_csg"
+msgstr "CSG-Konstruktive Festkörpergeometrie erstellen"
+
+msgid "tooldetail_geometry_gridmap"
+msgstr "3D-Rasterkarten bearbeiten"
+
+msgid "tooldetail_geometry_multimesh"
+msgstr "Multi-Mesh-Instanzen einrichten"
+
+msgid "tooldetail_physics_physics_body"
+msgstr "Physik-Körper erstellen und konfigurieren"
+
+msgid "tooldetail_physics_collision_shape"
+msgstr "Kollisionsformen hinzufügen und ändern"
+
+msgid "tooldetail_physics_physics_joint"
+msgstr "Physik-Gelenke und Constraints erstellen"
+
+msgid "tooldetail_physics_physics_query"
+msgstr "Physik-Abfragen und Raycasts ausführen"
+
+msgid "tooldetail_navigation_manage"
+msgstr "Navigations-Meshes und Agenten einrichten"
+
+msgid "tooldetail_audio_bus"
+msgstr "Audio-Busse und Effekte verwalten"
+
+msgid "tooldetail_audio_player"
+msgstr "Audio-Wiedergabe steuern"
+
+msgid "tooldetail_ui_theme"
+msgstr "UI-Themes erstellen und ändern"
+
+msgid "tooldetail_ui_control"
+msgstr "Control-Knoten konfigurieren"
+
+msgid "studio_title"
+msgstr "Ein neuer Look für die Lobby"
+
+msgid "studio_summary"
+msgstr "Behalte das Layout und gestalte Hintergrund und Icons für Godot neu."
+
+msgid "studio_action"
+msgstr "Studio testen"
+
+msgid "open_studio"
+msgstr "vberAI öffnen"
+
+msgid "settings_title"
+msgstr "Servereinstellungen"
+
+msgid "search_tools"
+msgstr "Werkzeuge suchen"
+
+msgid "no_results"
+msgstr "Keine Treffer"
+
+msgid "clients"
+msgstr "MCP-Clients schnell konfigurieren"
+
+msgid "manual_config"
+msgstr "Manuelle Konfig (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "Spiel starten"
+
+msgid "cat_runtime"
+msgstr "Laufzeit"
+
+msgid "cat_refactor"
+msgstr "Refactoring"
+
+msgid "cat_qa"
+msgstr "Prüfungen"
+
+msgid "cat_help"
+msgstr "Hilfe"
+
+msgid "tab_contact"
+msgstr "Kontakt"
+
+msgid "contact_title"
+msgstr "Voneinander lernen"
+
+msgid "contact_note"
+msgstr "Scanne den Code mit WeChat oder schreib mir eine E-Mail. Wie setzt du KI in Godot ein?"
+
+msgid "contact_qr"
+msgstr "WeChat-QR-Code"
+
+msgid "startup_help"
+msgstr "MCP beim Öffnen des Projekts starten"
+
+msgid "connections"
+msgstr "Verbindungen"
+
+msgid "save_settings"
+msgstr "Speichern"
+
+msgid "client_note"
+msgstr "Klicken Sie, um Konfigurationsdateien automatisch zu ändern (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "Auto-Konfig (IDE-Editoren + Codex CLI)"
+
+msgid "server_address"
+msgstr "Serveradresse"
+
+msgid "server_name"
+msgstr "Servername"
+
+msgid "debug_help"
+msgstr "Nur Anfrage-IDs und Laufzeiten protokollieren"
+
+msgid "short_server"
+msgstr "Server"
+
+msgid "short_tools"
+msgstr "Tools"
+
+msgid "short_config"
+msgstr "Setup"
+
+msgid "short_contact"
+msgstr "Kontakt"
+
+msgid "short_start"
+msgstr "Starten"
+
+msgid "short_stop"
+msgstr "Stoppen"

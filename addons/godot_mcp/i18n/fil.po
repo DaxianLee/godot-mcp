@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fil\n"
+
+msgid "tab_server"
+msgstr "Server"
+
+msgid "tab_tools"
+msgstr "Pamamahala ng Kasangkapan"
+
+msgid "tab_config"
+msgstr "Mabilis na Config"
+
+msgid "lbl_port"
+msgstr "Port: "
+
+msgid "port_fallback_notice"
+msgstr "Ginagamit ang port %d — lumipat sa %d"
+
+msgid "chk_autostart"
+msgstr "Awtomatikong Simulan"
+
+msgid "btn_start"
+msgstr "Simulan ang Server"
+
+msgid "btn_stop"
+msgstr "Ihinto ang Server"
+
+msgid "btn_copy"
+msgstr "Kopyahin"
+
+msgid "running"
+msgstr "Tumatakbo"
+
+msgid "stopped"
+msgstr "Huminto"
+
+msgid "tools_title"
+msgstr "Mga Available na Kasangkapan"
+
+msgid "btn_copy_json"
+msgstr "Kopyahin ang JSON config"
+
+msgid "copied"
+msgstr "Nakopya ✓"
+
+msgid "btn_open_loc"
+msgstr "Buksan ang lokasyon"
+
+msgid "cli_title"
+msgstr "Mga CLI command"
+
+msgid "btn_auto_config"
+msgstr "Awtomatikong Config"
+
+msgid "btn_delete"
+msgstr "Tanggalin"
+
+msgid "status_configured"
+msgstr "Naka-configure"
+
+msgid "status_not_configured"
+msgstr "Hindi naka-configure"
+
+msgid "config_failed"
+msgstr "Nabigo ang config"
+
+msgid "cat_node"
+msgstr "Mga Node"
+
+msgid "catdesc_node"
+msgstr "Gumawa, mag-query, mag-transform at mag-ugnay ng mga scene node"
+
+msgid "cat_scene"
+msgstr "Mga Scene"
+
+msgid "catdesc_scene"
+msgstr "Buksan, i-save, gumawa ng scene at i-query ang tree"
+
+msgid "cat_editor"
+msgstr "Editor"
+
+msgid "catdesc_editor"
+msgstr "Kontrolin ang editor: patakbuhin, i-preview, impormasyon ng bersyon"
+
+msgid "cat_project"
+msgstr "Proyekto"
+
+msgid "catdesc_project"
+msgstr "Mga setting ng proyekto, input map at bersyon"
+
+msgid "cat_filesystem"
+msgstr "Filesystem"
+
+msgid "catdesc_filesystem"
+msgstr "Basahin, isulat, kopyahin at ilipat ang mga file ng proyekto"
+
+msgid "cat_resource"
+msgstr "Mga Resource"
+
+msgid "catdesc_resource"
+msgstr "Mag-query, gumawa at suriin ang mga resource"
+
+msgid "cat_animation"
+msgstr "Animation"
+
+msgid "catdesc_animation"
+msgstr "Gumawa at mag-edit ng animation at AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "Builder"
+
+msgid "catdesc_builder"
+msgstr "Bumuo ng hierarchy ng node mula sa JSON tree"
+
+msgid "cat_composite"
+msgstr "Composite"
+
+msgid "catdesc_composite"
+msgstr "Mga high-level na composite at batch na operasyon"
+
+msgid "cat_debug"
+msgstr "Debug"
+
+msgid "catdesc_debug"
+msgstr "Mag-print ng log at debug output"
+
+msgid "cat_knowledge"
+msgstr "Kaalaman"
+
+msgid "catdesc_knowledge"
+msgstr "I-query ang built-in na knowledge base at mga gabay"
+
+msgid "cat_validate"
+msgstr "Validation"
+
+msgid "catdesc_validate"
+msgstr "I-validate ang mga scene at suriin ang layout"
+
+msgid "cat_script"
+msgstr "Script"
+
+msgid "catdesc_script"
+msgstr "Gumawa, mag-edit at mag-attach ng script"
+
+msgid "tooldetail_builder_tree"
+msgstr "Magpasa ng JSON tree na naglalarawan ng mga node, property, theme override, anchor, grupo, signal, at script.\nAng buong pagbuo ay isang undo step lamang."
+
+msgid "tooldetail_knowledge_get"
+msgstr "Mga topic: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nMga filter:\n- class:  Limitahan sa iisang pangalan ng klase (hal. \"Button\", \"Tree\")\n- search: Substring filter sa mga pangalan/key\n\nMga halimbawa:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "Anim na kategorya ng pagsusuri (lahat ay tumatakbo bilang default):\n- missing_scripts        May script reference ang node pero wala ang file\n- broken_node_paths      Property na tipong NodePath ay tumuturo sa node na wala\n- dangling_signals       Persistent na signal connection sa target na na-free/nawawala\n- off_viewport           Mga Control node na ang rect ay ganap na nasa labas ng viewport\n- container_anchor_misuse May non-default na anchor ang anak ng Container (babalewalain)\n- anti_patterns          Mga karaniwang pagkakamali sa Godot 4\n\nI-filter sa pamamagitan ng:\n- root_path:    Subtree na susuriin (default: root ng scene)\n- checks:       Array ng mga pangalan ng kategorya (default: lahat)\n- severity_min: Itago ang mga natuklasang mas mababa sa info|warning|error (default info)"
+
+msgid "config_failed_detail"
+msgstr "Nabigo ang configuration: hindi mahanap ang config file. Maaaring binago ng {0} ang install path nito."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "studio_title"
+msgstr "Baguhin ang lobby gamit ang AI"
+
+msgid "studio_summary"
+msgstr "Panatilihin ang layout at iguhit muli ang background at mga icon para sa Godot."
+
+msgid "studio_action"
+msgstr "Subukan ang Studio"
+
+msgid "open_studio"
+msgstr "Buksan ang vberAI"
+
+msgid "settings_title"
+msgstr "Mga Setting ng Server"
+
+msgid "search_tools"
+msgstr "Maghanap ng tool"
+
+msgid "no_results"
+msgstr "Walang resulta"
+
+msgid "clients"
+msgstr "Mabilis na Pag-configure ng MCP Clients"
+
+msgid "manual_config"
+msgstr "Manwal na Config (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "Patakbuhin ang laro"
+
+msgid "cat_runtime"
+msgstr "Runtime"
+
+msgid "cat_refactor"
+msgstr "Refactor"
+
+msgid "cat_qa"
+msgstr "Mga pagsusuri"
+
+msgid "cat_help"
+msgstr "Tulong"
+
+msgid "debug_log"
+msgstr "Log ng debug"
+
+msgid "tools_enabled"
+msgstr "%d sa %d na tool ang aktibo"
+
+msgid "btn_expand_all"
+msgstr "Palawakin lahat"
+
+msgid "btn_collapse_all"
+msgstr "Isara lahat"
+
+msgid "btn_select_all"
+msgstr "Piliin lahat"
+
+msgid "btn_deselect_all"
+msgstr "Alisin ang pagpili"
+
+msgid "cat_audio"
+msgstr "Audio"
+
+msgid "cat_lighting"
+msgstr "Pag-iilaw"
+
+msgid "cat_tilemap"
+msgstr "Tilemap"
+
+msgid "cat_geometry"
+msgstr "Heometriya"
+
+msgid "cat_particles"
+msgstr "Mga particle"
+
+msgid "cat_physics"
+msgstr "Pisika"
+
+msgid "cat_navigation"
+msgstr "Nabigasyon"
+
+msgid "cat_shader"
+msgstr "Shader"
+
+msgid "cat_ui"
+msgstr "Interface"
+
+msgid "cat_material"
+msgstr "Materyal"
+
+msgid "tab_contact"
+msgstr "Makipag-ugnayan"
+
+msgid "contact_title"
+msgstr "Matuto tayo sa isa’t isa"
+
+msgid "contact_note"
+msgstr "I-scan sa WeChat o mag-email sa akin. Ibahagi kung paano mo ginagamit ang AI sa Godot."
+
+msgid "contact_qr"
+msgstr "QR code ng WeChat"
+
+msgid "startup_help"
+msgstr "Simulan ang MCP kapag binuksan ang proyekto"
+
+msgid "connections"
+msgstr "Mga Koneksyon"
+
+msgid "save_settings"
+msgstr "I-save ang Mga Setting"
+
+msgid "client_note"
+msgstr "I-click ang button upang awtomatikong baguhin ang mga config file (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "Awtomatikong Config (IDE Editors + Codex CLI)"
+
+msgid "server_address"
+msgstr "Address ng Server"
+
+msgid "server_name"
+msgstr "Pangalan ng Server"
+
+msgid "debug_help"
+msgstr "Itala lang ang ID at tagal ng bawat request"
+
+msgid "short_server"
+msgstr "Server"
+
+msgid "short_tools"
+msgstr "Mga tool"
+
+msgid "short_config"
+msgstr "Setup"
+
+msgid "short_contact"
+msgstr "Kontak"
+
+msgid "short_start"
+msgstr "Simulan"
+
+msgid "short_stop"
+msgstr "Ihinto"

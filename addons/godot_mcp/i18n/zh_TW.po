@@ -1,0 +1,511 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_TW\n"
+
+msgid "tab_server"
+msgstr "伺服器"
+
+msgid "tab_tools"
+msgstr "工具管理"
+
+msgid "tab_config"
+msgstr "一鍵設定"
+
+msgid "lbl_port"
+msgstr "連接埠："
+
+msgid "port_fallback_notice"
+msgstr "連接埠 %d 被佔用，已自動改用 %d"
+
+msgid "chk_autostart"
+msgstr "自動啟動"
+
+msgid "btn_start"
+msgstr "啟動伺服器"
+
+msgid "btn_stop"
+msgstr "停止伺服器"
+
+msgid "btn_copy"
+msgstr "複製"
+
+msgid "running"
+msgstr "執行中"
+
+msgid "stopped"
+msgstr "已停止"
+
+msgid "tools_title"
+msgstr "可用工具"
+
+msgid "btn_copy_json"
+msgstr "複製 JSON 設定"
+
+msgid "copied"
+msgstr "已複製 ✓"
+
+msgid "btn_open_loc"
+msgstr "開啟檔案位置"
+
+msgid "cli_title"
+msgstr "CLI 指令"
+
+msgid "btn_auto_config"
+msgstr "自動設定"
+
+msgid "btn_delete"
+msgstr "刪除"
+
+msgid "status_configured"
+msgstr "已設定"
+
+msgid "status_not_configured"
+msgstr "未設定"
+
+msgid "config_failed"
+msgstr "設定失敗"
+
+msgid "cat_node"
+msgstr "節點"
+
+msgid "catdesc_node"
+msgstr "建立、查詢、變換場景節點並連接訊號"
+
+msgid "cat_scene"
+msgstr "場景"
+
+msgid "catdesc_scene"
+msgstr "開啟、儲存、建立場景並查詢節點樹"
+
+msgid "cat_editor"
+msgstr "編輯器"
+
+msgid "catdesc_editor"
+msgstr "控制編輯器：執行、預覽、版本資訊"
+
+msgid "cat_project"
+msgstr "專案"
+
+msgid "catdesc_project"
+msgstr "專案設定、輸入對應與版本"
+
+msgid "cat_filesystem"
+msgstr "檔案系統"
+
+msgid "catdesc_filesystem"
+msgstr "讀取、寫入、複製與搬移專案檔案"
+
+msgid "cat_resource"
+msgstr "資源"
+
+msgid "catdesc_resource"
+msgstr "查詢、建立與檢視資源"
+
+msgid "cat_animation"
+msgstr "動畫"
+
+msgid "catdesc_animation"
+msgstr "建立與編輯動畫和 AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "建構器"
+
+msgid "catdesc_builder"
+msgstr "由 JSON 樹狀結構建立節點階層"
+
+msgid "cat_composite"
+msgstr "組合操作"
+
+msgid "catdesc_composite"
+msgstr "高階組合與批次操作"
+
+msgid "cat_debug"
+msgstr "除錯"
+
+msgid "catdesc_debug"
+msgstr "輸出日誌與除錯訊息"
+
+msgid "cat_knowledge"
+msgstr "知識庫"
+
+msgid "catdesc_knowledge"
+msgstr "查詢內建知識庫與指南"
+
+msgid "cat_validate"
+msgstr "驗證"
+
+msgid "catdesc_validate"
+msgstr "驗證場景並檢查版面配置"
+
+msgid "cat_script"
+msgstr "腳本"
+
+msgid "catdesc_script"
+msgstr "建立、編輯與掛載腳本"
+
+msgid "tooldetail_builder_tree"
+msgstr "傳入一個描述節點、屬性、theme override、錨點、群組、訊號與腳本的 JSON 樹。\n整個建構過程只算一次復原步驟。"
+
+msgid "tooldetail_knowledge_get"
+msgstr "主題：index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\n篩選：\n- class:  限定單一類別名稱（例如 \"Button\"、\"Tree\"）\n- search: 對名稱／鍵做子字串篩選\n\n範例：\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "六類檢查（預設全部執行）：\n- missing_scripts        節點有腳本參照但檔案不存在\n- broken_node_paths      NodePath 型別的屬性指向不存在的節點\n- dangling_signals       持久化的訊號連線指向已釋放／不存在的目標\n- off_viewport           矩形完全落在視口之外的 Control 節點\n- container_anchor_misuse Container 的子節點設了非預設錨點（會被忽略）\n- anti_patterns          Godot 4 常見的錯誤寫法\n\n可用下列參數篩選：\n- root_path:    要檢查的子樹（預設：場景根節點）\n- checks:       類別名稱陣列（預設：全部）\n- severity_min: 隱藏低於 info|warning|error 的結果（預設 info）"
+
+msgid "config_failed_detail"
+msgstr "設定失敗：找不到設定檔，{0} 安裝時可能變更了路徑。"
+
+msgid "start_failed"
+msgstr "無法啟動本機服務，請更換連接埠。"
+
+msgid "debug_log"
+msgstr "除錯日誌"
+
+msgid "tools_enabled"
+msgstr "工具: %d/%d 已啟用"
+
+msgid "btn_expand_all"
+msgstr "全部展開"
+
+msgid "btn_collapse_all"
+msgstr "全部摺疊"
+
+msgid "btn_select_all"
+msgstr "全選"
+
+msgid "btn_deselect_all"
+msgstr "全不選"
+
+msgid "cat_material"
+msgstr "材質"
+
+msgid "cat_shader"
+msgstr "著色器"
+
+msgid "cat_lighting"
+msgstr "燈光"
+
+msgid "cat_particles"
+msgstr "粒子"
+
+msgid "cat_tilemap"
+msgstr "圖塊地圖"
+
+msgid "cat_geometry"
+msgstr "幾何體"
+
+msgid "cat_physics"
+msgstr "物理"
+
+msgid "cat_navigation"
+msgstr "導航"
+
+msgid "cat_audio"
+msgstr "音訊"
+
+msgid "cat_ui"
+msgstr "使用者介面"
+
+msgid "tooldetail_scene_management"
+msgstr "開啟、儲存、建立和管理場景"
+
+msgid "tooldetail_scene_hierarchy"
+msgstr "取得場景樹結構和節點選擇"
+
+msgid "tooldetail_scene_run"
+msgstr "在編輯器中執行和測試場景"
+
+msgid "tooldetail_node_query"
+msgstr "按名稱、類型或模式尋找和檢查節點"
+
+msgid "tooldetail_node_lifecycle"
+msgstr "建立、刪除、複製和實例化節點"
+
+msgid "tooldetail_node_transform"
+msgstr "修改位置、旋轉和縮放"
+
+msgid "tooldetail_node_property"
+msgstr "取得和設定任意節點屬性"
+
+msgid "tooldetail_node_hierarchy"
+msgstr "管理父子關係和節點順序"
+
+msgid "tooldetail_node_signal"
+msgstr "連接、斷開和發射訊號"
+
+msgid "tooldetail_node_group"
+msgstr "新增、移除和查詢節點群組"
+
+msgid "tooldetail_node_process"
+msgstr "控制節點處理模式"
+
+msgid "tooldetail_node_metadata"
+msgstr "取得和設定節點元資料"
+
+msgid "tooldetail_node_call"
+msgstr "動態呼叫節點方法"
+
+msgid "tooldetail_node_visibility"
+msgstr "控制節點可見性和圖層"
+
+msgid "tooldetail_node_physics"
+msgstr "配置物理屬性"
+
+msgid "tooldetail_resource_query"
+msgstr "尋找和檢查資源"
+
+msgid "tooldetail_resource_manage"
+msgstr "載入、儲存和複製資源"
+
+msgid "tooldetail_resource_texture"
+msgstr "管理紋理資源"
+
+msgid "tooldetail_project_info"
+msgstr "取得專案資訊和路徑"
+
+msgid "tooldetail_project_settings"
+msgstr "讀取和修改專案設定"
+
+msgid "tooldetail_project_input"
+msgstr "管理輸入動作映射"
+
+msgid "tooldetail_project_autoload"
+msgstr "管理自動載入單例"
+
+msgid "tooldetail_script_manage"
+msgstr "建立、讀取和修改腳本"
+
+msgid "tooldetail_script_attach"
+msgstr "附加或分離節點腳本"
+
+msgid "tooldetail_script_edit"
+msgstr "新增函式、變數和訊號"
+
+msgid "tooldetail_script_open"
+msgstr "在編輯器中開啟腳本"
+
+msgid "tooldetail_editor_status"
+msgstr "取得編輯器狀態和場景資訊"
+
+msgid "tooldetail_editor_settings"
+msgstr "讀取和修改編輯器設定"
+
+msgid "tooldetail_editor_undo_redo"
+msgstr "管理復原/重做操作"
+
+msgid "tooldetail_editor_notification"
+msgstr "顯示編輯器通知和對話框"
+
+msgid "tooldetail_editor_inspector"
+msgstr "控制檢視器面板"
+
+msgid "tooldetail_editor_filesystem"
+msgstr "與檔案系統面板互動"
+
+msgid "tooldetail_editor_plugin"
+msgstr "查詢和管理編輯器外掛程式"
+
+msgid "tooldetail_debug_log"
+msgstr "列印除錯訊息和錯誤"
+
+msgid "tooldetail_debug_performance"
+msgstr "監控效能指標"
+
+msgid "tooldetail_debug_profiler"
+msgstr "分析程式碼執行"
+
+msgid "tooldetail_debug_class_db"
+msgstr "查詢Godot類別資料庫"
+
+msgid "tooldetail_filesystem_directory"
+msgstr "建立、刪除和列出目錄"
+
+msgid "tooldetail_filesystem_file"
+msgstr "讀取、寫入和管理檔案"
+
+msgid "tooldetail_filesystem_json"
+msgstr "讀寫JSON檔案"
+
+msgid "tooldetail_filesystem_search"
+msgstr "按模式搜尋檔案"
+
+msgid "tooldetail_animation_player"
+msgstr "控制AnimationPlayer節點"
+
+msgid "tooldetail_animation_animation"
+msgstr "建立和修改動畫"
+
+msgid "tooldetail_animation_track"
+msgstr "新增和編輯動畫軌道"
+
+msgid "tooldetail_animation_tween"
+msgstr "建立和控制補間動畫"
+
+msgid "tooldetail_animation_animation_tree"
+msgstr "設定和配置動畫樹"
+
+msgid "tooldetail_animation_state_machine"
+msgstr "管理動畫狀態機"
+
+msgid "tooldetail_animation_blend_space"
+msgstr "配置混合空間"
+
+msgid "tooldetail_animation_blend_tree"
+msgstr "設定混合樹節點"
+
+msgid "tooldetail_material_material"
+msgstr "建立和修改材質"
+
+msgid "tooldetail_material_mesh"
+msgstr "管理網格資源"
+
+msgid "tooldetail_shader_apply"
+msgstr "將著色器套用到材質"
+
+msgid "tooldetail_lighting_light"
+msgstr "建立和配置燈光"
+
+msgid "tooldetail_lighting_environment"
+msgstr "設定世界環境"
+
+msgid "tooldetail_lighting_sky"
+msgstr "配置天空和大氣"
+
+msgid "tooldetail_particles_material"
+msgstr "設定粒子材質"
+
+msgid "tooldetail_tilemap_tileset"
+msgstr "建立和編輯圖塊集"
+
+msgid "tooldetail_geometry_csg"
+msgstr "建立CSG構造實體幾何"
+
+msgid "tooldetail_geometry_gridmap"
+msgstr "編輯3D網格地圖"
+
+msgid "tooldetail_geometry_multimesh"
+msgstr "設定多網格實例"
+
+msgid "tooldetail_physics_physics_body"
+msgstr "建立和配置物理體"
+
+msgid "tooldetail_physics_collision_shape"
+msgstr "新增和修改碰撞形狀"
+
+msgid "tooldetail_physics_physics_joint"
+msgstr "建立物理關節和約束"
+
+msgid "tooldetail_physics_physics_query"
+msgstr "執行物理查詢和射線檢測"
+
+msgid "tooldetail_navigation_manage"
+msgstr "設定導航網格和代理"
+
+msgid "tooldetail_audio_bus"
+msgstr "管理音訊匯流排和效果"
+
+msgid "tooldetail_audio_player"
+msgstr "控制音訊播放"
+
+msgid "tooldetail_ui_theme"
+msgstr "建立和修改UI主題"
+
+msgid "tooldetail_ui_control"
+msgstr "配置控制項節點"
+
+msgid "studio_title"
+msgstr "用 AI 為遊戲大廳換膚"
+
+msgid "studio_summary"
+msgstr "保留按鈕配置，重繪背景與圖示，將素材用於 Godot 場景。"
+
+msgid "studio_action"
+msgstr "體驗 Studio"
+
+msgid "open_studio"
+msgstr "開啟 vberAI"
+
+msgid "settings_title"
+msgstr "伺服器設定"
+
+msgid "search_tools"
+msgstr "搜尋工具或動作"
+
+msgid "no_results"
+msgstr "沒有符合的工具"
+
+msgid "clients"
+msgstr "一鍵設定 MCP 用戶端"
+
+msgid "manual_config"
+msgstr "手動設定 (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "執行遊戲"
+
+msgid "cat_runtime"
+msgstr "執行階段"
+
+msgid "cat_refactor"
+msgstr "重構"
+
+msgid "cat_qa"
+msgstr "品質檢查"
+
+msgid "cat_help"
+msgstr "說明"
+
+msgid "tab_contact"
+msgstr "聯絡我"
+
+msgid "contact_title"
+msgstr "聯絡我，互相學習"
+
+msgid "contact_note"
+msgstr "用微信掃碼加我為好友，聊聊你用 AI 開發遊戲的經驗，或一起解決 Godot 裡的難題。"
+
+msgid "contact_qr"
+msgstr "微信 QR Code"
+
+msgid "startup_help"
+msgstr "開啟專案時啟動 MCP 服務"
+
+msgid "connections"
+msgstr "連線數"
+
+msgid "save_settings"
+msgstr "儲存設定"
+
+msgid "client_note"
+msgstr "點擊按鈕將自動修改設定檔（包括 Cursor、Windsurf、Trae、Codex CLI）"
+
+msgid "auto_config"
+msgstr "自動設定 (IDE 編輯器 + Codex CLI)"
+
+msgid "server_address"
+msgstr "伺服器位址"
+
+msgid "server_name"
+msgstr "伺服器名稱"
+
+msgid "debug_help"
+msgstr "僅記錄請求編號和耗時"
+
+msgid "short_server"
+msgstr "伺服器"
+
+msgid "short_tools"
+msgstr "工具管理"
+
+msgid "short_config"
+msgstr "快速設定"
+
+msgid "short_contact"
+msgstr "聯絡我"
+
+msgid "short_start"
+msgstr "啟動"
+
+msgid "short_stop"
+msgstr "停止"

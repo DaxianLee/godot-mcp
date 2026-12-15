@@ -1,0 +1,187 @@
+{
+  "type": "VBoxContainer",
+  "name": "WidgetGallery",
+  "anchors_preset": "FULL_RECT",
+  "theme_overrides": {"constants": {"separation": 12}},
+  "children": [
+    {
+      "type": "Label",
+      "name": "Title",
+      "properties": {"text": "Widget Gallery — covers Godot 4 Control hierarchy"},
+      "theme_overrides": {"font_sizes": {"font_size": 20}}
+    },
+
+    {
+      "type": "TabContainer",
+      "name": "Sections",
+      "properties": {"custom_minimum_size": {"x": 800, "y": 600}},
+      "tab_titles": ["Containers", "Buttons", "Text", "Range", "Lists", "Visual", "Pickers"],
+      "children": [
+
+        {
+          "type": "VBoxContainer", "name": "Containers",
+          "children": [
+            {"type":"HBoxContainer","name":"HBox","children":[
+              {"type":"Label","properties":{"text":"H1"}},
+              {"type":"Label","properties":{"text":"H2"}}
+            ]},
+            {"type":"VBoxContainer","name":"VBox","children":[
+              {"type":"Label","properties":{"text":"V1"}},
+              {"type":"Label","properties":{"text":"V2"}}
+            ]},
+            {"type":"GridContainer","name":"Grid","properties":{"columns":3},"children":[
+              {"type":"Label","properties":{"text":"G1"}},
+              {"type":"Label","properties":{"text":"G2"}},
+              {"type":"Label","properties":{"text":"G3"}}
+            ]},
+            {"type":"HFlowContainer","name":"HFlow","children":[
+              {"type":"Label","properties":{"text":"F1"}},
+              {"type":"Label","properties":{"text":"F2"}}
+            ]},
+            {"type":"VFlowContainer","name":"VFlow","children":[
+              {"type":"Label","properties":{"text":"VF1"}}
+            ]},
+            {"type":"HSplitContainer","name":"HSplit","children":[
+              {"type":"Label","properties":{"text":"Left"}},
+              {"type":"Label","properties":{"text":"Right"}}
+            ]},
+            {"type":"VSplitContainer","name":"VSplit","children":[
+              {"type":"Label","properties":{"text":"Top"}},
+              {"type":"Label","properties":{"text":"Bottom"}}
+            ]},
+            {"type":"ScrollContainer","name":"Scroll","properties":{"custom_minimum_size":{"x":200,"y":80}},"children":[
+              {"type":"Label","properties":{"text":"Scrollable"}}
+            ]},
+            {"type":"MarginContainer","name":"Margin",
+              "theme_overrides":{"constants":{"margin_left":10,"margin_top":10,"margin_right":10,"margin_bottom":10}},
+              "children":[{"type":"Label","properties":{"text":"Within Margin"}}]},
+            {"type":"PanelContainer","name":"PanelC","children":[
+              {"type":"Label","properties":{"text":"Inside PanelContainer"}}
+            ]},
+            {"type":"CenterContainer","name":"Center","children":[
+              {"type":"Label","properties":{"text":"Centered"}}
+            ]},
+            {"type":"AspectRatioContainer","name":"Aspect","properties":{"ratio":1.5},"children":[
+              {"type":"ColorRect","properties":{"color":{"r":0.3,"g":0.6,"b":0.9,"a":1}}}
+            ]},
+            {"type":"SubViewportContainer","name":"SubViewportC","properties":{"custom_minimum_size":{"x":240,"y":160},"stretch":true},"children":[
+              {"type":"SubViewport","name":"SubViewport","properties":{"size":{"x":240,"y":160}},"children":[
+                {"type":"Camera2D","name":"Camera"},
+                {"type":"ColorRect","name":"VPBackground","properties":{"color":{"r":0.15,"g":0.2,"b":0.3,"a":1},"size":{"x":240,"y":160}}},
+                {"type":"Label","name":"VPLabel","properties":{"text":"SubViewport content","position":{"x":40,"y":60}}}
+              ]}
+            ]},
+            {"type":"PanelContainer","name":"PageView","properties":{"custom_minimum_size":{"x":300,"y":140}},"children":[
+              {"type":"VBoxContainer","name":"Body","children":[
+                {"type":"Label","name":"PageViewTitle","properties":{"text":"PageView (manual snap-pages)"}},
+                {"type":"ScrollContainer","name":"PageScroll","properties":{"custom_minimum_size":{"x":280,"y":100},"horizontal_scroll_mode":2,"vertical_scroll_mode":0},"children":[
+                  {"type":"HBoxContainer","name":"Pages","theme_overrides":{"constants":{"separation":0}},"children":[
+                    {"type":"PanelContainer","name":"Page1","properties":{"custom_minimum_size":{"x":280,"y":100}},"children":[
+                      {"type":"CenterContainer","children":[{"type":"Label","properties":{"text":"Page 1"}}]}
+                    ]},
+                    {"type":"PanelContainer","name":"Page2","properties":{"custom_minimum_size":{"x":280,"y":100}},"children":[
+                      {"type":"CenterContainer","children":[{"type":"Label","properties":{"text":"Page 2"}}]}
+                    ]},
+                    {"type":"PanelContainer","name":"Page3","properties":{"custom_minimum_size":{"x":280,"y":100}},"children":[
+                      {"type":"CenterContainer","children":[{"type":"Label","properties":{"text":"Page 3"}}]}
+                    ]}
+                  ]}
+                ]}
+              ]}
+            ]}
+          ]
+        },
+
+        {
+          "type": "VBoxContainer", "name": "Buttons",
+          "children": [
+            {"type":"Button","name":"NormalButton","properties":{"text":"Play","icon":"res://addons/godot_mcp/ui/vberai.png"}},
+            {"type":"Button","name":"FlatButton","properties":{"text":"Flat","flat":true,"icon":"res://addons/godot_mcp/ui/vberai.png"}},
+            {"type":"Button","name":"ToggleButton","properties":{"text":"Settings","toggle_mode":true,"button_pressed":true,"icon":"res://addons/godot_mcp/ui/vberai.png"}},
+            {"type":"CheckBox","name":"Check1","properties":{"text":"Check Me","button_pressed":true}},
+            {"type":"CheckButton","name":"CheckBtn","properties":{"text":"Check Button"}},
+            {"type":"OptionButton","name":"Options",
+              "add_items":[{"text":"Star","icon":"res://addons/godot_mcp/ui/vberai.png","id":0},{"text":"Heart","icon":"res://addons/godot_mcp/ui/vberai.png","id":1},{"text":"Gear","icon":"res://addons/godot_mcp/ui/vberai.png","id":2}]},
+            {"type":"MenuButton","name":"Menu","properties":{"text":"Menu","icon":"res://addons/godot_mcp/ui/vberai.png"},
+              "add_items":[{"text":"New","icon":"res://addons/godot_mcp/ui/vberai.png"},{"text":"Open","icon":"res://addons/godot_mcp/ui/vberai.png"},{"separator":true},{"text":"Quit"}]},
+            {"type":"LinkButton","name":"Link","properties":{"text":"Visit Godot","uri":"https://godotengine.org"}},
+            {"type":"ColorPickerButton","name":"PickColor","properties":{"color":{"r":1,"g":0,"b":0,"a":1}}},
+            {"type":"TextureButton","name":"TexBtn","properties":{"custom_minimum_size":{"x":128,"y":64},"stretch_mode":4,"ignore_texture_size":true,"texture_normal":"res://addons/godot_mcp/ui/vberai.png","texture_pressed":"res://addons/godot_mcp/ui/vberai.png","texture_hover":"res://addons/godot_mcp/ui/vberai.png"}}
+          ]
+        },
+
+        {
+          "type": "VBoxContainer", "name": "Text",
+          "children": [
+            {"type":"Label","name":"Lbl","properties":{"text":"Plain Label"}},
+            {"type":"RichTextLabel","name":"RichLbl",
+              "properties":{"bbcode_enabled":true,"text":"[b]Bold[/b] and [i]italic[/i] [color=red]colored[/color]","fit_content":true,"custom_minimum_size":{"x":300,"y":40}}},
+            {"type":"LineEdit","name":"Line","properties":{"placeholder_text":"Type here..."}},
+            {"type":"LineEdit","name":"Secret","properties":{"placeholder_text":"Password","secret":true}},
+            {"type":"TextEdit","name":"Text","properties":{"placeholder_text":"Multi-line text","custom_minimum_size":{"x":300,"y":80}}},
+            {"type":"CodeEdit","name":"Code","properties":{"text":"func hello():\n    print(\"hi\")","custom_minimum_size":{"x":300,"y":100}}}
+          ]
+        },
+
+        {
+          "type": "VBoxContainer", "name": "Range",
+          "children": [
+            {"type":"ProgressBar","name":"Progress","properties":{"value":40,"min_value":0,"max_value":100}},
+            {"type":"ProgressBar","name":"ProgressIndet","properties":{"indeterminate":true}},
+            {"type":"HSlider","name":"HSlide","properties":{"value":50,"min_value":0,"max_value":100,"custom_minimum_size":{"x":200,"y":20}}},
+            {"type":"VSlider","name":"VSlide","properties":{"value":75,"min_value":0,"max_value":100,"custom_minimum_size":{"x":20,"y":120}}},
+            {"type":"SpinBox","name":"Spin","properties":{"value":3.14,"min_value":-100,"max_value":100,"step":0.01,"prefix":"$","suffix":"USD"}},
+            {"type":"HScrollBar","name":"HScroll","properties":{"custom_minimum_size":{"x":200,"y":16}}},
+            {"type":"VScrollBar","name":"VScroll","properties":{"custom_minimum_size":{"x":16,"y":120}}}
+          ]
+        },
+
+        {
+          "type": "VBoxContainer", "name": "Lists",
+          "children": [
+            {"type":"Tree","name":"TreeWidget","properties":{"custom_minimum_size":{"x":300,"y":200},"hide_root":false},
+              "tree_columns":2,
+              "tree_items":[
+                {"text":["Root","val"],"children":[
+                  {"text":["Leaf A","1"]},
+                  {"text":["Leaf B","2"]}
+                ]}
+              ]},
+            {"type":"ItemList","name":"List","properties":{"custom_minimum_size":{"x":300,"y":120}},
+              "add_items":[{"text":"Apple"},{"text":"Banana"},{"text":"Cherry"}]},
+            {"type":"TabBar","name":"Tabs"}
+          ]
+        },
+
+        {
+          "type": "VBoxContainer", "name": "Visual",
+          "children": [
+            {"type":"Panel","name":"PanelVisual","properties":{"custom_minimum_size":{"x":200,"y":40}}},
+            {"type":"ColorRect","name":"ColorR","properties":{"color":{"r":0.2,"g":0.8,"b":0.4,"a":1},"custom_minimum_size":{"x":200,"y":40}}},
+            {"type":"ReferenceRect","name":"RefR","properties":{"custom_minimum_size":{"x":200,"y":40}}},
+            {"type":"TextureRect","name":"Texture","properties":{"custom_minimum_size":{"x":240,"y":160},"texture":"res://addons/godot_mcp/ui/vberai.png","expand_mode":1,"stretch_mode":5}},
+            {"type":"NinePatchRect","name":"NineP","properties":{"custom_minimum_size":{"x":240,"y":80},"texture":"res://addons/godot_mcp/ui/vberai.png","patch_margin_left":20,"patch_margin_top":20,"patch_margin_right":20,"patch_margin_bottom":20}},
+            {"type":"HSeparator","name":"HSep"},
+            {"type":"VSeparator","name":"VSep"},
+            {"type":"VideoStreamPlayer","name":"Video","properties":{"custom_minimum_size":{"x":200,"y":120}}}
+          ]
+        },
+
+        {
+          "type": "VBoxContainer", "name": "Pickers",
+          "children": [
+            {"type":"ColorPicker","name":"ColorPick","properties":{"color":{"r":0.5,"g":0.7,"b":1,"a":1}}}
+          ]
+        }
+      ]
+    },
+
+    {
+      "type":"GraphEdit","name":"Graph","properties":{"custom_minimum_size":{"x":600,"y":300}},
+      "children":[
+        {"type":"GraphNode","name":"GN1","properties":{"title":"Input","position_offset":{"x":40,"y":40}}},
+        {"type":"GraphNode","name":"GN2","properties":{"title":"Output","position_offset":{"x":300,"y":40}}}
+      ]
+    }
+  ]
+}

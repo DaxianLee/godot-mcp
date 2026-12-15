@@ -1,0 +1,511 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en\n"
+
+msgid "tab_server"
+msgstr "Server"
+
+msgid "tab_tools"
+msgstr "Tools"
+
+msgid "tab_config"
+msgstr "Quick setup"
+
+msgid "lbl_port"
+msgstr "Port"
+
+msgid "port_fallback_notice"
+msgstr "Port %d is in use — switched to %d"
+
+msgid "chk_autostart"
+msgstr "Auto Start"
+
+msgid "btn_start"
+msgstr "Start Server"
+
+msgid "btn_stop"
+msgstr "Stop Server"
+
+msgid "btn_copy"
+msgstr "Copy"
+
+msgid "running"
+msgstr "Running"
+
+msgid "stopped"
+msgstr "Stopped"
+
+msgid "tools_title"
+msgstr "Available Tools"
+
+msgid "btn_copy_json"
+msgstr "Copy JSON config"
+
+msgid "copied"
+msgstr "Copied ✓"
+
+msgid "btn_open_loc"
+msgstr "Open location"
+
+msgid "cli_title"
+msgstr "CLI commands"
+
+msgid "btn_auto_config"
+msgstr "Add server"
+
+msgid "btn_delete"
+msgstr "Remove"
+
+msgid "status_configured"
+msgstr "Configured"
+
+msgid "status_not_configured"
+msgstr "Not configured"
+
+msgid "config_failed"
+msgstr "Config failed"
+
+msgid "cat_node"
+msgstr "Nodes"
+
+msgid "catdesc_node"
+msgstr "Create, query, transform and wire up scene nodes"
+
+msgid "cat_scene"
+msgstr "Scenes"
+
+msgid "catdesc_scene"
+msgstr "Open, save, create scenes and query the tree"
+
+msgid "cat_editor"
+msgstr "Editor"
+
+msgid "catdesc_editor"
+msgstr "Control the editor: run, preview, version info"
+
+msgid "cat_project"
+msgstr "Project"
+
+msgid "catdesc_project"
+msgstr "Project settings, input maps and version"
+
+msgid "cat_filesystem"
+msgstr "Filesystem"
+
+msgid "catdesc_filesystem"
+msgstr "Read, write, copy and move project files"
+
+msgid "cat_resource"
+msgstr "Resources"
+
+msgid "catdesc_resource"
+msgstr "Query, create and inspect resources"
+
+msgid "cat_animation"
+msgstr "Animation"
+
+msgid "catdesc_animation"
+msgstr "Create and edit animations and AnimationPlayer"
+
+msgid "cat_builder"
+msgstr "Builder"
+
+msgid "catdesc_builder"
+msgstr "Build node hierarchies from a JSON tree"
+
+msgid "cat_composite"
+msgstr "Composite"
+
+msgid "catdesc_composite"
+msgstr "High-level composite and batch operations"
+
+msgid "cat_debug"
+msgstr "Debug"
+
+msgid "catdesc_debug"
+msgstr "Print logs and debug output"
+
+msgid "cat_knowledge"
+msgstr "Knowledge"
+
+msgid "catdesc_knowledge"
+msgstr "Query the built-in knowledge base and guides"
+
+msgid "cat_validate"
+msgstr "Validation"
+
+msgid "catdesc_validate"
+msgstr "Validate scenes and check layout"
+
+msgid "cat_script"
+msgstr "Script"
+
+msgid "catdesc_script"
+msgstr "Create, edit and attach scripts"
+
+msgid "tooldetail_builder_tree"
+msgstr "Pass a JSON tree describing nodes, properties, theme overrides, anchors, groups, signals, scripts.\nThe whole construction is one undo step."
+
+msgid "tooldetail_knowledge_get"
+msgstr "Topics: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nFilters:\n- class:  Restrict to a single class name (e.g. \"Button\", \"Tree\")\n- search: Substring filter on names/keys\n\nExamples:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "Six check categories (run all by default):\n- missing_scripts        Node has script reference but file doesn't exist\n- broken_node_paths      Property of type NodePath points to nonexistent node\n- dangling_signals       Persistent signal connections to freed/missing targets\n- off_viewport           Control nodes whose rect lies fully outside viewport\n- container_anchor_misuse Container child has non-default anchors (will be ignored)\n- anti_patterns          Common Godot 4 mistakes\n\nFilter via:\n- root_path:    Subtree to check (default: scene root)\n- checks:       Array of category names (default: all)\n- severity_min: Suppress findings below info|warning|error (default info)"
+
+msgid "config_failed_detail"
+msgstr "Configuration failed: config file not found. {0} may have changed its install path."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "debug_log"
+msgstr "Debug logging"
+
+msgid "tools_enabled"
+msgstr "%d of %d tools enabled"
+
+msgid "btn_expand_all"
+msgstr "Expand All"
+
+msgid "btn_collapse_all"
+msgstr "Collapse All"
+
+msgid "btn_select_all"
+msgstr "Select All"
+
+msgid "btn_deselect_all"
+msgstr "Deselect All"
+
+msgid "cat_material"
+msgstr "Material"
+
+msgid "cat_shader"
+msgstr "Shader"
+
+msgid "cat_lighting"
+msgstr "Lighting"
+
+msgid "cat_particles"
+msgstr "Particle"
+
+msgid "cat_tilemap"
+msgstr "TileMap"
+
+msgid "cat_geometry"
+msgstr "Geometry"
+
+msgid "cat_physics"
+msgstr "Physics"
+
+msgid "cat_navigation"
+msgstr "Navigation"
+
+msgid "cat_audio"
+msgstr "Audio"
+
+msgid "cat_ui"
+msgstr "UI"
+
+msgid "tooldetail_scene_management"
+msgstr "Open, save, create and manage scenes"
+
+msgid "tooldetail_scene_hierarchy"
+msgstr "Get scene tree structure and node selection"
+
+msgid "tooldetail_scene_run"
+msgstr "Run and test scenes in the editor"
+
+msgid "tooldetail_node_query"
+msgstr "Find and inspect nodes by name, type or pattern"
+
+msgid "tooldetail_node_lifecycle"
+msgstr "Create, delete, duplicate and instantiate nodes"
+
+msgid "tooldetail_node_transform"
+msgstr "Modify position, rotation and scale"
+
+msgid "tooldetail_node_property"
+msgstr "Get and set any node property"
+
+msgid "tooldetail_node_hierarchy"
+msgstr "Manage parent-child relationships and order"
+
+msgid "tooldetail_node_signal"
+msgstr "Connect, disconnect and emit signals"
+
+msgid "tooldetail_node_group"
+msgstr "Add, remove and query node groups"
+
+msgid "tooldetail_node_process"
+msgstr "Control node processing modes"
+
+msgid "tooldetail_node_metadata"
+msgstr "Get and set node metadata"
+
+msgid "tooldetail_node_call"
+msgstr "Call methods on nodes dynamically"
+
+msgid "tooldetail_node_visibility"
+msgstr "Control node visibility and layers"
+
+msgid "tooldetail_node_physics"
+msgstr "Configure physics properties"
+
+msgid "tooldetail_resource_query"
+msgstr "Find and inspect resources"
+
+msgid "tooldetail_resource_manage"
+msgstr "Load, save and duplicate resources"
+
+msgid "tooldetail_resource_texture"
+msgstr "Manage texture resources"
+
+msgid "tooldetail_project_info"
+msgstr "Get project information and paths"
+
+msgid "tooldetail_project_settings"
+msgstr "Read and modify project settings"
+
+msgid "tooldetail_project_input"
+msgstr "Manage input action mappings"
+
+msgid "tooldetail_project_autoload"
+msgstr "Manage autoload singletons"
+
+msgid "tooldetail_script_manage"
+msgstr "Create, read and modify scripts"
+
+msgid "tooldetail_script_attach"
+msgstr "Attach or detach scripts from nodes"
+
+msgid "tooldetail_script_edit"
+msgstr "Add functions, variables and signals"
+
+msgid "tooldetail_script_open"
+msgstr "Open scripts in the editor"
+
+msgid "tooldetail_editor_status"
+msgstr "Get editor status and scene info"
+
+msgid "tooldetail_editor_settings"
+msgstr "Read and modify editor settings"
+
+msgid "tooldetail_editor_undo_redo"
+msgstr "Manage undo/redo operations"
+
+msgid "tooldetail_editor_notification"
+msgstr "Show editor notifications and dialogs"
+
+msgid "tooldetail_editor_inspector"
+msgstr "Control the inspector panel"
+
+msgid "tooldetail_editor_filesystem"
+msgstr "Interact with the filesystem dock"
+
+msgid "tooldetail_editor_plugin"
+msgstr "Query and manage editor plugins"
+
+msgid "tooldetail_debug_log"
+msgstr "Print debug messages and errors"
+
+msgid "tooldetail_debug_performance"
+msgstr "Monitor performance metrics"
+
+msgid "tooldetail_debug_profiler"
+msgstr "Profile code execution"
+
+msgid "tooldetail_debug_class_db"
+msgstr "Query Godot's class database"
+
+msgid "tooldetail_filesystem_directory"
+msgstr "Create, delete and list directories"
+
+msgid "tooldetail_filesystem_file"
+msgstr "Read, write and manage files"
+
+msgid "tooldetail_filesystem_json"
+msgstr "Read and write JSON files"
+
+msgid "tooldetail_filesystem_search"
+msgstr "Search files by pattern"
+
+msgid "tooldetail_animation_player"
+msgstr "Control AnimationPlayer nodes"
+
+msgid "tooldetail_animation_animation"
+msgstr "Create and modify animations"
+
+msgid "tooldetail_animation_track"
+msgstr "Add and edit animation tracks"
+
+msgid "tooldetail_animation_tween"
+msgstr "Create and control tweens"
+
+msgid "tooldetail_animation_animation_tree"
+msgstr "Setup and configure animation trees"
+
+msgid "tooldetail_animation_state_machine"
+msgstr "Manage animation state machines"
+
+msgid "tooldetail_animation_blend_space"
+msgstr "Configure blend spaces"
+
+msgid "tooldetail_animation_blend_tree"
+msgstr "Setup blend tree nodes"
+
+msgid "tooldetail_material_material"
+msgstr "Create and modify materials"
+
+msgid "tooldetail_material_mesh"
+msgstr "Manage mesh resources"
+
+msgid "tooldetail_shader_apply"
+msgstr "Apply shaders to materials"
+
+msgid "tooldetail_lighting_light"
+msgstr "Create and configure lights"
+
+msgid "tooldetail_lighting_environment"
+msgstr "Setup world environment"
+
+msgid "tooldetail_lighting_sky"
+msgstr "Configure sky and atmosphere"
+
+msgid "tooldetail_particles_material"
+msgstr "Setup particle materials"
+
+msgid "tooldetail_tilemap_tileset"
+msgstr "Create and edit tilesets"
+
+msgid "tooldetail_geometry_csg"
+msgstr "Create CSG constructive solid geometry"
+
+msgid "tooldetail_geometry_gridmap"
+msgstr "Edit 3D grid-based maps"
+
+msgid "tooldetail_geometry_multimesh"
+msgstr "Setup multi-mesh instances"
+
+msgid "tooldetail_physics_physics_body"
+msgstr "Create and configure physics bodies"
+
+msgid "tooldetail_physics_collision_shape"
+msgstr "Add and modify collision shapes"
+
+msgid "tooldetail_physics_physics_joint"
+msgstr "Create physics joints and constraints"
+
+msgid "tooldetail_physics_physics_query"
+msgstr "Perform physics queries and raycasts"
+
+msgid "tooldetail_navigation_manage"
+msgstr "Setup navigation meshes and agents"
+
+msgid "tooldetail_audio_bus"
+msgstr "Manage audio buses and effects"
+
+msgid "tooldetail_audio_player"
+msgstr "Control audio playback"
+
+msgid "tooldetail_ui_theme"
+msgstr "Create and modify UI themes"
+
+msgid "tooldetail_ui_control"
+msgstr "Configure control nodes"
+
+msgid "studio_title"
+msgstr "Reskin a game lobby with AI"
+
+msgid "studio_summary"
+msgstr "Keep the layout and redraw backgrounds and icons for your Godot scene."
+
+msgid "studio_action"
+msgstr "Try Studio"
+
+msgid "open_studio"
+msgstr "Open vberAI"
+
+msgid "settings_title"
+msgstr "Server Settings"
+
+msgid "search_tools"
+msgstr "Search tools or actions"
+
+msgid "no_results"
+msgstr "No matching tools"
+
+msgid "clients"
+msgstr "Connect an AI client"
+
+msgid "manual_config"
+msgstr "Manual"
+
+msgid "cat_game"
+msgstr "Run game"
+
+msgid "cat_runtime"
+msgstr "Runtime"
+
+msgid "cat_refactor"
+msgstr "Refactoring"
+
+msgid "cat_qa"
+msgstr "Checks"
+
+msgid "cat_help"
+msgstr "Help"
+
+msgid "tab_contact"
+msgstr "Contact me"
+
+msgid "contact_title"
+msgstr "Let’s learn together"
+
+msgid "contact_note"
+msgstr "Scan with WeChat or send me an email. I’d love to hear how you use AI in Godot and what you’re building."
+
+msgid "contact_qr"
+msgstr "WeChat QR code"
+
+msgid "startup_help"
+msgstr "Start MCP when this project opens"
+
+msgid "connections"
+msgstr "Connections"
+
+msgid "save_settings"
+msgstr "Save Settings"
+
+msgid "client_note"
+msgstr "Select an installed client to add this server to its existing configuration."
+
+msgid "auto_config"
+msgstr "Automatic"
+
+msgid "server_address"
+msgstr "Server Address"
+
+msgid "server_name"
+msgstr "Server Name"
+
+msgid "debug_help"
+msgstr "Log only request IDs and timings"
+
+msgid "short_server"
+msgstr "Server"
+
+msgid "short_tools"
+msgstr "Tools"
+
+msgid "short_config"
+msgstr "Setup"
+
+msgid "short_contact"
+msgstr "Contact"
+
+msgid "short_start"
+msgstr "Start"
+
+msgid "short_stop"
+msgstr "Stop"

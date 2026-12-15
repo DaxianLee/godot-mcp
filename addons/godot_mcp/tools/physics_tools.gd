@@ -7,117 +7,12 @@ extends "res://addons/godot_mcp/tools/base_tools.gd"
 
 func get_tools() -> Array[Dictionary]:
 	return [
-		{
-			"name": "physics_body",
-			"description": """PHYSICS BODIES: Create and configure physics bodies.
-
-ACTIONS:
-- create: Create a physics body (specify 2D or 3D type explicitly)
-- get_info: Get physics body information
-- set_mode: Set body mode (static, kinematic, rigid, rigid_linear)
-- set_mass: Set body mass
-- set_gravity_scale: Set gravity scale
-- set_linear_velocity: Set linear velocity
-- set_angular_velocity: Set angular velocity
-- apply_force: Apply force to body
-- apply_impulse: Apply impulse to body
-- set_layers: Set collision layer
-- set_mask: Set collision mask
-- freeze: Freeze/unfreeze body
-
-BODY TYPES (3D):
-- rigid_body_3d: Dynamic physics body with mass
-- character_body_3d: Kinematic body for player/NPC movement
-- static_body_3d: Immovable collision body (walls, floors)
-- area_3d: Detection zone (triggers, no collision response)
-
-BODY TYPES (2D):
-- rigid_body_2d: Dynamic physics body with mass
-- character_body_2d: Kinematic body for player/NPC movement
-- static_body_2d: Immovable collision body (platforms, walls)
-- area_2d: Detection zone (triggers, no collision response)
-
-EXAMPLES (3D):
-- Create RigidBody3D: {"action": "create", "type": "rigid_body_3d", "parent": "Scene", "name": "Ball"}
-- Create CharacterBody3D: {"action": "create", "type": "character_body_3d", "parent": "Scene", "name": "Player"}
-- Set mass: {"action": "set_mass", "path": "Ball", "mass": 5.0}
-- Apply force 3D: {"action": "apply_force", "path": "Ball", "force": {"x": 0, "y": 100, "z": 0}}
-
-EXAMPLES (2D):
-- Create RigidBody2D: {"action": "create", "type": "rigid_body_2d", "parent": "Scene", "name": "Ball"}
-- Create CharacterBody2D: {"action": "create", "type": "character_body_2d", "parent": "Scene", "name": "Player"}
-- Apply force 2D: {"action": "apply_force", "path": "Ball", "force": {"x": 0, "y": -500}}
-- Apply impulse 2D: {"action": "apply_impulse", "path": "Ball", "impulse": {"x": 100, "y": 0}}""",
-			"inputSchema": {
-				"type": "object",
-				"properties": {
-					"action": {
-						"type": "string",
-						"enum": ["create", "get_info", "set_mode", "set_mass", "set_gravity_scale", "set_linear_velocity", "set_angular_velocity", "apply_force", "apply_impulse", "set_layers", "set_mask", "freeze"],
-						"description": "Physics body action"
-					},
-					"path": {
-						"type": "string",
-						"description": "Node path of physics body"
-					},
-					"parent": {
-						"type": "string",
-						"description": "Parent node path for creation"
-					},
-					"name": {
-						"type": "string",
-						"description": "Node name for creation"
-					},
-					"type": {
-						"type": "string",
-						"enum": ["rigid_body_2d", "rigid_body_3d", "character_body_2d", "character_body_3d", "static_body_2d", "static_body_3d", "area_2d", "area_3d"],
-						"description": "Body type to create"
-					},
-					"mode": {
-						"type": "string",
-						"enum": ["static", "kinematic", "rigid", "rigid_linear"],
-						"description": "Body freeze mode"
-					},
-					"mass": {
-						"type": "number",
-						"description": "Body mass"
-					},
-					"gravity_scale": {
-						"type": "number",
-						"description": "Gravity scale multiplier"
-					},
-					"velocity": {
-						"type": "object",
-						"description": "Velocity vector {x, y} or {x, y, z}"
-					},
-					"force": {
-						"type": "object",
-						"description": "Force vector"
-					},
-					"impulse": {
-						"type": "object",
-						"description": "Impulse vector"
-					},
-					"position": {
-						"type": "object",
-						"description": "Position to apply force/impulse"
-					},
-					"layers": {
-						"type": "integer",
-						"description": "Collision layer bitmask"
-					},
-					"mask": {
-						"type": "integer",
-						"description": "Collision mask bitmask"
-					},
-					"frozen": {
-						"type": "boolean",
-						"description": "Freeze state"
-					}
-				},
-				"required": ["action"]
-			}
-		},
+		_definition("physics_body", "Create 2D/3D bodies or areas and configure mass, gravity, mode and freeze. Use node_physics for motion and collisions.",
+			["create", "get_info", "set_mode", "set_mass", "set_gravity_scale", "freeze"],
+			{"type": {"type": "string", "enum": ["rigid_body_3d", "character_body_3d", "static_body_3d", "area_3d",
+				"rigid_body_2d", "character_body_2d", "static_body_2d", "area_2d"]},
+			"parent": "string", "path": "string", "name": "string", "mode": "string", "mass": "number",
+			"gravity_scale": "number", "frozen": "boolean"}),
 		{
 			"name": "collision_shape",
 			"description": """COLLISION SHAPES: Manage collision shapes for physics bodies.
@@ -125,7 +20,7 @@ EXAMPLES (2D):
 ACTIONS:
 - create: Create a collision shape (auto-detects 2D/3D based on parent)
 - get_info: Get shape information
-- set_shape: Set shape resource
+- set_shape: Assign shape_path to a CollisionShape node. Set shape resource
 - set_disabled: Enable/disable shape
 - create_box: Create box shape (BoxShape3D or RectangleShape2D)
 - create_sphere: Create sphere shape (SphereShape3D or CircleShape2D)
@@ -161,6 +56,7 @@ EXAMPLES (2D):
 			"inputSchema": {
 				"type": "object",
 				"properties": {
+					"shape_path": {"type": "string", "description": "Project path to a Shape2D or Shape3D resource"},
 					"action": {
 						"type": "string",
 						"enum": ["create", "get_info", "set_shape", "set_disabled", "create_box", "create_sphere", "create_capsule", "create_cylinder", "create_polygon", "set_size", "make_convex_from_siblings"],
@@ -289,7 +185,7 @@ EXAMPLES (2D):
 
 ACTIONS:
 - raycast: Cast a ray and return hit information
-- shape_cast: Cast a shape and return hits
+- shape_cast: Sweep the CollisionShape at path by motion and return safe and unsafe fractions
 - point_check: Check what's at a point
 - intersect_shape: Find all shapes overlapping with shape
 - get_rest_info: Get collision rest information
@@ -301,7 +197,6 @@ MODE PARAMETER:
 
 QUERY OPTIONS:
 - collision_mask: Filter by collision layers
-- exclude: Array of RIDs or nodes to exclude
 - collide_with_bodies: Include physics bodies
 - collide_with_areas: Include areas
 
@@ -334,13 +229,15 @@ EXAMPLES (2D):
 						"type": "object",
 						"description": "Ray end position"
 					},
+					"motion": {"type": "object", "description": "Shape displacement {x,y,z?}"},
+					"max_results": {"type": "integer"},
 					"point": {
 						"type": "object",
 						"description": "Point to check"
 					},
 					"path": {
 						"type": "string",
-						"description": "Node path (for area queries)"
+						"description": "Area or CollisionShape node path"
 					},
 					"collision_mask": {
 						"type": "integer",
@@ -409,18 +306,6 @@ func _execute_physics_body(args: Dictionary) -> Dictionary:
 			return _set_body_property(args.get("path", ""), "mass", args.get("mass", 1.0))
 		"set_gravity_scale":
 			return _set_body_property(args.get("path", ""), "gravity_scale", args.get("gravity_scale", 1.0))
-		"set_linear_velocity":
-			return _set_body_velocity(args.get("path", ""), args.get("velocity", {}), true)
-		"set_angular_velocity":
-			return _set_body_velocity(args.get("path", ""), args.get("velocity", {}), false)
-		"apply_force":
-			return _apply_body_force(args.get("path", ""), args.get("force", {}), args.get("position", {}), false)
-		"apply_impulse":
-			return _apply_body_force(args.get("path", ""), args.get("impulse", {}), args.get("position", {}), true)
-		"set_layers":
-			return _set_body_property(args.get("path", ""), "collision_layer", args.get("layers", 1))
-		"set_mask":
-			return _set_body_property(args.get("path", ""), "collision_mask", args.get("mask", 1))
 		"freeze":
 			return _set_body_property(args.get("path", ""), "freeze", args.get("frozen", true))
 		_:
@@ -574,81 +459,6 @@ func _set_body_property(path: String, property: String, value) -> Dictionary:
 	}, "Property set")
 
 
-func _set_body_velocity(path: String, velocity_dict: Dictionary, linear: bool) -> Dictionary:
-	if path.is_empty():
-		return _error("Path is required")
-
-	var node = _find_node_by_path(path)
-	if not node:
-		return _error("Node not found: %s" % path)
-
-	if node is RigidBody3D:
-		var vel = Vector3(velocity_dict.get("x", 0), velocity_dict.get("y", 0), velocity_dict.get("z", 0))
-		if linear:
-			node.linear_velocity = vel
-		else:
-			node.angular_velocity = vel
-	elif node is RigidBody2D:
-		if linear:
-			var vel = Vector2(velocity_dict.get("x", 0), velocity_dict.get("y", 0))
-			node.linear_velocity = vel
-		else:
-			node.angular_velocity = velocity_dict.get("z", velocity_dict.get("value", 0))
-	else:
-		return _error("Node is not a RigidBody")
-
-	return _success({
-		"path": path,
-		"velocity": velocity_dict,
-		"type": "linear" if linear else "angular"
-	}, "Velocity set")
-
-
-func _apply_body_force(path: String, force_dict: Dictionary, position_dict: Dictionary, is_impulse: bool) -> Dictionary:
-	if path.is_empty():
-		return _error("Path is required")
-
-	var node = _find_node_by_path(path)
-	if not node:
-		return _error("Node not found: %s" % path)
-
-	if node is RigidBody3D:
-		var force = Vector3(force_dict.get("x", 0), force_dict.get("y", 0), force_dict.get("z", 0))
-		var pos = Vector3(position_dict.get("x", 0), position_dict.get("y", 0), position_dict.get("z", 0))
-		if is_impulse:
-			if position_dict.is_empty():
-				node.apply_central_impulse(force)
-			else:
-				node.apply_impulse(force, pos)
-		else:
-			if position_dict.is_empty():
-				node.apply_central_force(force)
-			else:
-				node.apply_force(force, pos)
-	elif node is RigidBody2D:
-		var force = Vector2(force_dict.get("x", 0), force_dict.get("y", 0))
-		var pos = Vector2(position_dict.get("x", 0), position_dict.get("y", 0))
-		if is_impulse:
-			if position_dict.is_empty():
-				node.apply_central_impulse(force)
-			else:
-				node.apply_impulse(force, pos)
-		else:
-			if position_dict.is_empty():
-				node.apply_central_force(force)
-			else:
-				node.apply_force(force, pos)
-	else:
-		return _error("Node is not a RigidBody")
-
-	return _success({
-		"path": path,
-		"force": force_dict,
-		"position": position_dict,
-		"type": "impulse" if is_impulse else "force"
-	}, "%s applied" % ("Impulse" if is_impulse else "Force"))
-
-
 func _execute_collision_shape(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
 
@@ -657,6 +467,16 @@ func _execute_collision_shape(args: Dictionary) -> Dictionary:
 			return _create_collision_shape(args)
 		"get_info":
 			return _get_shape_info(args.get("path", ""))
+		"set_shape":
+			var node := _find_node_by_path(args.get("path", ""))
+			var resource_path := str(args.get("shape_path", ""))
+			if not resource_path.begins_with("res://") or not ResourceLoader.exists(resource_path):
+				return _error("Expected an existing shape_path in res://")
+			var shape := load(resource_path)
+			if not ((node is CollisionShape2D and shape is Shape2D) or (node is CollisionShape3D and shape is Shape3D)):
+				return _error("Shape and collision node dimensions must match")
+			node.shape = shape
+			return _get_shape_info(args.path)
 		"set_disabled":
 			return _set_shape_disabled(args.get("path", ""), args.get("disabled", false))
 		"create_box":
@@ -1184,6 +1004,8 @@ func _execute_physics_query(args: Dictionary) -> Dictionary:
 	match action:
 		"raycast":
 			return _do_raycast(args)
+		"shape_cast", "intersect_shape", "get_rest_info":
+			return _shape_query(args)
 		"point_check":
 			return _do_point_check(args)
 		"list_bodies_in_area":
@@ -1209,7 +1031,7 @@ func _do_raycast(args: Dictionary) -> Dictionary:
 		var from = Vector3(from_dict.get("x", 0), from_dict.get("y", 0), from_dict.get("z", 0))
 		var to = Vector3(to_dict.get("x", 0), to_dict.get("y", 0), to_dict.get("z", 0))
 
-		var space_state = root.get_world_3d().direct_space_state
+		var space_state = root.get_viewport().find_world_3d().direct_space_state
 		var query = PhysicsRayQueryParameters3D.create(from, to, collision_mask)
 		query.collide_with_bodies = args.get("collide_with_bodies", true)
 		query.collide_with_areas = args.get("collide_with_areas", false)
@@ -1236,7 +1058,7 @@ func _do_raycast(args: Dictionary) -> Dictionary:
 		var from = Vector2(from_dict.get("x", 0), from_dict.get("y", 0))
 		var to = Vector2(to_dict.get("x", 0), to_dict.get("y", 0))
 
-		var space_state = root.get_world_2d().direct_space_state
+		var space_state = root.get_viewport().find_world_2d().direct_space_state
 		var query = PhysicsRayQueryParameters2D.create(from, to, collision_mask)
 		query.collide_with_bodies = args.get("collide_with_bodies", true)
 		query.collide_with_areas = args.get("collide_with_areas", false)
@@ -1275,7 +1097,7 @@ func _do_point_check(args: Dictionary) -> Dictionary:
 
 	if mode == "2d":
 		var point = Vector2(point_dict.get("x", 0), point_dict.get("y", 0))
-		var space_state = root.get_world_2d().direct_space_state
+		var space_state = root.get_viewport().find_world_2d().direct_space_state
 		var query = PhysicsPointQueryParameters2D.new()
 		query.position = point
 		query.collision_mask = collision_mask
@@ -1332,3 +1154,42 @@ func _list_bodies_in_area(path: String) -> Dictionary:
 		"body_count": bodies.size(),
 		"bodies": bodies
 	})
+
+func _shape_query(args: Dictionary) -> Dictionary:
+	var node := _find_node_by_path(args.get("path", ""))
+	var space
+	var query
+	if node is CollisionShape2D and node.shape:
+		space = node.get_world_2d().direct_space_state
+		query = PhysicsShapeQueryParameters2D.new()
+		query.motion = _deserialize_value(args.get("motion", {}), Vector2.ZERO)
+	elif node is CollisionShape3D and node.shape:
+		space = node.get_world_3d().direct_space_state
+		query = PhysicsShapeQueryParameters3D.new()
+		query.motion = _deserialize_value(args.get("motion", {}), Vector3.ZERO)
+	else:
+		return _error("Expected the path of a CollisionShape2D or CollisionShape3D with a shape")
+	query.shape = node.shape
+	query.transform = node.global_transform
+	query.collision_mask = args.get("collision_mask", 0xFFFFFFFF)
+	query.collide_with_bodies = args.get("collide_with_bodies", true)
+	query.collide_with_areas = args.get("collide_with_areas", false)
+	var parent := node.get_parent()
+	if parent is CollisionObject2D or parent is CollisionObject3D:
+		var excluded: Array[RID] = [parent.get_rid()]
+		query.exclude = excluded
+	if args.action == "shape_cast":
+		var fractions = space.cast_motion(query)
+		if fractions.size() < 2: return _error("Shape sweep unavailable")
+		return _success({"safe": fractions[0], "unsafe": fractions[1], "hit": fractions[0] < 1})
+	if args.action == "get_rest_info":
+		var contact: Dictionary = space.get_rest_info(query)
+		var result := {"hit": not contact.is_empty()}
+		for field in ["point", "normal", "linear_velocity", "collider_id", "shape"]:
+			if field in contact: result[field] = _serialize_value(contact[field])
+		return _success(result)
+	var hits := []
+	for hit in space.intersect_shape(query, clampi(args.get("max_results", 32), 1, 1024)):
+		hits.append({"collider": _get_scene_path(hit.collider) if hit.collider is Node else "",
+			"collider_id": hit.collider_id, "shape": hit.shape})
+	return _success({"hit_count": hits.size(), "hits": hits})

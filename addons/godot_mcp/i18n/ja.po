@@ -1,0 +1,511 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+
+msgid "tab_server"
+msgstr "サーバー"
+
+msgid "tab_tools"
+msgstr "ツール管理"
+
+msgid "tab_config"
+msgstr "クイック設定"
+
+msgid "lbl_port"
+msgstr "ポート: "
+
+msgid "port_fallback_notice"
+msgstr "ポート %d は使用中のため %d に変更しました"
+
+msgid "chk_autostart"
+msgstr "自動起動"
+
+msgid "btn_start"
+msgstr "サーバー起動"
+
+msgid "btn_stop"
+msgstr "サーバー停止"
+
+msgid "btn_copy"
+msgstr "コピー"
+
+msgid "running"
+msgstr "実行中"
+
+msgid "stopped"
+msgstr "停止中"
+
+msgid "tools_title"
+msgstr "利用可能なツール"
+
+msgid "btn_copy_json"
+msgstr "JSON 設定をコピー"
+
+msgid "copied"
+msgstr "コピーしました ✓"
+
+msgid "btn_open_loc"
+msgstr "場所を開く"
+
+msgid "cli_title"
+msgstr "CLI コマンド"
+
+msgid "btn_auto_config"
+msgstr "自動設定"
+
+msgid "btn_delete"
+msgstr "削除"
+
+msgid "status_configured"
+msgstr "設定済み"
+
+msgid "status_not_configured"
+msgstr "未設定"
+
+msgid "config_failed"
+msgstr "設定失敗"
+
+msgid "cat_node"
+msgstr "ノード"
+
+msgid "catdesc_node"
+msgstr "シーンノードの作成、照会、変換、接続"
+
+msgid "cat_scene"
+msgstr "シーン"
+
+msgid "catdesc_scene"
+msgstr "シーンを開く・保存・作成し、ツリーを照会"
+
+msgid "cat_editor"
+msgstr "エディター"
+
+msgid "catdesc_editor"
+msgstr "エディターの制御：実行、プレビュー、バージョン情報"
+
+msgid "cat_project"
+msgstr "プロジェクト"
+
+msgid "catdesc_project"
+msgstr "プロジェクト設定、入力マップ、バージョン"
+
+msgid "cat_filesystem"
+msgstr "ファイルシステム"
+
+msgid "catdesc_filesystem"
+msgstr "プロジェクトファイルの読み取り、書き込み、コピー、移動"
+
+msgid "cat_resource"
+msgstr "リソース"
+
+msgid "catdesc_resource"
+msgstr "リソースの照会、作成、検査"
+
+msgid "cat_animation"
+msgstr "アニメーション"
+
+msgid "catdesc_animation"
+msgstr "アニメーションと AnimationPlayer の作成・編集"
+
+msgid "cat_builder"
+msgstr "ビルダー"
+
+msgid "catdesc_builder"
+msgstr "JSON ツリーからノード階層を構築"
+
+msgid "cat_composite"
+msgstr "コンポジット"
+
+msgid "catdesc_composite"
+msgstr "高レベルの複合操作とバッチ操作"
+
+msgid "cat_debug"
+msgstr "デバッグ"
+
+msgid "catdesc_debug"
+msgstr "ログとデバッグ出力の表示"
+
+msgid "cat_knowledge"
+msgstr "ナレッジ"
+
+msgid "catdesc_knowledge"
+msgstr "組み込みナレッジベースとガイドを照会"
+
+msgid "cat_validate"
+msgstr "検証"
+
+msgid "catdesc_validate"
+msgstr "シーンの検証とレイアウトの確認"
+
+msgid "cat_script"
+msgstr "スクリプト"
+
+msgid "catdesc_script"
+msgstr "スクリプトの作成、編集、アタッチ"
+
+msgid "tooldetail_builder_tree"
+msgstr "ノード、プロパティ、テーマオーバーライド、アンカー、グループ、シグナル、スクリプトを記述した JSON ツリーを渡します。\n構築全体が 1 回のアンドゥ操作になります。"
+
+msgid "tooldetail_knowledge_get"
+msgstr "トピック: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nフィルター:\n- class:  単一のクラス名に限定します（例: \"Button\"、\"Tree\"）\n- search: 名前／キーに対する部分一致フィルター\n\n例:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "6 種類のチェックカテゴリー（デフォルトではすべて実行）:\n- missing_scripts        ノードにスクリプト参照があるがファイルが存在しない\n- broken_node_paths      NodePath 型のプロパティが存在しないノードを指している\n- dangling_signals       解放済み／存在しないターゲットへの永続的なシグナル接続\n- off_viewport           矩形がビューポートの完全に外側にある Control ノード\n- container_anchor_misuse Container の子がデフォルト以外のアンカーを持つ（無視されます）\n- anti_patterns          よくある Godot 4 の間違い\n\nフィルター指定:\n- root_path:    チェック対象のサブツリー（デフォルト: シーンルート）\n- checks:       カテゴリー名の配列（デフォルト: all）\n- severity_min: info|warning|error 未満の指摘を抑制します（デフォルト: info）"
+
+msgid "config_failed_detail"
+msgstr "設定に失敗しました:設定ファイルが見つかりません。{0} はインストール時にパスが変更された可能性があります。"
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "debug_log"
+msgstr "デバッグログ"
+
+msgid "tools_enabled"
+msgstr "ツール: %d/%d 有効"
+
+msgid "btn_expand_all"
+msgstr "すべて展開"
+
+msgid "btn_collapse_all"
+msgstr "すべて折りたたむ"
+
+msgid "btn_select_all"
+msgstr "すべて選択"
+
+msgid "btn_deselect_all"
+msgstr "すべて解除"
+
+msgid "cat_material"
+msgstr "マテリアル"
+
+msgid "cat_shader"
+msgstr "シェーダー"
+
+msgid "cat_lighting"
+msgstr "ライティング"
+
+msgid "cat_particles"
+msgstr "パーティクル"
+
+msgid "cat_tilemap"
+msgstr "タイルマップ"
+
+msgid "cat_geometry"
+msgstr "ジオメトリ"
+
+msgid "cat_physics"
+msgstr "物理"
+
+msgid "cat_navigation"
+msgstr "ナビゲーション"
+
+msgid "cat_audio"
+msgstr "オーディオ"
+
+msgid "cat_ui"
+msgstr "UI"
+
+msgid "tooldetail_scene_management"
+msgstr "シーンの開く・保存・作成・管理"
+
+msgid "tooldetail_scene_hierarchy"
+msgstr "シーンツリー構造とノード選択を取得"
+
+msgid "tooldetail_scene_run"
+msgstr "エディターでシーンを実行・テスト"
+
+msgid "tooldetail_node_query"
+msgstr "名前・タイプ・パターンでノードを検索・検査"
+
+msgid "tooldetail_node_lifecycle"
+msgstr "ノードの作成・削除・複製・インスタンス化"
+
+msgid "tooldetail_node_transform"
+msgstr "位置・回転・スケールを変更"
+
+msgid "tooldetail_node_property"
+msgstr "任意のノードプロパティを取得・設定"
+
+msgid "tooldetail_node_hierarchy"
+msgstr "親子関係と順序を管理"
+
+msgid "tooldetail_node_signal"
+msgstr "シグナルの接続・切断・発信"
+
+msgid "tooldetail_node_group"
+msgstr "ノードグループの追加・削除・検索"
+
+msgid "tooldetail_node_process"
+msgstr "ノード処理モードを制御"
+
+msgid "tooldetail_node_metadata"
+msgstr "ノードメタデータを取得・設定"
+
+msgid "tooldetail_node_call"
+msgstr "ノードのメソッドを動的に呼び出し"
+
+msgid "tooldetail_node_visibility"
+msgstr "ノードの可視性とレイヤーを制御"
+
+msgid "tooldetail_node_physics"
+msgstr "物理プロパティを設定"
+
+msgid "tooldetail_resource_query"
+msgstr "リソースを検索・検査"
+
+msgid "tooldetail_resource_manage"
+msgstr "リソースの読み込み・保存・複製"
+
+msgid "tooldetail_resource_texture"
+msgstr "テクスチャリソースを管理"
+
+msgid "tooldetail_project_info"
+msgstr "プロジェクト情報とパスを取得"
+
+msgid "tooldetail_project_settings"
+msgstr "プロジェクト設定を読み取り・変更"
+
+msgid "tooldetail_project_input"
+msgstr "入力アクションマッピングを管理"
+
+msgid "tooldetail_project_autoload"
+msgstr "自動読み込みシングルトンを管理"
+
+msgid "tooldetail_script_manage"
+msgstr "スクリプトの作成・読み取り・変更"
+
+msgid "tooldetail_script_attach"
+msgstr "ノードにスクリプトをアタッチ・デタッチ"
+
+msgid "tooldetail_script_edit"
+msgstr "関数・変数・シグナルを追加"
+
+msgid "tooldetail_script_open"
+msgstr "エディターでスクリプトを開く"
+
+msgid "tooldetail_editor_status"
+msgstr "エディター状態とシーン情報を取得"
+
+msgid "tooldetail_editor_settings"
+msgstr "エディター設定を読み取り・変更"
+
+msgid "tooldetail_editor_undo_redo"
+msgstr "元に戻す/やり直し操作を管理"
+
+msgid "tooldetail_editor_notification"
+msgstr "エディター通知とダイアログを表示"
+
+msgid "tooldetail_editor_inspector"
+msgstr "インスペクターパネルを制御"
+
+msgid "tooldetail_editor_filesystem"
+msgstr "ファイルシステムドックと連携"
+
+msgid "tooldetail_editor_plugin"
+msgstr "エディタープラグインを検索・管理"
+
+msgid "tooldetail_debug_log"
+msgstr "デバッグメッセージとエラーを出力"
+
+msgid "tooldetail_debug_performance"
+msgstr "パフォーマンス指標を監視"
+
+msgid "tooldetail_debug_profiler"
+msgstr "コード実行をプロファイリング"
+
+msgid "tooldetail_debug_class_db"
+msgstr "Godotクラスデータベースを検索"
+
+msgid "tooldetail_filesystem_directory"
+msgstr "ディレクトリの作成・削除・一覧"
+
+msgid "tooldetail_filesystem_file"
+msgstr "ファイルの読み取り・書き込み・管理"
+
+msgid "tooldetail_filesystem_json"
+msgstr "JSONファイルの読み書き"
+
+msgid "tooldetail_filesystem_search"
+msgstr "パターンでファイルを検索"
+
+msgid "tooldetail_animation_player"
+msgstr "AnimationPlayerノードを制御"
+
+msgid "tooldetail_animation_animation"
+msgstr "アニメーションの作成・変更"
+
+msgid "tooldetail_animation_track"
+msgstr "アニメーショントラックの追加・編集"
+
+msgid "tooldetail_animation_tween"
+msgstr "Tweenの作成・制御"
+
+msgid "tooldetail_animation_animation_tree"
+msgstr "アニメーションツリーの設定・構成"
+
+msgid "tooldetail_animation_state_machine"
+msgstr "アニメーションステートマシンを管理"
+
+msgid "tooldetail_animation_blend_space"
+msgstr "ブレンドスペースを設定"
+
+msgid "tooldetail_animation_blend_tree"
+msgstr "ブレンドツリーノードを設定"
+
+msgid "tooldetail_material_material"
+msgstr "マテリアルの作成・変更"
+
+msgid "tooldetail_material_mesh"
+msgstr "メッシュリソースを管理"
+
+msgid "tooldetail_shader_apply"
+msgstr "シェーダーをマテリアルに適用"
+
+msgid "tooldetail_lighting_light"
+msgstr "ライトの作成・設定"
+
+msgid "tooldetail_lighting_environment"
+msgstr "ワールド環境を設定"
+
+msgid "tooldetail_lighting_sky"
+msgstr "空と大気を設定"
+
+msgid "tooldetail_particles_material"
+msgstr "パーティクルマテリアルを設定"
+
+msgid "tooldetail_tilemap_tileset"
+msgstr "タイルセットの作成・編集"
+
+msgid "tooldetail_geometry_csg"
+msgstr "CSG構成立体ジオメトリを作成"
+
+msgid "tooldetail_geometry_gridmap"
+msgstr "3Dグリッドマップを編集"
+
+msgid "tooldetail_geometry_multimesh"
+msgstr "マルチメッシュインスタンスを設定"
+
+msgid "tooldetail_physics_physics_body"
+msgstr "物理ボディの作成・設定"
+
+msgid "tooldetail_physics_collision_shape"
+msgstr "コリジョンシェイプの追加・変更"
+
+msgid "tooldetail_physics_physics_joint"
+msgstr "物理ジョイントと制約を作成"
+
+msgid "tooldetail_physics_physics_query"
+msgstr "物理クエリとレイキャストを実行"
+
+msgid "tooldetail_navigation_manage"
+msgstr "ナビゲーションメッシュとエージェントを設定"
+
+msgid "tooldetail_audio_bus"
+msgstr "オーディオバスとエフェクトを管理"
+
+msgid "tooldetail_audio_player"
+msgstr "オーディオ再生を制御"
+
+msgid "tooldetail_ui_theme"
+msgstr "UIテーマの作成・変更"
+
+msgid "tooldetail_ui_control"
+msgstr "コントロールノードを設定"
+
+msgid "studio_title"
+msgstr "AI でゲームロビーを着せ替え"
+
+msgid "studio_summary"
+msgstr "配置を保ったまま背景やアイコンを描き替え、Godot のシーンで使えます。"
+
+msgid "studio_action"
+msgstr "Studio を試す"
+
+msgid "open_studio"
+msgstr "vberAI を開く"
+
+msgid "settings_title"
+msgstr "サーバー設定"
+
+msgid "search_tools"
+msgstr "ツールや操作を検索"
+
+msgid "no_results"
+msgstr "該当するツールなし"
+
+msgid "clients"
+msgstr "MCP クライアントのクイック設定"
+
+msgid "manual_config"
+msgstr "手動設定 (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "ゲーム実行"
+
+msgid "cat_runtime"
+msgstr "ランタイム"
+
+msgid "cat_refactor"
+msgstr "リファクタリング"
+
+msgid "cat_qa"
+msgstr "品質検証"
+
+msgid "cat_help"
+msgstr "ヘルプ"
+
+msgid "tab_contact"
+msgstr "お問い合わせ"
+
+msgid "contact_title"
+msgstr "一緒に学びましょう"
+
+msgid "contact_note"
+msgstr "WeChat で QR コードを読み取るか、メールでご連絡ください。Godot での AI 活用について情報交換しましょう。"
+
+msgid "contact_qr"
+msgstr "WeChat の QR コード"
+
+msgid "startup_help"
+msgstr "プロジェクトを開くときに MCP を起動"
+
+msgid "connections"
+msgstr "接続数"
+
+msgid "save_settings"
+msgstr "設定を保存"
+
+msgid "client_note"
+msgstr "ボタンをクリックして設定ファイルを自動変更 (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "自動設定 (IDE エディター + Codex CLI)"
+
+msgid "server_address"
+msgstr "サーバーアドレス"
+
+msgid "server_name"
+msgstr "サーバー名"
+
+msgid "debug_help"
+msgstr "リクエスト ID と処理時間のみを記録"
+
+msgid "short_server"
+msgstr "サーバー"
+
+msgid "short_tools"
+msgstr "ツール"
+
+msgid "short_config"
+msgstr "設定"
+
+msgid "short_contact"
+msgstr "連絡先"
+
+msgid "short_start"
+msgstr "起動"
+
+msgid "short_stop"
+msgstr "停止"

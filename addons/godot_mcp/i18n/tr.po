@@ -1,0 +1,304 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "tab_server"
+msgstr "Sunucu"
+
+msgid "tab_tools"
+msgstr "Araç Yönetimi"
+
+msgid "tab_config"
+msgstr "Hızlı Yapılandırma"
+
+msgid "lbl_port"
+msgstr "Bağlantı noktası: "
+
+msgid "port_fallback_notice"
+msgstr "Port %d kullanımda — %d portuna geçildi"
+
+msgid "chk_autostart"
+msgstr "Otomatik Başlat"
+
+msgid "btn_start"
+msgstr "Sunucuyu Başlat"
+
+msgid "btn_stop"
+msgstr "Sunucuyu Durdur"
+
+msgid "btn_copy"
+msgstr "Kopyala"
+
+msgid "running"
+msgstr "Çalışıyor"
+
+msgid "stopped"
+msgstr "Durduruldu"
+
+msgid "tools_title"
+msgstr "Kullanılabilir Araçlar"
+
+msgid "btn_copy_json"
+msgstr "JSON yapılandırmasını kopyala"
+
+msgid "copied"
+msgstr "Kopyalandı ✓"
+
+msgid "btn_open_loc"
+msgstr "Konumu aç"
+
+msgid "cli_title"
+msgstr "CLI komutları"
+
+msgid "btn_auto_config"
+msgstr "Otomatik Yapılandır"
+
+msgid "btn_delete"
+msgstr "Sil"
+
+msgid "status_configured"
+msgstr "Yapılandırıldı"
+
+msgid "status_not_configured"
+msgstr "Yapılandırılmadı"
+
+msgid "config_failed"
+msgstr "Yapılandırma başarısız"
+
+msgid "cat_node"
+msgstr "Düğümler"
+
+msgid "catdesc_node"
+msgstr "Sahne düğümlerini oluştur, sorgula, dönüştür ve birbirine bağla"
+
+msgid "cat_scene"
+msgstr "Sahneler"
+
+msgid "catdesc_scene"
+msgstr "Sahne aç, kaydet, oluştur ve düğüm ağacını sorgula"
+
+msgid "cat_editor"
+msgstr "Editör"
+
+msgid "catdesc_editor"
+msgstr "Editörü denetle: çalıştırma, önizleme, sürüm bilgisi"
+
+msgid "cat_project"
+msgstr "Proje"
+
+msgid "catdesc_project"
+msgstr "Proje ayarları, girdi eşlemeleri ve sürüm"
+
+msgid "cat_filesystem"
+msgstr "Dosya sistemi"
+
+msgid "catdesc_filesystem"
+msgstr "Proje dosyalarını oku, yaz, kopyala ve taşı"
+
+msgid "cat_resource"
+msgstr "Kaynaklar"
+
+msgid "catdesc_resource"
+msgstr "Kaynakları sorgula, oluştur ve incele"
+
+msgid "cat_animation"
+msgstr "Animasyon"
+
+msgid "catdesc_animation"
+msgstr "Animasyonları ve AnimationPlayer'ı oluştur ve düzenle"
+
+msgid "cat_builder"
+msgstr "Oluşturucu"
+
+msgid "catdesc_builder"
+msgstr "JSON ağacından düğüm hiyerarşileri kur"
+
+msgid "cat_composite"
+msgstr "Bileşik"
+
+msgid "catdesc_composite"
+msgstr "Üst düzey bileşik ve toplu işlemler"
+
+msgid "cat_debug"
+msgstr "Hata ayıklama"
+
+msgid "catdesc_debug"
+msgstr "Günlük ve hata ayıklama çıktısı yazdır"
+
+msgid "cat_knowledge"
+msgstr "Bilgi tabanı"
+
+msgid "catdesc_knowledge"
+msgstr "Yerleşik bilgi tabanını ve kılavuzları sorgula"
+
+msgid "cat_validate"
+msgstr "Doğrulama"
+
+msgid "catdesc_validate"
+msgstr "Sahneleri doğrula ve yerleşimi denetle"
+
+msgid "cat_script"
+msgstr "Betik"
+
+msgid "catdesc_script"
+msgstr "Betik oluştur, düzenle ve iliştir"
+
+msgid "tooldetail_builder_tree"
+msgstr "Düğümleri, özellikleri, theme override'ları, çapaları, grupları, sinyalleri ve betikleri tanımlayan bir JSON ağacı geçirin.\nTüm kurulum tek bir geri alma adımı sayılır."
+
+msgid "tooldetail_knowledge_get"
+msgstr "Konular: index, control_hierarchy, critical_properties, common_signals,\ntheme_overrides, anchor_presets, size_flags, layout_modes, script_templates\n\nFiltreler:\n- class:  Tek bir sınıf adıyla sınırla (ör. \"Button\", \"Tree\")\n- search: Adlar/anahtarlar üzerinde alt dize filtresi\n\nÖrnekler:\n- {\"topic\":\"index\"}\n- {\"topic\":\"critical_properties\", \"class\":\"Tree\"}"
+
+msgid "tooldetail_validate_scene"
+msgstr "Altı denetim kategorisi (varsayılan olarak tümü çalışır):\n- missing_scripts        Düğümün betik başvurusu var ama dosya yok\n- broken_node_paths      NodePath türündeki özellik var olmayan bir düğümü gösteriyor\n- dangling_signals       Serbest bırakılmış/eksik hedeflere kalıcı sinyal bağlantıları\n- off_viewport           Dikdörtgeni tamamen görünüm alanı dışında kalan Control düğümleri\n- container_anchor_misuse Container alt öğesi varsayılan olmayan çapa kullanıyor (yok sayılacak)\n- anti_patterns          Godot 4'te sık yapılan hatalar\n\nŞunlarla filtreleyin:\n- root_path:    Denetlenecek alt ağaç (varsayılan: sahne kökü)\n- checks:       Kategori adları dizisi (varsayılan: tümü)\n- severity_min: info|warning|error altındaki bulguları gizle (varsayılan info)"
+
+msgid "config_failed_detail"
+msgstr "Yapılandırma başarısız: yapılandırma dosyası bulunamadı. {0} kurulum yolunu değiştirmiş olabilir."
+
+msgid "start_failed"
+msgstr "Cannot start the local server. Try another port."
+
+msgid "studio_title"
+msgstr "Yapay zekâyla lobiyi yenileyin"
+
+msgid "studio_summary"
+msgstr "Düzeni koruyup Godot sahneniz için arka planı ve simgeleri yeniden çizin."
+
+msgid "studio_action"
+msgstr "Studio’yu deneyin"
+
+msgid "open_studio"
+msgstr "vberAI’ı aç"
+
+msgid "settings_title"
+msgstr "Sunucu Ayarları"
+
+msgid "search_tools"
+msgstr "Araç ara"
+
+msgid "no_results"
+msgstr "Sonuç yok"
+
+msgid "clients"
+msgstr "MCP İstemcilerini Hızlı Yapılandır"
+
+msgid "manual_config"
+msgstr "Manuel Yapılandırma (Claude CLI + Gemini CLI)"
+
+msgid "cat_game"
+msgstr "Oyunu çalıştır"
+
+msgid "cat_runtime"
+msgstr "Çalışma zamanı"
+
+msgid "cat_refactor"
+msgstr "Yeniden düzenleme"
+
+msgid "cat_qa"
+msgstr "Kontroller"
+
+msgid "cat_help"
+msgstr "Yardım"
+
+msgid "debug_log"
+msgstr "Hata ayıklama günlüğü"
+
+msgid "tools_enabled"
+msgstr "Etkin araçlar %d / %d"
+
+msgid "btn_expand_all"
+msgstr "Tümünü genişlet"
+
+msgid "btn_collapse_all"
+msgstr "Tümünü daralt"
+
+msgid "btn_select_all"
+msgstr "Tümünü seç"
+
+msgid "btn_deselect_all"
+msgstr "Seçimi kaldır"
+
+msgid "cat_audio"
+msgstr "Ses"
+
+msgid "cat_lighting"
+msgstr "Aydınlatma"
+
+msgid "cat_tilemap"
+msgstr "Karo haritası"
+
+msgid "cat_geometry"
+msgstr "Geometri"
+
+msgid "cat_particles"
+msgstr "Parçacıklar"
+
+msgid "cat_physics"
+msgstr "Fizik"
+
+msgid "cat_navigation"
+msgstr "Gezinme"
+
+msgid "cat_shader"
+msgstr "Gölgelendirici"
+
+msgid "cat_ui"
+msgstr "Arayüz"
+
+msgid "cat_material"
+msgstr "Malzeme"
+
+msgid "tab_contact"
+msgstr "İletişim"
+
+msgid "contact_title"
+msgstr "Birlikte öğrenelim"
+
+msgid "contact_note"
+msgstr "WeChat ile kodu tarayın veya bana e-posta gönderin. Godot’ta yapay zekâyı nasıl kullandığınızı anlatın."
+
+msgid "contact_qr"
+msgstr "WeChat QR kodu"
+
+msgid "startup_help"
+msgstr "Proje açıldığında MCP’yi başlat"
+
+msgid "connections"
+msgstr "Bağlantılar"
+
+msgid "save_settings"
+msgstr "Ayarları Kaydet"
+
+msgid "client_note"
+msgstr "Yapılandırma dosyalarını otomatik değiştirmek için düğmeye tıklayın (Cursor, Windsurf, Trae, Codex CLI)"
+
+msgid "auto_config"
+msgstr "Otomatik Yapılandırma (IDE Editörleri + Codex CLI)"
+
+msgid "server_address"
+msgstr "Sunucu Adresi"
+
+msgid "server_name"
+msgstr "Sunucu Adı"
+
+msgid "debug_help"
+msgstr "Yalnızca istek kimliği ve süresini kaydet"
+
+msgid "short_server"
+msgstr "Sunucu"
+
+msgid "short_tools"
+msgstr "Araçlar"
+
+msgid "short_config"
+msgstr "Kurulum"
+
+msgid "short_contact"
+msgstr "İletişim"
+
+msgid "short_start"
+msgstr "Başlat"
+
+msgid "short_stop"
+msgstr "Durdur"
