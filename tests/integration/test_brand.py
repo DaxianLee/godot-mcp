@@ -1,4 +1,5 @@
-"""Offline checks for the add-on's public links, translations and README examples."""
+"""Offline checks for the add-on's public links, translations and documentation examples."""
+import csv
 import json
 import re
 from pathlib import Path
@@ -50,6 +51,18 @@ def check_readmes():
     print(f"PASS  {len(names)} README languages, Studio examples, links, assets, JSON and TOML examples")
 
 
+def check_overview():
+    assert "](PRODUCT_PAGE.md)" in read(ROOT / "README.md")
+    doc = read(ROOT / "PRODUCT_PAGE.md")
+    with (ROOT / "tests/action_results.csv").open(encoding="utf-8", newline="") as results:
+        actions = {(row["工具"], row["动作"]) for row in csv.DictReader(results)}
+    mentioned = set(re.findall(r"`(\w+_\w+)\.(\w+)`", doc))
+    assert mentioned and mentioned <= actions, mentioned - actions
+    example = json.loads(re.search(r"```json\n(.*?)\n```", doc, re.S)[1])
+    assert (example["name"], example["arguments"]["action"]) in actions
+    print(f"PASS  Product overview, {len(mentioned)} action references and texture example")
+
+
 def check_panel():
     plugin = read(ADDON / "plugin.gd")
     assert f'const STUDIO_URL := "{STUDIO}"' in plugin
@@ -79,4 +92,5 @@ def check_panel():
 
 if __name__ == "__main__":
     check_readmes()
+    check_overview()
     check_panel()

@@ -119,12 +119,18 @@ EXAMPLES:
 ACTIONS:
 - get_info: Get texture information (size, format, etc.)
 - list_all: List all textures in project
-- assign_to_node: Assign texture to a node's property
+- assign_to_node: Set a Texture2D property (default: texture) and return texture_size in pixels.
+  For the texture of Sprite2D, TextureRect or Sprite3D, sprite_info includes the local and global
+  position, scale, scene, parent (if any) and configured project viewport_size.
+  Sprite2D: display_size follows the transformed frame axes. bounds is its canvas-aligned box.
+  TextureRect: bounds covers the control, including any padding from its stretch mode.
+  Sprite3D: position is in 3D units. pixel_size is the local size of one texture pixel.
 
 EXAMPLES:
 - Get texture info: {"action": "get_info", "path": "res://sprites/player.png"}
 - List textures: {"action": "list_all"}
-- Assign to Sprite2D: {"action": "assign_to_node", "texture_path": "res://sprites/player.png", "node_path": "/root/Player/Sprite2D", "property": "texture"}""",
+- Assign to Sprite2D: {"action": "assign_to_node", "texture_path": "res://sprites/player.png", "node_path": "Player/Sprite2D", "property": "texture"}
+- Assign to TextureRect: {"action": "assign_to_node", "texture_path": "res://ui/icon.png", "node_path": "UI/Icon", "property": "texture"}""",
 			"inputSchema": {
 				"type": "object",
 				"properties": {
@@ -599,6 +605,8 @@ func _assign_texture_to_node(texture_path: String, node_path: String, property: 
 	if not texture_path.begins_with("res://"):
 		texture_path = "res://" + texture_path
 
+	if not ResourceLoader.exists(texture_path):
+		return _error("Texture not found: %s" % texture_path)
 	var texture = load(texture_path) as Texture2D
 	if not texture:
 		return _error("Failed to load texture: %s" % texture_path)
@@ -607,13 +615,82 @@ func _assign_texture_to_node(texture_path: String, node_path: String, property: 
 	if not node:
 		return _error("Node not found: %s" % node_path)
 
-	if not property in node:
+	var prop := _get_property_info(node, property)
+	if prop.is_empty():
 		return _error("Property '%s' not found on node" % property)
+	if prop.get("read_only", false) or prop.type not in [TYPE_OBJECT, TYPE_NIL]:
+		return _error("Property '%s' cannot accept a texture" % property)
+	if prop.has("resource_types"):
+		var compatible := false
+		for kind in prop.resource_types:
+			if texture.is_class(kind.strip_edges()):
+				compatible = true
+				break
+		if not compatible:
+			return _error("Property '%s' expects %s" % [property, prop.hint_string])
 
-	node.set(property, texture)
+	var previous = node.get(property)
+	if previous != texture:
+		node.set(property, texture)
+		if node.get(property) != texture:
+			return _error("Node did not accept texture for '%s'" % property)
+		var undo = _make_undo()
+		if undo.begin("MCP: assign texture to %s" % node.name):
+			undo.do_property(node, property, texture)
+			undo.undo_property(node, property, previous)
+			undo.commit_no_execute()
 
-	return _success({
-		"node": node_path,
-		"property": property,
-		"texture": texture_path
-	}, "Texture assigned")
+	var result := {
+		"node": _get_scene_path(node), "property": property, "texture": texture_path,
+		"texture_size": {"width": texture.get_width(), "height": texture.get_height()}
+	}
+	if property == "texture" and (node is Sprite2D or node is TextureRect or node is Sprite3D):
+		result["sprite_info"] = _get_sprite_layout_info(node)
+	return _success(result, "Texture assigned")
+
+
+func _get_sprite_layout_info(node: Node) -> Dictionary:
+	var info := {
+		"position": _serialize_value(node.position),
+		"global_position": _serialize_value(node.global_position),
+		"scale": _serialize_value(node.scale),
+		"rotation_degrees": _serialize_value(node.rotation_degrees),
+		"viewport_size": {
+			"width": ProjectSettings.get_setting("display/window/size/viewport_width"),
+			"height": ProjectSettings.get_setting("display/window/size/viewport_height")
+		}
+	}
+	if node is Sprite2D or node is Sprite3D:
+		info.centered = node.centered
+		info.offset = _serialize_value(node.offset)
+		info.flip_h = node.flip_h
+		info.flip_v = node.flip_v
+	if node is Sprite3D:
+		info.pixel_size = node.pixel_size
+	else:
+		# get_rect() includes frame, region, centering and offset. Keep canvas
+		# bounds separate from edge lengths when rotation or skew is present.
+		var rect: Rect2 = node.get_rect() if node is Sprite2D else Rect2(Vector2.ZERO, node.size)
+		var transform: Transform2D = node.get_global_transform()
+		var bounds := transform * rect
+		info.bounds = {"top_left": _serialize_value(bounds.position), "size": _serialize_value(bounds.size)}
+		if node is Sprite2D:
+			info.display_size = {"width": rect.size.x * transform.x.length(), "height": rect.size.y * transform.y.length()}
+		else:
+			info.size = _serialize_value(node.size)
+			info.anchors = {"left": node.anchor_left, "top": node.anchor_top, "right": node.anchor_right, "bottom": node.anchor_bottom}
+			info.stretch_mode = node.stretch_mode
+			info.expand_mode = node.expand_mode
+
+	var root := _get_edited_scene_root()
+	if root:
+		info.scene = {"name": root.name, "path": _get_scene_path(root)}
+		if node != root:
+			var parent := node.get_parent()
+			info.parent = {"name": parent.name, "type": parent.get_class(), "path": _get_scene_path(parent)}
+			if parent is Node2D or parent is Node3D or parent is Control:
+				info.parent.position = _serialize_value(parent.position)
+				info.parent.global_position = _serialize_value(parent.global_position)
+			if parent is Control:
+				info.parent.size = _serialize_value(parent.size)
+	return info

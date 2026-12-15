@@ -1,5 +1,6 @@
 """Stateful MCP requests. Each suite owns its scenes and runs in an isolated editor."""
 import base64
+import math
 import time
 
 
@@ -71,7 +72,10 @@ def resources(s):
     s(m, "import", path=logo)
     s(t, "list_all")
     s(t, "get_info", path=logo)
-    s(t, "assign_to_node", node_path="Sprite", texture_path=logo, property="texture")
+    assigned = s(t, "assign_to_node", node_path="Sprite", texture_path=logo, property="texture")
+    if not s.reference:
+        s.check(assigned.get("texture_size") == {"width": 512, "height": 512}, "wrong source texture size")
+        _texture_layout(s, logo)
     a, b, c = ["res://asset" + k + ".tres" for k in "123"]
     s(m, "create", type="Gradient", path=a)
     s(m, "reload", path=a)
@@ -82,6 +86,58 @@ def resources(s):
         s(m, "delete", path=path)
     s("scene_management", "save")
     s.check("logo.png" in (s.project / "Assets.tscn").read_text(), "texture assignment not saved")
+    if not s.reference:
+        s.new("RootSprite", "Sprite2D")
+        info = s(t, "assign_to_node", node_path=".", texture_path=logo).get("sprite_info", {})
+        s.check(info.get("scene", {}).get("name") == "RootSprite" and "parent" not in info,
+                "scene root should not expose the editor viewport as a parent")
+
+
+def _texture_layout(s, logo):
+    def assign(path, prop="texture"):
+        return s("resource_texture", "assign_to_node", node_path=path, texture_path=logo, property=prop)
+
+    def xy(value, x, y):
+        return all(math.isclose(value.get(k, math.inf), n, abs_tol=0.001) for k, n in (("x", x), ("y", y)))
+
+    s.node("Mirror", "Node2D")
+    s.node("Frame", "Sprite2D", "Mirror")
+    s("node_transform", "set_position", path="Mirror", x=300, y=100)
+    s("node_transform", "set_scale", path="Mirror", x=-2, y=3)
+    path = "Mirror/Frame"
+    s("node_transform", "set_position", path=path, x=10, y=20)
+    s("node_transform", "set_rotation_degrees", path=path, degrees=90)
+    for key, value in (("hframes", 2), ("centered", False), ("offset", {"x": 4, "y": 8})):
+        s("node_property", "set", path=path, property=key, value=value)
+    info = assign(path).get("sprite_info", {})
+    box = info.get("bounds", {})
+    # A 256 x 512 frame rotates 90 degrees before the parent's reflection and scaling.
+    s.check(xy(box.get("top_left", {}), 296, 172) and xy(box.get("size", {}), 1024, 768),
+            f"wrong transformed sprite bounds: {box}")
+    size = info.get("display_size", {})
+    s.check(math.isclose(size.get("width", 0), 768, abs_tol=0.001) and
+            math.isclose(size.get("height", 0), 1024, abs_tol=0.001), f"wrong frame size: {size}")
+    s.check(info.get("parent", {}).get("path") == "Mirror", "missing scene-relative parent")
+    s.check(info.get("viewport_size") == {"width": 480, "height": 320}, "wrong project viewport")
+    for action, expected in (("undo", None), ("redo", logo)):
+        s("editor_undo_redo", action)
+        value = s("node_property", "get", path=path, property="texture")
+        s.check(value.get("value", "missing") == expected, f"{action} did not restore texture",
+                ("editor_undo_redo", action))
+    s.node("Icon", "TextureRect")
+    s("node_property", "set", path="Icon", property="expand_mode", value=1)
+    s("node_property", "set", path="Icon", property="size", value={"x": 96, "y": 48})
+    ui = assign("Icon").get("sprite_info", {})
+    s.check(xy(ui.get("bounds", {}).get("size", {}), 96, 48) and "anchors" in ui,
+            "TextureRect should report control bounds")
+    s.node("Billboard", "Sprite3D")
+    world = assign("Billboard").get("sprite_info", {})
+    s.check("z" in world.get("global_position", {}) and world.get("pixel_size", 0) > 0
+            and "bounds" not in world, "Sprite3D should report 3D coordinates")
+    s.node("Badge", "Button")
+    s.check("sprite_info" not in assign("Badge", "icon"), "unexpected layout for a button icon")
+    for prop in ("position", "material"):
+        s.reject("resource_texture", "assign_to_node", node_path="Sprite", texture_path=logo, property=prop)
 
 
 def scripts(s):
