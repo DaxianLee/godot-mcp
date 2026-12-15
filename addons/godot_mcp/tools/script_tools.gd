@@ -5,6 +5,23 @@ extends "res://addons/godot_mcp/tools/base_tools.gd"
 ## Provides script creation, editing, and attachment to nodes
 
 
+# GDScript.reload() returns only an Error enum. Capture the compiler's own
+# diagnostic for this one in-memory script, without collecting editor logs.
+class CompileDiagnostic extends Logger:
+	var source: String
+	var line_number := 0
+	var message := ""
+	var thread_id := OS.get_thread_caller_id()
+
+	func _log_error(_function: String, file: String, line: int, code: String, rationale: String,
+			_notify: bool, kind: int, _traces: Array[ScriptBacktrace]) -> void:
+		if OS.get_thread_caller_id() != thread_id or file != source or kind != ERROR_TYPE_SCRIPT:
+			return
+		if message.is_empty():
+			line_number = line
+			message = rationale if not rationale.is_empty() else code
+
+
 func get_tools() -> Array[Dictionary]:
 	return [
 		{
@@ -219,7 +236,7 @@ func _execute_manage(args: Dictionary) -> Dictionary:
 			code = FileAccess.get_file_as_string(path)
 		var check := _validate_source(code)
 		check["path"] = path
-		return _success(check, "Script syntax OK") if check.valid else _error("Script has syntax errors", check)
+		return _success(check, "Script syntax OK") if check.valid else _error(check.error, check)
 	if path.is_empty():
 		return _error("Path is required")
 
@@ -295,7 +312,7 @@ func _create_script(path: String, extends_class: String, class_name_str: String)
 	# Refresh filesystem
 	var fs = _get_filesystem()
 	if fs:
-		fs.scan()
+		fs.update_file(path)
 
 	return _success({
 		"path": path,
@@ -341,7 +358,7 @@ func _write_script(path: String, content: String) -> Dictionary:
 	# Refresh filesystem
 	var fs = _get_filesystem()
 	if fs:
-		fs.scan()
+		fs.update_file(path)
 
 	var script := GDScript.new()
 	var validation := _validate_source(content, script)
@@ -357,8 +374,17 @@ func _write_script(path: String, content: String) -> Dictionary:
 
 func _validate_source(code: String, script := GDScript.new()) -> Dictionary:
 	script.source_code = code
+	var diagnostic := CompileDiagnostic.new()
+	diagnostic.source = "gdscript://%d.gd" % script.get_instance_id()
+	OS.add_logger(diagnostic)
 	var err := script.reload()
-	return {"valid": true} if err == OK else {"valid": false, "error": error_string(err)}
+	OS.remove_logger(diagnostic)
+	if err == OK: return {"valid": true}
+	var result := {"valid": false, "error": error_string(err)}
+	if not diagnostic.message.is_empty():
+		result.error = diagnostic.message
+		if diagnostic.line_number > 0: result.source_line = diagnostic.line_number
+	return result
 
 
 func _get_script_info(path: String) -> Dictionary:
@@ -409,7 +435,7 @@ func _delete_script(path: String) -> Dictionary:
 	# Refresh filesystem
 	var fs = _get_filesystem()
 	if fs:
-		fs.scan()
+		fs.update_file(path)
 
 	return _success({"deleted": path}, "Script deleted")
 
@@ -805,9 +831,8 @@ func _open_script(path: String) -> Dictionary:
 	if not script:
 		return _error("Failed to load script")
 
-	var ei = _get_editor_interface()
-	if ei:
-		ei.edit_script(script)
+	if Engine.is_editor_hint():
+		EditorInterface.edit_script(script)
 
 	return _success({"path": path}, "Script opened in editor")
 
@@ -826,9 +851,8 @@ func _open_script_at_line(path: String, line: int) -> Dictionary:
 	if not script:
 		return _error("Failed to load script")
 
-	var ei = _get_editor_interface()
-	if ei:
-		ei.edit_script(script, line)
+	if Engine.is_editor_hint():
+		EditorInterface.edit_script(script, line)
 
 	return _success({
 		"path": path,
@@ -837,11 +861,10 @@ func _open_script_at_line(path: String, line: int) -> Dictionary:
 
 
 func _get_open_scripts() -> Dictionary:
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	var script_editor = ei.get_script_editor()
+	var script_editor = EditorInterface.get_script_editor()
 	if not script_editor:
 		return _error("Script editor not available")
 

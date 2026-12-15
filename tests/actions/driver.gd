@@ -32,7 +32,10 @@ func _enter_tree() -> void:
 func _begin() -> void:
 	await get_tree().create_timer(2).timeout
 	if not reference:
-		mcp_server = Engine.get_meta("GodotMCPPlugin").mcp_server
+		var plugin = Engine.get_meta("GodotMCPPlugin")
+		mcp_server = plugin.mcp_server
+		if not is_instance_valid(plugin.dock) or not plugin.dock.is_inside_tree() or not plugin.dock.find_child("Tab_server", true, false):
+			push_error("Godot MCP dock did not load in the editor")
 	var f := FileAccess.open("res://.ready", FileAccess.WRITE)
 	f.store_string(str(mcp_server.get_active_port()))
 	f.close()

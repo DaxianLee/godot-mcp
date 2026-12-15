@@ -138,6 +138,6 @@ curl -sS http://127.0.0.1:2000/mcp \
 
 ## 專案與授權
 
-Godot 4.5.1 · macOS · [559 項實測報告](tests/ACTION_REPORT.md) · [測試指南](tests/README.md)
+Godot 4.5.1 / 4.6.2 / 4.7.1 · macOS · [559 項實測報告](tests/ACTION_REPORT.md) · [測試指南](tests/README.md)
 
 由 vberAI 和 LiDaxian 維護。採用[非商業使用授權](LICENSE)，商業用途需事先取得著作權人的書面許可。

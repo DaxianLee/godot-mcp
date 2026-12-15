@@ -228,37 +228,36 @@ func _execute_hierarchy(args: Dictionary) -> Dictionary:
 
 func _execute_run(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	match action:
 		"play_main":
-			ei.play_main_scene()
+			EditorInterface.play_main_scene()
 			return _success(null, "Playing main scene")
 		"restart":
-			if not ei.is_playing_scene():
-				ei.play_current_scene()
+			if not EditorInterface.is_playing_scene():
+				EditorInterface.play_current_scene()
 				return _success(null, "Playing current scene")
-			var playing := str(ei.get_playing_scene())
-			ei.stop_playing_scene()
+			var playing := str(EditorInterface.get_playing_scene())
+			EditorInterface.stop_playing_scene()
 			# Let the editor finish tearing down the old game first.
 			if playing.is_empty():
-				ei.call_deferred("play_current_scene")
+				EditorInterface.play_current_scene.call_deferred()
 			else:
-				ei.call_deferred("play_custom_scene", playing)
+				EditorInterface.play_custom_scene.call_deferred(playing)
 			return _success({"restarted": true, "scene": playing}, "Restarting scene")
 		"play_current":
-			ei.play_current_scene()
+			EditorInterface.play_current_scene()
 			return _success(null, "Playing current scene")
 		"play_custom":
 			var path = args.get("path", "")
 			if path.is_empty():
 				return _error("Path required for play_custom")
-			ei.play_custom_scene(path)
+			EditorInterface.play_custom_scene(path)
 			return _success(null, "Playing scene: %s" % path)
 		"stop":
-			ei.stop_playing_scene()
+			EditorInterface.stop_playing_scene()
 			return _success(null, "Stopped playing scene")
 		_:
 			return _error("Unknown action: %s" % action)
@@ -272,7 +271,6 @@ func _get_current_scene() -> Dictionary:
 			"message": "No scene currently open"
 		})
 
-	var ei = _get_editor_interface()
 	var scene_path = str(root.scene_file_path)
 
 	return _success({
@@ -301,25 +299,23 @@ func _open_scene(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return _error("Scene file not found: %s" % path)
 
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	if _MCPAutoSave.singleton: _MCPAutoSave.singleton.flush()
-	ei.open_scene_from_path(path)
+	EditorInterface.open_scene_from_path(path)
 	return _success({"path": path}, "Scene opened: %s" % path)
 
 
 func _save_scene() -> Dictionary:
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	var root = _get_edited_scene_root()
 	if not root:
 		return _error("No scene to save")
 
-	var error = _MCPAutoSave.save_scene(ei, root)
+	var error = _MCPAutoSave.save_scene(root)
 	if error != OK:
 		return _error("Failed to save scene: %s" % error_string(error))
 
@@ -339,8 +335,7 @@ func _save_scene_as(path: String) -> Dictionary:
 	if not path.ends_with(".tscn"):
 		path += ".tscn"
 
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	var root = _get_edited_scene_root()
@@ -365,16 +360,15 @@ func _save_scene_as(path: String) -> Dictionary:
 
 	# Notify editor's filesystem and update the scene's stored path so
 	# future save() writes to the new location, not the old one.
-	if ei.get_resource_filesystem():
-		ei.get_resource_filesystem().update_file(path)
+	if EditorInterface.get_resource_filesystem():
+		EditorInterface.get_resource_filesystem().update_file(path)
 	root.scene_file_path = path
 
 	return _success({"path": path}, "Scene saved as: %s" % path)
 
 
 func _create_scene(root_type: String, scene_name: String, path: String) -> Dictionary:
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	if root_type.is_empty(): root_type = "Node"
@@ -407,8 +401,8 @@ func _create_scene(root_type: String, scene_name: String, path: String) -> Dicti
 	root.queue_free()
 
 	# Notify editor's filesystem so the new file appears in the docks.
-	if ei.get_resource_filesystem():
-		ei.get_resource_filesystem().update_file(temp_path)
+	if EditorInterface.get_resource_filesystem():
+		EditorInterface.get_resource_filesystem().update_file(temp_path)
 
 	return _success({
 		"path": temp_path,
@@ -438,11 +432,10 @@ func _reload_scene() -> Dictionary:
 	if path.is_empty():
 		return _error("Scene has not been saved yet")
 
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	ei.reload_scene_from_path(path)
+	EditorInterface.reload_scene_from_path(path)
 	return _success({"path": path}, "Scene reloaded: %s" % path)
 
 

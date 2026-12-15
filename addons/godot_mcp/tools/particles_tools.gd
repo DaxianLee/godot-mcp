@@ -13,7 +13,7 @@ func get_tools() -> Array[Dictionary]:
 			"set_orbit_velocity", "set_linear_accel", "set_radial_accel", "set_tangential_accel", "set_damping", "set_scale",
 			"set_color", "set_color_ramp", "set_emission_shape", "set_emission_sphere", "set_emission_box"],
 			{"node_path": "string", "direction": "object", "spread": "number", "gravity": "object", "min": "number",
-			"max": "number", "color": "object", "colors": "array", "shape": "string", "radius": "number", "extents": "object"})
+			"max": "number", "color": "object", "colors": {"type": "array", "items": {"type": "object"}, "minItems": 2}, "shape": "string", "radius": "number", "extents": "object"})
 	]
 
 

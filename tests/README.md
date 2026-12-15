@@ -20,9 +20,9 @@ Checks the 11 localized READMEs, images, configuration examples, 20 panel locale
 
 [逐项报告](ACTION_REPORT.md) · [559 项结果 / Results](action_results.csv) · [用例 / Cases](actions/cases.py)
 
-在仓库根目录运行。需要 Python 3.10+ 和支持图形界面的 Godot 4.5.1。将 `godot` 换为本机可执行文件路径即可。运行器会创建新的临时工程和用户目录，自动分配本地端口并核对项目路径。它会启动游戏、操作测试窗口并模拟鼠标和键盘，请在空闲的图形会话中运行。
+在仓库根目录运行。需要 Python 3.10+ 和 Godot 图形编辑器，已在 4.5.1、4.6.2 和 4.7.1 上验证。将 `godot` 换为本机可执行文件路径即可。运行器会创建新的临时工程和用户目录，自动分配本地端口并核对项目路径。它会启动游戏、操作测试窗口并模拟鼠标和键盘，请在空闲的图形会话中运行。
 
-Run from the repository root with Python 3.10+ and a graphical Godot 4.5.1 executable. The runner creates a disposable project and home, assigns a local port, and verifies project identity before editing. Use an idle desktop session for game windows, mouse and keyboard input.
+Run from the repository root with Python 3.10+ and a graphical Godot executable. Tested with 4.5.1, 4.6.2 and 4.7.1. The runner creates a disposable project and home, assigns a local port, and verifies project identity before editing. Use an idle desktop session for game windows, mouse and keyboard input.
 
 ```sh
 python3 tests/actions/run.py --godot godot
@@ -47,11 +47,11 @@ python3 tests/actions/compare.py "$results/native" "$results/cpp" "$results/resu
 
 ## 现有服务的集成测试 / Integration tests against a running editor
 
-1. 在 Godot 4.5.1 图形编辑器新建空项目。将本仓库的 `addons/godot_mcp` 复制到测试项目内，等待导入完成，启用插件。
+1. 在 Godot 图形编辑器新建空项目。将本仓库的 `addons/godot_mcp` 复制到测试项目内，等待导入完成，启用插件。
 2. 在“工具”页启用全部工具，启动服务。检查服务页显示的端口。下文以 `2000` 为例。
 3. 在本仓库根目录使用 Python 3.10 或更高版本按以下顺序运行。脚本只使用标准库。重复整套测试时请另建空项目。
 
-Create an empty project in the Godot 4.5.1 graphical editor. Copy the add-on into its `addons` directory, wait for import, enable the plugin and all tools, and start the server. Run the commands in order from this repository with Python 3.10+ and its standard library. Substitute the port shown on the Server tab. Use a fresh project for each full run.
+Create an empty project in the Godot graphical editor. Copy the add-on into its `addons` directory, wait for import, enable the plugin and all tools, and start the server. Run the commands in order from this repository with Python 3.10+ and its standard library. Substitute the port shown on the Server tab. Use a fresh project for each full run.
 
 ```sh
 python3 tests/integration/mcp_regression.py --port 2000
@@ -60,6 +60,10 @@ python3 tests/integration/test_capture_roundtrip.py http://127.0.0.1:2000
 python3 tests/integration/test_widget_gallery.py --url http://127.0.0.1:2000
 python3 tests/integration/test_native.py --port 2000 --graphics
 ```
+
+`test_native.py` 最后会故意触发一次 GDScript 语法错误和一次 `Probe: missing asset` 运行时错误，以验证错误消息、文件和行号。两条预期诊断均定位到第 3 行。
+
+The last check in `test_native.py` deliberately triggers a GDScript parse error and a runtime error with the message `Probe: missing asset`. It checks the message, file and line for each error. Both should point to line 3.
 
 ## 覆盖范围 / Coverage
 

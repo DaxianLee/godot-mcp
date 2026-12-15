@@ -138,6 +138,6 @@ Aaron（李大仙）です。WeChat またはメールで、Godot での AI 活�
 
 ## 開発とライセンス
 
-Godot 4.5.1 · macOS · [全 559 アクションのテスト結果](tests/ACTION_REPORT.md) · [テスト手順](tests/README.md)
+Godot 4.5.1 / 4.6.2 / 4.7.1 · macOS · [全 559 アクションのテスト結果](tests/ACTION_REPORT.md) · [テスト手順](tests/README.md)
 
 vberAI と LiDaxian が保守しています。[非商用ライセンス](LICENSE)を適用しています。商用利用には著作権者の事前の書面による許可が必要です。

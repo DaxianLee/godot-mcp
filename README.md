@@ -129,9 +129,11 @@ curl -sS http://127.0.0.1:2000/mcp \
 
 ## 常见问题
 
+**找不到面板？** 在「项目 → 项目设置 → 插件」里确认已启用 **vberAI Godot MCP Server**，然后在编辑器停靠区选择 **vberAI MCP**。
+
 **连接成功却看不到工具？** 在工具管理页检查启用数量，刷新客户端工具列表。多个项目同时运行时，逐一核对服务器页中的端口。
 
-**新建场景后修改了别的页面？** `scene_management.create` 创建文件。接着用 `open` 打开它，等 `get_current` 返回目标路径后再编辑。
+**如何指定新场景的根节点？** 调用 `scene_management.create` 时传入 `root_type`，例如 `Control`。用 `open` 打开文件，等 `get_current` 返回目标路径和根节点类型后再编辑。添加子节点时用 `node_lifecycle.create` 的 `type` 参数。
 
 **截图为空？** 场景预览和游戏截图需要图形渲染环境。无显示设备时可使用 `scene_capture` 的 `json` 模式检查结构。
 
@@ -145,6 +147,6 @@ curl -sS http://127.0.0.1:2000/mcp \
 
 ## 开发与许可
 
-已在 macOS 的 Godot 4.5.1 上进行编辑器和运行时测试。查看 [559 项动作实测报告](tests/ACTION_REPORT.md) 或按 [测试指南](tests/README.md) 复测。
+已在 macOS 上使用 Godot 4.5.1、4.6.2 和 4.7.1 完成编辑器和运行时测试。查看 [559 项动作实测报告](tests/ACTION_REPORT.md) 或按 [测试指南](tests/README.md) 复测。
 
 由 **vberAI** 与 **LiDaxian** 维护。基于 [Godot Engine](https://godotengine.org/) 和 [Model Context Protocol](https://modelcontextprotocol.io/)。本仓库沿用 [非商业使用许可](LICENSE)，商业使用须事先取得著作权人的书面许可。

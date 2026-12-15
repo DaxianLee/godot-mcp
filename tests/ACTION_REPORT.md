@@ -4,7 +4,7 @@
 
 **2026-12-15 · macOS arm64 · Godot 4.5.1 Mono · Compatibility**
 
-在两个独立的临时工程中分别启动 Godot 图形编辑器，通过本机 HTTP 的 `tools/list` 获取清单，再用 `tools/call` 执行。C++ 对照使用 `057f4d2` 的本地测试构建。原生版使用本次未提交的 GDScript 工作区。
+在两个独立的临时工程中分别启动 Godot 图形编辑器，通过本机 HTTP 的 `tools/list` 获取清单，再用 `tools/call` 执行。C++ 对照使用 `057f4d2` 的本地测试构建。原生版使用仓库内的 GDScript 插件。
 
 | 检查项 | 结果 |
 | --- | --- |
@@ -25,6 +25,24 @@
 ### 2026-12-16 贴图布局复测
 
 本轮全量运行完成 728 次正常调用和 15 次无效输入检查，无额外编辑器报错。明细记录本轮结果。`resource_texture.assign_to_node` 覆盖 6 次赋值，核对了普通精灵、旋转与父节点镜像缩放下的分帧边界、TextureRect 控件范围、Sprite3D 三维坐标、按钮图标和场景根节点。另检查了贴图撤销与重做，并确认给位置或材质属性赋贴图时会返回错误。
+
+## 2026-12-16 · GitHub 问题复测
+
+在 macOS arm64 上，分别用 Godot 4.5.1 Mono、4.6.2 和 4.7.1 启动独立的空项目。每个版本均通过 **559/559 个动作**，共 728 次正常调用和 15 次无效输入检查。三次全量运行的失败记录与额外诊断均为空，编辑器退出码均为 0。沿用上次 C++ 实测记录生成的三份对照表与[仓库明细](action_results.csv)逐字节一致。
+
+| 反馈 | 复测结果 |
+| --- | --- |
+| [#9 · Godot 4.7](https://github.com/DaxianLee/godot-mcp/issues/9) | 在 4.7.1 复现编辑器接口不可用。改用直接访问 `EditorInterface` 后，获取编辑器信息、切换主界面、打开场景、扫描文件和运行指定场景均通过。 |
+| [#8 · 面板未显示](https://github.com/DaxianLee/godot-mcp/issues/8) | 三个版本都确认插件启用后面板已进入编辑器节点树，且服务器标签存在。未复现报告者的具体环境。 |
+| [#7 · 局域网访问](https://github.com/DaxianLee/godot-mcp/issues/7) | 功能建议。服务仍只监听 `127.0.0.1`。 |
+| [#6 · Trae CN 断连](https://github.com/DaxianLee/godot-mcp/issues/6) | 修复初始化固定返回旧协议版本的问题。官方 SDK 的连接和重新发现均通过，尚未在 Trae CN 中确认原问题是否消失。 |
+| [#5 · Godot 4.6](https://github.com/DaxianLee/godot-mcp/issues/5) | 在 4.6.2 完成全量动作和图形集成测试。 |
+| [#4 · 脚本错误定位](https://github.com/DaxianLee/godot-mcp/issues/4) | 修复语法诊断缺失、运行时消息在冒号处截断和脚本位置丢失。分别在第 3 行构造语法错误和运行时错误，核对完整消息、文件和行号。 |
+| [#3 · 创建场景指南](https://github.com/DaxianLee/godot-mcp/issues/3) | 在中英文 README 中补充根节点和子节点的参数区别，以及打开并确认当前场景的步骤。 |
+| [#2 · Claude Code 400](https://github.com/DaxianLee/godot-mcp/issues/2) | 报错涉及模型接口的 `tool_reference` 消息类型。插件没有生成这类消息，未复现原客户端与模型服务的组合。 |
+| [#1 · VS Code 参数校验](https://github.com/DaxianLee/godot-mcp/issues/1) | 为 16 处缺失 `items` 的数组参数补齐定义，递归检查 88 个工具的输入和输出。使用 Ajv 校验 728 次实际调用的参数，未运行 VS Code 界面。 |
+
+另用官方 TypeScript SDK 1.24.3、1.27.1 和 1.30.0 连接 Godot 4.7.1。三个版本均协商到 `2025-06-18`，完成心跳、工具发现、`editor_status.get_info` 调用和 SSE 通知接收。重新加载后，客户端收到清单变化通知，再次获取工具并完成心跳。另在面板禁用 `runtime_capture`，确认重新加载工具清单后该工具仍保持禁用。
 
 ## 如何阅读明细
 

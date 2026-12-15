@@ -179,10 +179,9 @@ func _execute_tree(args: Dictionary, ctx) -> Dictionary:
 	_mark_mutated(ctx)
 
 	# Select the new root node in the editor for visual feedback
-	var ei = _get_editor_interface()
-	if ei != null:
-		ei.get_selection().clear()
-		ei.get_selection().add_node(root_node)
+	if Engine.is_editor_hint():
+		EditorInterface.get_selection().clear()
+		EditorInterface.get_selection().add_node(root_node)
 
 	return _success({
 		"root_path": _get_scene_path(root_node),

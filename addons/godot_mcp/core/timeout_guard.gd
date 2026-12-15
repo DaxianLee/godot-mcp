@@ -27,13 +27,3 @@ static func check(ctx: MCPRequestContext):
 			"Consider splitting large operations into smaller batches"
 		])
 	return null
-
-
-## Convenience: throw a hint if remaining time is below threshold_ms.
-static func warn_if_low(ctx: MCPRequestContext, threshold_ms: int = 5000) -> String:
-	if ctx == null:
-		return ""
-	var rem := ctx.remaining_ms()
-	if rem < threshold_ms:
-		return "Approaching deadline: %dms remaining" % rem
-	return ""

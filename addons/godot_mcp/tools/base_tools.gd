@@ -10,7 +10,6 @@ class_name MCPBaseTool
 const _MCPRequestContext = preload("res://addons/godot_mcp/core/request_context.gd")
 const _MCPResponse = preload("res://addons/godot_mcp/core/response_builder.gd")
 const _MCPActionSpec = preload("res://addons/godot_mcp/core/action_spec.gd")
-const _MCPNodeResolver = preload("res://addons/godot_mcp/core/node_resolver.gd")
 const _MCPProjectBinding = preload("res://addons/godot_mcp/core/project_binding.gd")
 const _MCPTimeout = preload("res://addons/godot_mcp/core/timeout_guard.gd")
 const _MCPUndo = preload("res://addons/godot_mcp/core/undo_helper.gd")
@@ -88,14 +87,6 @@ func _get_action_specs_full() -> Dictionary:
 	return consts["ACTION_SPECS"]
 
 
-func _resolve_node(args: Dictionary, ctx) -> Dictionary:
-	return _MCPNodeResolver.resolve(args, ctx)
-
-
-func _resolve_parent(args: Dictionary, ctx) -> Dictionary:
-	return _MCPNodeResolver.resolve_parent(args, ctx)
-
-
 func _make_undo():
 	return _MCPUndo.new()
 
@@ -103,7 +94,6 @@ func _make_undo():
 func _mark_mutated(ctx) -> void:
 	if ctx != null:
 		ctx.mutated = true
-		ctx.invalidate_tree_cache()
 
 
 func _success(data = null, message: String = "") -> Dictionary:
@@ -453,31 +443,21 @@ func _validate_value_type(value, expected_type: int, prop_info: Dictionary = {})
 	return {"valid": compatible, "hints": hints}
 
 
-func _get_editor_interface() -> EditorInterface:
-	# In Godot 4, EditorInterface is accessed via Engine singleton when in editor
-	if Engine.has_singleton("EditorInterface"):
-		return Engine.get_singleton("EditorInterface")
-	return null
-
-
 func _get_edited_scene_root() -> Node:
-	var ei = _get_editor_interface()
-	if ei:
-		return ei.get_edited_scene_root()
+	if Engine.is_editor_hint():
+		return EditorInterface.get_edited_scene_root()
 	return null
 
 
 func _get_selection() -> EditorSelection:
-	var ei = _get_editor_interface()
-	if ei:
-		return ei.get_selection()
+	if Engine.is_editor_hint():
+		return EditorInterface.get_selection()
 	return null
 
 
 func _get_filesystem() -> EditorFileSystem:
-	var ei = _get_editor_interface()
-	if ei:
-		return ei.get_resource_filesystem()
+	if Engine.is_editor_hint():
+		return EditorInterface.get_resource_filesystem()
 	return null
 
 

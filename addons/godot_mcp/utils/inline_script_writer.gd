@@ -44,20 +44,7 @@ static func write(content: String, save_as: String = "") -> String:
 	f.store_string(content)
 	f.close()
 
-	# Tell editor filesystem to pick it up
-	if Engine.has_meta("GodotMCPPlugin"):
-		var plugin = Engine.get_meta("GodotMCPPlugin")
-		if plugin and plugin.has_method("get_editor_interface"):
-			var ei = plugin.get_editor_interface()
-			if ei and ei.get_resource_filesystem():
-				ei.get_resource_filesystem().update_file(path)
+	if Engine.is_editor_hint() and EditorInterface.get_resource_filesystem():
+		EditorInterface.get_resource_filesystem().update_file(path)
 
 	return path
-
-
-## Convenience: load and return the GDScript resource.
-static func write_and_load(content: String, save_as: String = "") -> GDScript:
-	var path := write(content, save_as)
-	if path == "":
-		return null
-	return load(path)

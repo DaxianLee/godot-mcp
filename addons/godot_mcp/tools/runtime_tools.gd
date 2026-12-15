@@ -20,7 +20,7 @@ func get_tools() -> Array[Dictionary]:
 		_definition("inspect", "Read the live game tree and performance. Requires game_run play with bridge:true.", ACTIONS.inspect,
 			common.merged({"name": "string", "type": "string", "max_depth": "integer", "max_nodes": "integer", "max": "integer"})),
 		_definition("control", "Control the running game. Use current for its scene root.", ACTIONS.control,
-			common.merged({"method": "string", "args": "array", "signal": "string", "expression": "string"})),
+			common.merged({"method": "string", "args": {"type": "array", "items": {}}, "signal": "string", "expression": "string"})),
 		_definition("input", "Simulate input. Set action_name to the InputMap action for action_press / action_release.", ACTIONS.input,
 			{"action_name": "string", "strength": "number", "x": "number", "y": "number", "button": "integer",
 			"keycode": "integer", "pressed": "boolean", "text": "string", "timeout_ms": "integer"}),

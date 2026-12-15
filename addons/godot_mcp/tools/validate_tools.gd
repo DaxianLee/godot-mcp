@@ -188,8 +188,7 @@ func _check_off_viewport(node: Node, findings: Array) -> void:
 		return
 	if not node.is_inside_tree() or not node.is_visible_in_tree():
 		return
-	var ei = _get_editor_interface()
-	if ei == null:
+	if not Engine.is_editor_hint():
 		return
 	var rect: Rect2 = node.get_global_rect()
 	var vp_rect: Rect2 = node.get_viewport_rect()

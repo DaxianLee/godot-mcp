@@ -92,21 +92,3 @@ static func _compatible(actual: int, expected: int) -> bool:
 	   expected in [TYPE_STRING, TYPE_STRING_NAME, TYPE_NODE_PATH]:
 		return true
 	return false
-
-
-## Helper for tools to format an inputSchema entry from a spec rule.
-## Returns a JSONSchema-ish dict suitable for MCP tools/list responses.
-static func to_schema(rule: Dictionary) -> Dictionary:
-	var props := {}
-	var required: Array = rule.get("required", []).duplicate()
-	for field in required:
-		props[field] = {"type": "string"}
-	for field in rule.get("optional", []):
-		props[field] = {"type": "string"}
-	for field in rule.get("enum", {}):
-		props[field] = {"type": "string", "enum": rule.enum[field]}
-	return {
-		"type": "object",
-		"properties": props,
-		"required": required
-	}

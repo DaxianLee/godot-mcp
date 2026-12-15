@@ -38,11 +38,27 @@ def call(tool, action, **args):
     return result.get("data", {})
 
 
+def check_arrays(schema, path):
+    if isinstance(schema, dict):
+        if schema.get("type") == "array":
+            assert isinstance(schema.get("items"), dict), f"Missing array items in {path}"
+        for key, child in schema.items():
+            check_arrays(child, f"{path}.{key}")
+    elif isinstance(schema, list):
+        for child in schema:
+            check_arrays(child, path)
+
+
 def catalog():
     assert http("GET", "/health").status == 200
     assert http("GET", "/callback").status == 404
     assert http("POST", "/mcp", b"{}", {"Origin": "https://example.invalid"}).status == 403
-    assert http("POST", "/mcp", b'{"jsonrpc":"2.0","method":"notifications/initialized"}').status == 202
+    for version in ("2025-03-26", "2025-06-18", "unknown"):
+        init = rpc("initialize", {"protocolVersion": version, "capabilities": {},
+                                  "clientInfo": {"name": "test", "version": "1"}})
+        assert init["protocolVersion"] == ("2025-06-18" if version == "unknown" else version)
+        assert http("POST", "/mcp", b'{"jsonrpc":"2.0","method":"notifications/initialized"}').status == 202
+        assert rpc("ping") == {}
     assert rpc("initialize")["capabilities"]["tools"]["listChanged"]
     stream = http("GET", "/mcp", headers={"Accept": "text/event-stream"})
     assert stream.readline().strip() == b": connected"
@@ -75,6 +91,8 @@ def catalog():
     actions = {}
     for tool in tools:
         key = tool["name"]
+        check_arrays(tool["inputSchema"], key)
+        check_arrays(tool["outputSchema"], key)
         choices = tool["inputSchema"]["properties"]["action"]["enum"]
         assert choices and len(choices) == len(set(choices)), key
         assert set(expected.get(key, [])) <= set(choices), key
@@ -205,8 +223,37 @@ def runtime(path):
     assert not call("game_run", "status")["running"]
 
 
+def diagnostics():
+    script = "res://test/diagnostic.gd"
+    error = rpc("tools/call", {"name": "script_manage", "arguments": {
+        "action": "validate", "path": script, "content": "extends Node\nfunc _ready():\n    var bad =\n"}})
+    assert error["isError"]
+    detail = error["structuredContent"]["data"]
+    assert detail["path"] == script and detail.get("source_line") == 3, detail
+    assert "Expected expression" in detail["error"], detail
+    source = 'extends Node\nfunc _ready():\n    push_error("Probe: missing asset")\n'
+    assert call("script_manage", "validate", content=source)["valid"]
+    call("script_manage", "create", path=script, content=source)
+    call("node_lifecycle", "create", type="Node", name="ErrorProbe", parent_path=".")
+    call("script_attach", "attach", node_path="ErrorProbe", script_path=script)
+    call("scene_management", "save")
+    try:
+        call("game_run", "play", scene="res://test/native.tscn", bridge=True)
+        for _ in range(40):
+            errors = call("game_run", "get_errors")
+            if errors["error_count"]:
+                break
+            time.sleep(0.1)
+        assert any(item.get("file") == script and item.get("source_line") == 3
+                   and "Probe: missing asset" in item["message"] for item in errors["items"]), errors
+    finally:
+        call("game_run", "stop")
+    print("PASS  compiler and game error messages include the original file and line")
+
+
 if __name__ == "__main__":
     catalog()
     scene_path = scene()
     editor_actions()
     runtime(scene_path)
+    diagnostics()

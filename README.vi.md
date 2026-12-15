@@ -138,6 +138,6 @@ Tôi là Aaron (李大仙). Hãy quét mã WeChat hoặc gửi email để chia 
 
 ## Phát triển và giấy phép
 
-Godot 4.5.1 · macOS · [Báo cáo kiểm thử 559 thao tác](tests/ACTION_REPORT.md) · [Hướng dẫn kiểm thử](tests/README.md)
+Godot 4.5.1 / 4.6.2 / 4.7.1 · macOS · [Báo cáo kiểm thử 559 thao tác](tests/ACTION_REPORT.md) · [Hướng dẫn kiểm thử](tests/README.md)
 
 Dự án do vberAI và LiDaxian duy trì. Theo [giấy phép phi thương mại](LICENSE), việc sử dụng cho mục đích thương mại cần được chủ sở hữu quyền tác giả cho phép trước bằng văn bản.

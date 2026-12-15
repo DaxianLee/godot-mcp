@@ -228,7 +228,7 @@ EXAMPLES:
 					"target_path": {"type": "string"},
 					"signal_name": {"type": "string"},
 					"method": {"type": "string"},
-					"args": {"type": "array"},
+					"args": {"type": "array", "items": {}},
 					"flags": {"type": "array", "items": {"type": "string"}, "description": "Connection flags: deferred, persist, one_shot"}
 				},
 				"required": ["action"]
@@ -266,7 +266,7 @@ EXAMPLES:
 					"method": {"type": "string"},
 					"property": {"type": "string"},
 					"value": {},
-					"args": {"type": "array"},
+					"args": {"type": "array", "items": {}},
 					"notification": {"type": "integer"},
 					"persistent": {"type": "boolean", "description": "Save group with scene (default: true)"}
 				},
@@ -361,7 +361,7 @@ EXAMPLES:
 					"action": {"type": "string", "enum": ["call", "call_deferred", "propagate_call", "has_method", "get_method_list"]},
 					"path": {"type": "string"},
 					"method": {"type": "string"},
-					"args": {"type": "array"},
+					"args": {"type": "array", "items": {}},
 					"parent_first": {"type": "boolean", "description": "Call parent before children (default: false)"},
 					"filter": {"type": "string", "description": "Filter methods by name"}
 				},

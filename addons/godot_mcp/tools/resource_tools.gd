@@ -414,7 +414,7 @@ func _create_resource(type_name: String, path: String) -> Dictionary:
 	# Refresh filesystem
 	var fs = _get_filesystem()
 	if fs:
-		fs.scan()
+		fs.update_file(path)
 
 	return _success({
 		"path": path,
@@ -451,7 +451,7 @@ func _copy_resource(source: String, dest: String) -> Dictionary:
 	# Refresh filesystem
 	var fs = _get_filesystem()
 	if fs:
-		fs.scan()
+		fs.update_file(dest)
 
 	return _success({
 		"source": source,
@@ -488,7 +488,8 @@ func _move_resource(source: String, dest: String) -> Dictionary:
 	# Refresh filesystem
 	var fs = _get_filesystem()
 	if fs:
-		fs.scan()
+		fs.update_file(source)
+		fs.update_file(dest)
 
 	return _success({
 		"source": source,
@@ -520,7 +521,7 @@ func _delete_resource(path: String) -> Dictionary:
 	# Refresh filesystem
 	var fs = _get_filesystem()
 	if fs:
-		fs.scan()
+		fs.update_file(path)
 
 	return _success({"deleted": path}, "Resource deleted")
 

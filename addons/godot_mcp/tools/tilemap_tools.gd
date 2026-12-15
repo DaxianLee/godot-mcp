@@ -6,15 +6,17 @@ extends "res://addons/godot_mcp/tools/base_tools.gd"
 
 
 func get_tools() -> Array[Dictionary]:
+	var pair := {"type": "array", "items": {"type": "integer"}, "minItems": 2, "maxItems": 2}
+	var rect := {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4}
 	return [
 		_definition("cells", "Edit TileMapLayer or legacy TileMap cells. Use node_path, [x,y] coordinates and a [x,y,width,height] rectangle.",
 			["set_cell", "set_cells", "get_cell", "erase", "clear", "fill_rect", "get_used", "get_info", "get_used_rect"],
-			{"node_path": "string", "coords": "array", "source_id": "integer", "atlas_coords": "array",
-			"alternative": "integer", "cells": "array", "rect": "array", "layer": "integer"}),
+			{"node_path": "string", "coords": pair, "source_id": "integer", "atlas_coords": pair,
+			"alternative": "integer", "cells": {"type": "array", "items": {"type": "object"}}, "rect": rect, "layer": "integer"}),
 		_definition("tileset", "Inspect TileSet resources or manage a TileMapLayer atlas and its tiles.",
 			["info", "create_atlas", "add_tile", "list_tiles", "list_sources", "get_source", "get_tile_data"],
 			{"node_path": "string", "tileset_path": "string", "source_id": "integer", "texture_path": "string",
-			"region_size": "array", "size": "array", "atlas_coords": "array", "alternative_id": "integer", "auto_tiles": "boolean"})
+			"region_size": pair, "size": pair, "atlas_coords": pair, "alternative_id": "integer", "auto_tiles": "boolean"})
 	]
 
 

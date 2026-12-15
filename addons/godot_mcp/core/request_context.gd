@@ -7,21 +7,16 @@ class_name MCPRequestContext
 ## Holds:
 ##   - request_id  : random hex for correlation
 ##   - timing      : started_at_ms, deadline_ms (start + DEADLINE_MS)
-##   - tree_cache  : 2s TTL node tree snapshot (lazy)
 ##   - call_history: sliding window of (tool, action, ts) for batch detection
 ##   - mutated     : whether the tool modified the scene (triggers auto-save)
 
 const DEADLINE_MS := 30000
 const HISTORY_WINDOW := 10
 const BATCH_THRESHOLD := 3
-const TREE_CACHE_TTL_MS := 2000
 
 var request_id: String
 var started_at_ms: int
 var deadline_ms: int
-
-var tree_cache_data: Array = []          # flat array of {path, name, id, class}
-var tree_cache_at_ms: int = -1
 
 var call_history: Array = []             # last HISTORY_WINDOW entries
 var mutated: bool = false
@@ -42,10 +37,6 @@ func _generate_id() -> String:
 
 func is_expired() -> bool:
 	return Time.get_ticks_msec() >= deadline_ms
-
-
-func remaining_ms() -> int:
-	return max(0, deadline_ms - Time.get_ticks_msec())
 
 
 func record_call(tool_category: String, action: String) -> void:
@@ -71,37 +62,6 @@ func batch_suggestion() -> String:
 	return "Detected %d consecutive '%s.%s' calls — consider builder_tree for atomic multi-node operations" % [
 		BATCH_THRESHOLD, first.tool, first.action
 	]
-
-
-## Lazy tree snapshot — refreshed if older than TTL.
-func get_tree_snapshot(scene_root: Node) -> Array:
-	var now := Time.get_ticks_msec()
-	if tree_cache_at_ms > 0 and (now - tree_cache_at_ms) < TREE_CACHE_TTL_MS:
-		return tree_cache_data
-
-	tree_cache_data.clear()
-	if scene_root != null:
-		_walk_for_snapshot(scene_root, tree_cache_data)
-	tree_cache_at_ms = now
-	return tree_cache_data
-
-
-func invalidate_tree_cache() -> void:
-	tree_cache_data.clear()
-	tree_cache_at_ms = -1
-
-
-func _walk_for_snapshot(node: Node, out: Array) -> void:
-	if not node:
-		return
-	out.append({
-		"path": str(node.get_path()) if node.is_inside_tree() else "",
-		"name": str(node.name),
-		"id": node.get_instance_id(),
-		"class": node.get_class()
-	})
-	for child in node.get_children():
-		_walk_for_snapshot(child, out)
 
 
 ## Used by MCPResponse to populate the response context block.

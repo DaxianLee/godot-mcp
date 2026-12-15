@@ -129,9 +129,11 @@ The first command should return `"status":"ok"`. The second lists enabled catego
 
 ## Troubleshooting
 
+**Missing dock?** Confirm that **vberAI Godot MCP Server** is enabled under **Project → Project Settings → Plugins**, then select the **vberAI MCP** dock.
+
 **Connected but no tools?** Check the enabled count under Tools and reload discovery in your client. When running multiple projects, match the client URL to the correct dock.
 
-**Editing the wrong scene after creation?** `scene_management.create` writes the file. Call `open` and wait until `get_current` reports the intended path before editing.
+**How do I choose the root node?** Pass `root_type` (for example, `Control`) to `scene_management.create`. Call `open` and wait for `get_current` to report the intended path and root type before editing. For child nodes, use the `type` parameter of `node_lifecycle.create`.
 
 **Empty screenshot?** Scene previews and game screenshots need a graphical renderer. For headless checks, use `scene_capture` in `json` mode.
 
@@ -145,6 +147,6 @@ I’m Aaron (李大仙). Scan the WeChat code or email me. I’d love to hear ho
 
 ## Development and license
 
-Editor and runtime tests were run with Godot 4.5.1 on macOS. See the [559-action test report](tests/ACTION_REPORT.md) and [reproduction guide](tests/README.md).
+Editor and runtime tests were run with Godot 4.5.1, 4.6.2 and 4.7.1 on macOS. See the [559-action test report](tests/ACTION_REPORT.md) and [reproduction guide](tests/README.md).
 
 Maintained by **vberAI** and **LiDaxian**. Built with [Godot Engine](https://godotengine.org/) and [Model Context Protocol](https://modelcontextprotocol.io/). This repository uses a [non-commercial license](LICENSE). Commercial use requires prior written permission from the copyright holder.

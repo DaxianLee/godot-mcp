@@ -75,20 +75,14 @@ func _process(_delta: float) -> void:
 func _save_now() -> void:
 	if not Engine.has_meta("GodotMCPPlugin"):
 		return
-	var plugin = Engine.get_meta("GodotMCPPlugin")
-	if plugin == null or not plugin.has_method("get_editor_interface"):
-		return
-	var ei = plugin.get_editor_interface()
-	if ei == null:
-		return
-	var root = ei.get_edited_scene_root()
+	var root := EditorInterface.get_edited_scene_root()
 	if root == null or root.get_instance_id() != _pending_root:
 		return
 	if root.scene_file_path == "":
 		return  # unsaved scene; would open modal
-	if ei.is_playing_scene():
+	if EditorInterface.is_playing_scene():
 		return
-	save_scene(ei, root)
+	save_scene(root)
 
 
 func flush() -> void:
@@ -97,21 +91,21 @@ func flush() -> void:
 		_save_now()
 
 
-static func save_scene(editor: EditorInterface, root: Node) -> Error:
+static func save_scene(root: Node) -> Error:
 	# Saving a thumbnail can run a nested editor frame. Block nested saves
 	# and acknowledge pending work before entering EditorInterface.
 	if saving: return ERR_BUSY
 	saving = true
 	if singleton: singleton.mark_saved()
-	var result := _save_once(editor, root)
+	var result := _save_once(root)
 	saving = false
 	if result != OK and singleton: singleton.mark_mutated()
 	return result
 
 
-static func _save_once(editor: EditorInterface, root: Node) -> Error:
+static func _save_once(root: Node) -> Error:
 	# The headless renderer cannot generate an editor scene thumbnail.
-	if DisplayServer.get_name() != "headless": return editor.save_scene()
+	if DisplayServer.get_name() != "headless": return EditorInterface.save_scene()
 	if root.scene_file_path == "": return ERR_FILE_BAD_PATH
 	var packed := PackedScene.new()
 	var err := packed.pack(root)

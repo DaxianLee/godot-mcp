@@ -164,12 +164,22 @@ func _read_log(args: Dictionary) -> Dictionary:
 		var location := RegEx.create_from_string("(res://[^\\n]+?):(\\d+)")
 		for i in lines.size():
 			var text := lines[i].strip_edges()
-			if not ("ERROR:" in text or "WARNING:" in text): continue
-			var warning := "WARNING:" in text
+			var heading := text.get_slice(":", 0)
+			if heading not in ["ERROR", "SCRIPT ERROR", "USER ERROR", "WARNING", "USER WARNING"]: continue
+			var warning := heading.ends_with("WARNING")
 			if warning: warnings += 1
-			var item := {"severity": "warning" if warning else "error", "message": text.get_slice(": ", 1) if ": " in text else text, "line_in_log": i+1}
-			if i+1 < lines.size() and "at:" in lines[i+1]: item.at = lines[i+1].strip_edges()
-			var found := location.search(text + " " + item.get("at", ""))
+			var item := {"severity": "warning" if warning else "error", "message": text.substr(heading.length()+1).strip_edges(), "line_in_log": i+1}
+			var found := location.search(text)
+			# For push_error / push_warning the native "at:" line is followed
+			# by the script backtrace. Use the first project frame only.
+			for j in range(i+1, mini(i+16, lines.size())):
+				var frame := lines[j].strip_edges()
+				if frame.begins_with("at:"):
+					item.at = frame
+				elif not frame.begins_with("GDScript backtrace") and not frame.begins_with("["):
+					break
+				if not found: found = location.search(frame)
+				if found: break
 			if found:
 				item.file = found.get_string(1)
 				item.source_line = found.get_string(2).to_int()

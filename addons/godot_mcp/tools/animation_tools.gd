@@ -205,7 +205,7 @@ EXAMPLES:
 						"description": "Property to tween"
 					},
 					"method": {"type": "string"},
-					"args": {"type": "array", "description": "Arguments bound to callback or method"},
+					"args": {"type": "array", "items": {}, "description": "Arguments bound to callback or method"},
 					"steps": {"type": "array", "minItems": 1, "items": {"type": "object"}, "description": "Each step has action property, method or callback and its arguments."},
 					"initial_value": {},
 					"delay": {"type": "number"},
@@ -1963,36 +1963,30 @@ func _add_blend_point(blend_space, is_2d: bool, args: Dictionary) -> Dictionary:
 	var anim_node = AnimationNodeAnimation.new()
 	anim_node.animation = animation
 
-	if is_2d:
-		var pos = Vector2.ZERO
-		if position is Dictionary:
-			pos = Vector2(position.get("x", 0), position.get("y", 0))
-		elif position is float or position is int:
-			pos = Vector2(position, 0)
+	var pos: Variant = Vector2.ZERO if is_2d else 0.0
+	if position is Dictionary:
+		pos = Vector2(position.get("x", 0), position.get("y", 0)) if is_2d else float(position.get("x", 0))
+	elif position is float or position is int:
+		pos = Vector2(position, 0) if is_2d else float(position)
 
-		var idx = blend_space.get_blend_point_count()
-		blend_space.add_blend_point(anim_node, pos)
-		if blend_space.get_blend_point_count() != idx + 1: return _error("Could not add blend point")
-		return _success({
-			"point_index": idx,
-			"animation": animation,
-			"position": {"x": pos.x, "y": pos.y}
-		}, "Blend point added")
+	var idx: int = blend_space.get_blend_point_count()
+	if blend_space.has_method("get_blend_point_name"):
+		# Godot 4.7 adds a name argument. Deletion can leave gaps in the names.
+		var names := {}
+		for i in idx:
+			names[str(blend_space.get_blend_point_name(i))] = true
+		var suffix := idx
+		while names.has("point_%d" % suffix):
+			suffix += 1
+		blend_space.add_blend_point(anim_node, pos, -1, "point_%d" % suffix)
 	else:
-		var pos = 0.0
-		if position is float or position is int:
-			pos = float(position)
-		elif position is Dictionary:
-			pos = float(position.get("x", 0))
-
-		var idx = blend_space.get_blend_point_count()
 		blend_space.add_blend_point(anim_node, pos)
-		if blend_space.get_blend_point_count() != idx + 1: return _error("Could not add blend point")
-		return _success({
-			"point_index": idx,
-			"animation": animation,
-			"position": pos
-		}, "Blend point added")
+	if blend_space.get_blend_point_count() != idx + 1: return _error("Could not add blend point")
+	return _success({
+		"point_index": idx,
+		"animation": animation,
+		"position": _serialize_value(pos)
+	}, "Blend point added")
 
 
 func _remove_blend_point(blend_space, index: int) -> Dictionary:

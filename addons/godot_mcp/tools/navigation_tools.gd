@@ -9,7 +9,7 @@ func get_tools() -> Array[Dictionary]:
 	return [_definition("manage", "Create, bake, query and configure navigation regions, agents and paths. Use dim=2d or 3d and node_path.",
 		["create_region", "create_agent", "set_rect_polygon", "configure", "bake", "get_map_info", "list_regions", "list_agents",
 		"get_path", "set_agent_target", "get_agent_info", "set_region_enabled", "set_agent_enabled"],
-		{"parent_path": "string", "node_path": "string", "name": "string", "dim": "string", "rect": "array", "props": "object",
+		{"parent_path": "string", "node_path": "string", "name": "string", "dim": "string", "rect": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, "props": "object",
 		"from": "object", "to": "object", "target": "object", "enabled": "boolean"})]
 
 

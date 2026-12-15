@@ -50,7 +50,8 @@ const GameTools = preload("res://addons/godot_mcp/tools/game_tools.gd")
 const RuntimeTools = preload("res://addons/godot_mcp/tools/runtime_tools.gd")
 const HelpTools = preload("res://addons/godot_mcp/tools/help_tools.gd")
 const SERVER_NAME := "godot-mcp-server"
-const MCP_VERSION := "2024-11-05"
+const MCP_VERSION := "2025-06-18"
+const PROTOCOL_VERSIONS := [MCP_VERSION, "2025-03-26", "2024-11-05"]
 const SCENE_MUTATIONS := {
 	"node_lifecycle": ["create", "delete", "duplicate", "instantiate", "replace"],
 	"node_transform": ["set_position", "set_rotation", "set_rotation_degrees", "set_scale", "set_transform", "move", "rotate", "look_at", "reset"],
@@ -77,7 +78,8 @@ const PROMPTS := {
 }
 const OUTPUT := {"type": "object", "required": ["success"], "properties": {
 	"success": {"type": "boolean"}, "data": {}, "message": {"type": "string"}, "error": {"type": "string"},
-	"hints": {"type": "array"}, "suggestions": {"type": "array"}, "context": {"type": "object"}}}
+	"hints": {"type": "array", "items": {"type": "string"}},
+	"suggestions": {"type": "array", "items": {"type": "string"}}, "context": {"type": "object"}}}
 
 signal server_started
 signal server_stopped
@@ -179,7 +181,8 @@ func get_tool_count() -> int:
 
 
 func set_disabled_tools(disabled: Array) -> void:
-	_disabled_tools.clear()
+	# Catalog reload passes the existing list back to this method.
+	_disabled_tools = []
 	for key in disabled:
 		if key is String and key in _catalog and key not in _disabled_tools: _disabled_tools.append(key)
 	_tools.help.catalog = get_enabled_tools()
@@ -272,7 +275,8 @@ func _handle_mcp_request(body: String, ctx):
 	var result := {}
 	match method:
 		"initialize":
-			result = {"protocolVersion": MCP_VERSION,
+			var requested = params.get("protocolVersion")
+			result = {"protocolVersion": requested if requested in PROTOCOL_VERSIONS else MCP_VERSION,
 				"capabilities": {"tools": {"listChanged": true}, "resources": {"listChanged": false}, "prompts": {"listChanged": false}, "logging": {}},
 				"serverInfo": {"name": SERVER_NAME, "version": _version}, "meta": Meta.build(get_active_port(), _version)}
 		"ping", "initialized", "notifications/initialized", "logging/setLevel":

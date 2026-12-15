@@ -138,6 +138,6 @@ Ich bin Aaron (李大仙). Schreib mir über WeChat oder per E-Mail, wie du KI i
 
 ## Entwicklung und Lizenz
 
-Godot 4.5.1 · macOS · [Testbericht für alle 559 Aktionen](tests/ACTION_REPORT.md) · [Testanleitung](tests/README.md)
+Godot 4.5.1 / 4.6.2 / 4.7.1 · macOS · [Testbericht für alle 559 Aktionen](tests/ACTION_REPORT.md) · [Testanleitung](tests/README.md)
 
 Gepflegt von vberAI und LiDaxian. Die [Lizenz für nicht kommerzielle Nutzung](LICENSE) setzt für eine kommerzielle Nutzung die vorherige schriftliche Zustimmung des Rechteinhabers voraus.

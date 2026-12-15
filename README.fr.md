@@ -138,6 +138,6 @@ Je m’appelle Aaron (李大仙). Contactez-moi sur WeChat ou par e-mail pour é
 
 ## Développement et licence
 
-Godot 4.5.1 · macOS · [Rapport sur les 559 actions](tests/ACTION_REPORT.md) · [Guide des tests](tests/README.md)
+Godot 4.5.1 / 4.6.2 / 4.7.1 · macOS · [Rapport sur les 559 actions](tests/ACTION_REPORT.md) · [Guide des tests](tests/README.md)
 
 Projet maintenu par vberAI et LiDaxian. La [licence non commerciale](LICENSE) exige l’accord écrit préalable du titulaire des droits pour tout usage commercial.

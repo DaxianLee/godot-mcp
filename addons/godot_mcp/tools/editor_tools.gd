@@ -201,6 +201,7 @@ EXAMPLES:
 					},
 					"args": {
 						"type": "array",
+						"items": {},
 						"description": "Method arguments"
 					},
 					"merge_mode": {
@@ -403,8 +404,7 @@ func _execute_status(args: Dictionary) -> Dictionary:
 
 
 func _get_editor_info() -> Dictionary:
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	var version_info = Engine.get_version_info()
@@ -414,7 +414,7 @@ func _get_editor_info() -> Dictionary:
 		"version_string": str(version_info.get("string", "")),
 		"is_debug": OS.is_debug_build(),
 		"os": str(OS.get_name()),
-		"editor_scale": float(ei.get_editor_scale())
+		"editor_scale": float(EditorInterface.get_editor_scale())
 	})
 
 
@@ -439,31 +439,28 @@ func _set_main_screen(screen: String) -> Dictionary:
 	if screen.is_empty():
 		return _error("Screen is required")
 
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	ei.set_main_screen_editor(screen)
+	EditorInterface.set_main_screen_editor(screen)
 
 	return _success({"screen": screen}, "Switched to %s editor" % screen)
 
 
 func _get_distraction_free() -> Dictionary:
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	return _success({
-		"enabled": ei.is_distraction_free_mode_enabled()
+		"enabled": EditorInterface.is_distraction_free_mode_enabled()
 	})
 
 
 func _set_distraction_free(enabled: bool) -> Dictionary:
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	ei.set_distraction_free_mode(enabled)
+	EditorInterface.set_distraction_free_mode(enabled)
 
 	return _success({"enabled": enabled}, "Distraction-free mode %s" % ("enabled" if enabled else "disabled"))
 
@@ -490,11 +487,10 @@ func _get_editor_setting(setting: String) -> Dictionary:
 	if setting.is_empty():
 		return _error("Setting path is required")
 
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	var editor_settings = ei.get_editor_settings()
+	var editor_settings = EditorInterface.get_editor_settings()
 	if not editor_settings:
 		return _error("Editor settings not available")
 
@@ -511,11 +507,10 @@ func _set_editor_setting(setting: String, value) -> Dictionary:
 	if setting.is_empty():
 		return _error("Setting path is required")
 
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	var editor_settings = ei.get_editor_settings()
+	var editor_settings = EditorInterface.get_editor_settings()
 	if not editor_settings:
 		return _error("Editor settings not available")
 
@@ -531,11 +526,10 @@ func _list_editor_category(category: String) -> Dictionary:
 	if category.is_empty():
 		return _error("Category is required")
 
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	var editor_settings = ei.get_editor_settings()
+	var editor_settings = EditorInterface.get_editor_settings()
 	if not editor_settings:
 		return _error("Editor settings not available")
 
@@ -558,11 +552,10 @@ func _reset_editor_setting(setting: String) -> Dictionary:
 	if setting.is_empty():
 		return _error("Setting path is required")
 
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	var editor_settings = ei.get_editor_settings()
+	var editor_settings = EditorInterface.get_editor_settings()
 	if not editor_settings:
 		return _error("Editor settings not available")
 
@@ -925,26 +918,25 @@ func _show_dialog(title: String, message: String, confirm: bool) -> Dictionary:
 
 func _execute_inspector(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	match action:
 		"edit_object":
-			return _edit_object(ei, args.get("path", ""))
+			return _edit_object(args.get("path", ""))
 		"get_edited":
-			return _get_edited_object(ei)
+			return _get_edited_object()
 		"refresh":
-			return _refresh_inspector(ei)
+			return _refresh_inspector()
 		"get_selected_property":
-			return _get_selected_property(ei)
+			return _get_selected_property()
 		"inspect_resource":
-			return _inspect_resource(ei, args.get("resource_path", ""))
+			return _inspect_resource(args.get("resource_path", ""))
 		_:
 			return _error("Unknown action: %s" % action)
 
 
-func _edit_object(ei: EditorInterface, path: String) -> Dictionary:
+func _edit_object(path: String) -> Dictionary:
 	if path.is_empty():
 		return _error("Path is required")
 
@@ -952,7 +944,7 @@ func _edit_object(ei: EditorInterface, path: String) -> Dictionary:
 	if not node:
 		return _error("Node not found: %s" % path)
 
-	ei.edit_node(node)
+	EditorInterface.edit_node(node)
 
 	return _success({
 		"path": path,
@@ -960,8 +952,8 @@ func _edit_object(ei: EditorInterface, path: String) -> Dictionary:
 	}, "Now editing: %s" % path)
 
 
-func _get_edited_object(ei: EditorInterface) -> Dictionary:
-	var inspector = ei.get_inspector()
+func _get_edited_object() -> Dictionary:
+	var inspector = EditorInterface.get_inspector()
 	if not inspector:
 		return _error("Inspector not available")
 
@@ -983,21 +975,21 @@ func _get_edited_object(ei: EditorInterface) -> Dictionary:
 	return _success(info)
 
 
-func _refresh_inspector(ei: EditorInterface) -> Dictionary:
-	var inspector = ei.get_inspector()
+func _refresh_inspector() -> Dictionary:
+	var inspector = EditorInterface.get_inspector()
 	if not inspector:
 		return _error("Inspector not available")
 
 	# Trigger refresh by re-editing the current object
 	var edited = inspector.get_edited_object()
 	if edited:
-		ei.inspect_object(edited)
+		EditorInterface.inspect_object(edited)
 
 	return _success(null, "Inspector refreshed")
 
 
-func _get_selected_property(ei: EditorInterface) -> Dictionary:
-	var inspector = ei.get_inspector()
+func _get_selected_property() -> Dictionary:
+	var inspector = EditorInterface.get_inspector()
 	if not inspector:
 		return _error("Inspector not available")
 
@@ -1008,7 +1000,7 @@ func _get_selected_property(ei: EditorInterface) -> Dictionary:
 	})
 
 
-func _inspect_resource(ei: EditorInterface, resource_path: String) -> Dictionary:
+func _inspect_resource(resource_path: String) -> Dictionary:
 	if resource_path.is_empty():
 		return _error("Resource path is required")
 
@@ -1022,7 +1014,7 @@ func _inspect_resource(ei: EditorInterface, resource_path: String) -> Dictionary
 	if not resource:
 		return _error("Failed to load resource: %s" % resource_path)
 
-	ei.edit_resource(resource)
+	EditorInterface.edit_resource(resource)
 
 	return _success({
 		"resource_path": resource_path,
@@ -1034,39 +1026,38 @@ func _inspect_resource(ei: EditorInterface, resource_path: String) -> Dictionary
 
 func _execute_filesystem(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	match action:
 		"select_file":
-			return _select_file(ei, args.get("path", ""))
+			return _select_file(args.get("path", ""))
 		"get_selected":
-			return _get_selected_files(ei)
+			return _get_selected_files()
 		"get_current_path":
-			return _get_current_filesystem_path(ei)
+			return _get_current_filesystem_path()
 		"scan":
-			return _scan_filesystem(ei)
+			return _scan_filesystem()
 		"reimport":
-			return _reimport_files(ei, args.get("paths", []))
+			return _reimport_files(args.get("paths", []))
 		_:
 			return _error("Unknown action: %s" % action)
 
 
-func _select_file(ei: EditorInterface, path: String) -> Dictionary:
+func _select_file(path: String) -> Dictionary:
 	if path.is_empty():
 		return _error("Path is required")
 
 	if not path.begins_with("res://"):
 		path = "res://" + path
 
-	ei.select_file(path)
+	EditorInterface.select_file(path)
 
 	return _success({"path": path}, "File selected in FileSystem dock")
 
 
-func _get_selected_files(ei: EditorInterface) -> Dictionary:
-	var paths = ei.get_selected_paths()
+func _get_selected_files() -> Dictionary:
+	var paths = EditorInterface.get_selected_paths()
 
 	return _success({
 		"count": paths.size(),
@@ -1074,9 +1065,9 @@ func _get_selected_files(ei: EditorInterface) -> Dictionary:
 	})
 
 
-func _get_current_filesystem_path(ei: EditorInterface) -> Dictionary:
-	var current_path = ei.get_current_path()
-	var current_dir = ei.get_current_directory()
+func _get_current_filesystem_path() -> Dictionary:
+	var current_path = EditorInterface.get_current_path()
+	var current_dir = EditorInterface.get_current_directory()
 
 	return _success({
 		"current_path": str(current_path),
@@ -1084,8 +1075,8 @@ func _get_current_filesystem_path(ei: EditorInterface) -> Dictionary:
 	})
 
 
-func _scan_filesystem(ei: EditorInterface) -> Dictionary:
-	var fs = ei.get_resource_filesystem()
+func _scan_filesystem() -> Dictionary:
+	var fs = EditorInterface.get_resource_filesystem()
 	if not fs:
 		return _error("Filesystem not available")
 
@@ -1094,11 +1085,11 @@ func _scan_filesystem(ei: EditorInterface) -> Dictionary:
 	return _success(null, "Filesystem scan triggered")
 
 
-func _reimport_files(ei: EditorInterface, paths: Array) -> Dictionary:
+func _reimport_files(paths: Array) -> Dictionary:
 	if paths.is_empty():
 		return _error("Paths are required")
 
-	var fs = ei.get_resource_filesystem()
+	var fs = EditorInterface.get_resource_filesystem()
 	if not fs:
 		return _error("Filesystem not available")
 
@@ -1121,19 +1112,18 @@ func _reimport_files(ei: EditorInterface, paths: Array) -> Dictionary:
 
 func _execute_plugin(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
 	match action:
 		"list":
 			return _list_plugins()
 		"is_enabled":
-			return _is_plugin_enabled(ei, args.get("plugin", ""))
+			return _is_plugin_enabled(args.get("plugin", ""))
 		"enable":
-			return _enable_plugin(ei, args.get("plugin", ""))
+			return _enable_plugin(args.get("plugin", ""))
 		"disable":
-			return _disable_plugin(ei, args.get("plugin", ""))
+			return _disable_plugin(args.get("plugin", ""))
 		_:
 			return _error("Unknown action: %s" % action)
 
@@ -1169,11 +1159,11 @@ func _list_plugins() -> Dictionary:
 	})
 
 
-func _is_plugin_enabled(ei: EditorInterface, plugin_name: String) -> Dictionary:
+func _is_plugin_enabled(plugin_name: String) -> Dictionary:
 	if plugin_name.is_empty():
 		return _error("Plugin name is required")
 
-	var enabled = ei.is_plugin_enabled(plugin_name)
+	var enabled = EditorInterface.is_plugin_enabled(plugin_name)
 
 	return _success({
 		"plugin": plugin_name,
@@ -1181,7 +1171,7 @@ func _is_plugin_enabled(ei: EditorInterface, plugin_name: String) -> Dictionary:
 	})
 
 
-func _enable_plugin(ei: EditorInterface, plugin_name: String) -> Dictionary:
+func _enable_plugin(plugin_name: String) -> Dictionary:
 	if plugin_name.is_empty():
 		return _error("Plugin name is required")
 
@@ -1190,7 +1180,7 @@ func _enable_plugin(ei: EditorInterface, plugin_name: String) -> Dictionary:
 	if not FileAccess.file_exists(plugin_cfg):
 		return _error("Plugin not found: %s" % plugin_name)
 
-	ei.set_plugin_enabled(plugin_name, true)
+	EditorInterface.set_plugin_enabled(plugin_name, true)
 
 	return _success({
 		"plugin": plugin_name,
@@ -1198,11 +1188,11 @@ func _enable_plugin(ei: EditorInterface, plugin_name: String) -> Dictionary:
 	}, "Plugin enabled")
 
 
-func _disable_plugin(ei: EditorInterface, plugin_name: String) -> Dictionary:
+func _disable_plugin(plugin_name: String) -> Dictionary:
 	if plugin_name.is_empty():
 		return _error("Plugin name is required")
 
-	ei.set_plugin_enabled(plugin_name, false)
+	EditorInterface.set_plugin_enabled(plugin_name, false)
 
 	return _success({
 		"plugin": plugin_name,
@@ -1222,8 +1212,7 @@ func _execute_screenshot(args: Dictionary) -> Dictionary:
 
 func _capture_screenshot(args: Dictionary) -> Dictionary:
 	if DisplayServer.get_name() == "headless": return _error("A graphical editor is required")
-	var ei = _get_editor_interface()
-	if not ei:
+	if not Engine.is_editor_hint():
 		return _error("EditorInterface unavailable")
 
 	# Resolve which view to capture
@@ -1231,27 +1220,27 @@ func _capture_screenshot(args: Dictionary) -> Dictionary:
 	var viewport: Viewport = null
 	match view:
 		"2d":
-			viewport = ei.get_editor_viewport_2d()
+			viewport = EditorInterface.get_editor_viewport_2d()
 		"3d":
 			var idx = clampi(int(args.get("viewport_index", 0)), 0, 3)
-			viewport = ei.get_editor_viewport_3d(idx)
+			viewport = EditorInterface.get_editor_viewport_3d(idx)
 		"window":
-			viewport = ei.get_base_control().get_viewport()
+			viewport = EditorInterface.get_base_control().get_viewport()
 		"auto":
 			# Pick whichever main-screen viewport is actually on screen so we
 			# don't grab a stale frame when the user is parked on the Script /
 			# AssetLib tab. The 2D and 3D tabs are mutually exclusive, so at
 			# most one is visible. Fall back to the edited-scene type (the
 			# off-screen viewport is force-rendered below), then to the window.
-			var vp2d := ei.get_editor_viewport_2d()
-			var vp3d := ei.get_editor_viewport_3d(0)
+			var vp2d := EditorInterface.get_editor_viewport_2d()
+			var vp3d := EditorInterface.get_editor_viewport_3d(0)
 			if _editor_viewport_visible(vp3d):
 				viewport = vp3d
 				view = "3d"
 			elif _editor_viewport_visible(vp2d):
 				viewport = vp2d
 				view = "2d"
-			elif ei.get_edited_scene_root() is Node3D:
+			elif EditorInterface.get_edited_scene_root() is Node3D:
 				viewport = vp3d
 				view = "3d"
 			else:
