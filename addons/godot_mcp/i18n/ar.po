@@ -302,3 +302,36 @@ msgstr "تشغيل"
 
 msgid "short_stop"
 msgstr "إيقاف"
+
+msgid "update_auto"
+msgstr "التحقق من التحديثات عند فتح اللوحة"
+
+msgid "update_failed"
+msgstr "تعذّر التحقق من التحديثات. حاول لاحقًا."
+
+msgid "update_download"
+msgstr "فتح صفحة التنزيل"
+
+msgid "update_close"
+msgstr "إغلاق"
+
+msgid "check_for_updates"
+msgstr "التحقق من التحديثات"
+
+msgid "update_checking"
+msgstr "جارٍ التحقق..."
+
+msgid "update_available_title"
+msgstr "تحديث متاح"
+
+msgid "update_changelog"
+msgstr "سجل التغييرات"
+
+msgid "update_changelog_empty"
+msgstr "لم يتم توفير ملاحظات إصدار لهذه النسخة."
+
+msgid "update_skip_version"
+msgstr "تخطي v{0}"
+
+msgid "update_no_update"
+msgstr "أنت تستخدم أحدث إصدار"

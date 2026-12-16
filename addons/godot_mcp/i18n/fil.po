@@ -302,3 +302,36 @@ msgstr "Simulan"
 
 msgid "short_stop"
 msgstr "Ihinto"
+
+msgid "update_auto"
+msgstr "Tingnan ang mga update pagbukas ng panel"
+
+msgid "update_failed"
+msgstr "Hindi masuri ang mga update. Subukan muli mamaya."
+
+msgid "update_download"
+msgstr "Buksan ang pahina ng pag-download"
+
+msgid "update_close"
+msgstr "Isara"
+
+msgid "check_for_updates"
+msgstr "Tingnan ang Mga Update"
+
+msgid "update_checking"
+msgstr "Sinusuri..."
+
+msgid "update_available_title"
+msgstr "May Available na Update"
+
+msgid "update_changelog"
+msgstr "Changelog"
+
+msgid "update_changelog_empty"
+msgstr "Walang ibinigay na release notes para sa bersyong ito."
+
+msgid "update_skip_version"
+msgstr "Laktawan ang v{0}"
+
+msgid "update_no_update"
+msgstr "Ginagamit mo na ang pinakabagong bersyon"

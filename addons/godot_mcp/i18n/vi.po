@@ -302,3 +302,36 @@ msgstr "Bắt đầu"
 
 msgid "short_stop"
 msgstr "Dừng"
+
+msgid "update_auto"
+msgstr "Kiểm tra cập nhật khi mở bảng điều khiển"
+
+msgid "update_failed"
+msgstr "Không thể kiểm tra cập nhật. Vui lòng thử lại sau."
+
+msgid "update_download"
+msgstr "Mở trang tải xuống"
+
+msgid "update_close"
+msgstr "Đóng"
+
+msgid "check_for_updates"
+msgstr "Kiểm tra cập nhật"
+
+msgid "update_checking"
+msgstr "Đang kiểm tra..."
+
+msgid "update_available_title"
+msgstr "Có bản cập nhật"
+
+msgid "update_changelog"
+msgstr "Nhật ký thay đổi"
+
+msgid "update_changelog_empty"
+msgstr "Không có ghi chú phát hành cho phiên bản này."
+
+msgid "update_skip_version"
+msgstr "Bỏ qua v{0}"
+
+msgid "update_no_update"
+msgstr "Bạn đang sử dụng phiên bản mới nhất"

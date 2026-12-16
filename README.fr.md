@@ -46,6 +46,8 @@ Envie de changer le décor sans déplacer les boutons ? Importez un PSD ou une m
 
 L’adresse par défaut est `http://127.0.0.1:2000/mcp`. Si le port est occupé, l’extension essaie les dix suivants. Copiez l’adresse affichée dans le panneau.
 
+Par défaut, à l’ouverture du panneau, le plugin vérifie les mises à jour sur vberAI et demande les notes de version dans la langue du panneau. Il ne transmet ni compte, ni identifiant d’appareil, ni contenu du projet. L’onglet Serveur permet de désactiver la vérification automatique ou de la lancer manuellement. La page de téléchargement s’ouvre uniquement sur clic. MCP fonctionne hors ligne.
+
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">
 </p>

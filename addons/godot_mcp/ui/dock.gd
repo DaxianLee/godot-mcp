@@ -38,6 +38,9 @@ var _manual := false
 var _stage: PanelContainer
 var _dot: Control
 var _step_buttons: Array[Button] = []
+var _version_button: Button
+var _check_button: Button
+var _release: Window
 
 
 func setup(controller) -> void:
@@ -46,7 +49,7 @@ func setup(controller) -> void:
 	auto_translate_mode = Control.AUTO_TRANSLATE_MODE_DISABLED
 	custom_minimum_size = Vector2(v.px(300), v.px(246))
 	add_theme_stylebox_override("panel", v.box(V.BG, 5))
-	resized.connect(_check_width)
+	resized.connect(_check_width, CONNECT_DEFERRED)
 	rebuild()
 
 
@@ -125,8 +128,10 @@ func _line(parent: Node) -> void:
 
 
 func _check_width() -> void:
-	var wide := size.x >= v.px(690)
-	var compact := size.x < v.px(548)
+	# A dock can lose a scrollbar's width when the layout changes. Keep that
+	# small adjustment from bouncing back and forth between two layouts.
+	var wide := size.x >= v.px(674 if _wide else 690)
+	var compact := size.x < v.px(548 if _compact else 532)
 	if _wide == wide and _compact == compact: return
 	_wide = wide
 	_compact = compact
@@ -157,9 +162,12 @@ func rebuild() -> void:
 	_pages.clear()
 	_step_buttons.clear()
 	_badge = null
+	_version_button = null
 	_page = ""
 	layout_direction = Control.LAYOUT_DIRECTION_RTL if plugin._is_rtl() else Control.LAYOUT_DIRECTION_LTR
 	var body := _stack(self, 0)
+	# Measure the finished layout, after translated labels can wrap or clip.
+	body.hide()
 	_header(body)
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -172,6 +180,7 @@ func rebuild() -> void:
 		page.visible = false
 		_pages[key] = page
 	_server_page(_pages.server)
+	set_checking(plugin._update_request != null)
 	_port.value = port
 	_tools_page(_pages.tools)
 	_search.text = query
@@ -181,6 +190,7 @@ func rebuild() -> void:
 	_footer(body)
 	show_page(plugin._tab)
 	refresh()
+	body.show()
 
 
 func _header(body: VBoxContainer) -> void:
@@ -211,10 +221,13 @@ func _header(body: VBoxContainer) -> void:
 		_label(head, "Godot MCP", 17 if _wide else 14, V.INK, true)
 	_studio_link(brand, "StudioBrand", _t("open_studio"))
 	if _wide:
-		var version := _panel(head, v.box(V.BG, 5, 6, 3, V.LINE))
-		version.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		version.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		v.mono(_label(version, "v" + plugin._read_plugin_version(), 11, V.SUB))
+		_version_button = _button(head, "v" + plugin._read_plugin_version(), plugin._check_updates)
+		_version_button.name = "PluginVersion"
+		_version_button.tooltip_text = _t("check_for_updates")
+		v.mono(_version_button)
+		v.font(_version_button, 11, V.SUB)
+		_version_button.add_theme_stylebox_override("normal", v.box(V.BG, 5, 6, 3, V.LINE))
+		_version_button.add_theme_stylebox_override("hover", v.box(V.TINT, 5, 6, 3, V.ACCENT))
 	_flex(_label(head, ""))
 	var lang := MenuButton.new()
 	lang.name = "LangOption"
@@ -380,9 +393,12 @@ func _server_page(page: VBoxContainer) -> void:
 		btn.add_theme_stylebox_override("disabled", v.box(V.PANEL, 6, 5, 3))
 		v.font(btn, 15, V.SUB)
 		_step_buttons.append(btn)
-	_switch(section, "power", "chk_autostart", "startup_help", plugin.settings.auto_start, plugin._on_auto_start_toggled)
+	_switch(section, "power", "chk_autostart", _t("startup_help"), plugin.settings.auto_start, plugin._on_auto_start_toggled)
 	_line(section)
-	_switch(section, "log", "debug_log", "debug_help", plugin.settings.debug_mode, plugin._on_debug_toggled)
+	_switch(section, "log", "debug_log", _t("debug_help"), plugin.settings.debug_mode, plugin._on_debug_toggled)
+	_line(section)
+	_switch(section, "refresh", "update_auto", "vberAI · Godot MCP v" + plugin._read_plugin_version(),
+		plugin.auto_check_updates, plugin._on_auto_check_toggled)
 	_studio_example(section)
 
 
@@ -451,9 +467,17 @@ func _switch(parent: Node, icon: String, key: String, hint: String, state: bool,
 	var copy := _stack(row, 3)
 	copy.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_wrapped(copy, _t(key), 13, V.INK, true)
-	_wrapped(copy, _t(hint), 11)
+	_wrapped(copy, hint, 11)
+	if key == "update_auto":
+		_check_button = _button(copy if _compact else row, _t("check_for_updates"), plugin._check_updates)
+		_check_button.name = "CheckUpdateButton"
+		_check_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		if _compact:
+			_check_button.clip_text = true
+			_check_button.custom_minimum_size.x = v.px(164)
+			v.font(_check_button, 11, V.INK)
 	var toggle := Button.new()
-	toggle.name = "AutoStartCheck" if icon == "power" else "DebugCheck"
+	toggle.name = {"power": "AutoStartCheck", "log": "DebugCheck", "refresh": "AutoUpdateCheck"}[icon]
 	toggle.toggle_mode = true
 	toggle.button_pressed = state
 	toggle.tooltip_text = _t(key)
@@ -469,6 +493,100 @@ func _switch(parent: Node, icon: String, key: String, hint: String, state: bool,
 		toggle.icon = v.switch_texture(on)
 		fn.call(on))
 	row.add_child(toggle)
+
+
+func set_checking(busy: bool) -> void:
+	if is_instance_valid(_version_button): _version_button.disabled = busy
+	_check_button.disabled = busy
+	_check_button.text = _t("update_checking" if busy else "check_for_updates")
+	_check_button.tooltip_text = _check_button.text
+
+
+func update_visible() -> bool:
+	return is_instance_valid(_release) and _release.visible
+
+
+func _close_update() -> void:
+	if not update_visible(): return
+	_release.hide()
+	_release.queue_free()
+	_release = null
+
+
+func show_update(result: Dictionary) -> void:
+	if not update_visible():
+		_release = Window.new()
+		_release.name = "ReleaseDialog"
+		_release.title = "vberAI · Godot MCP"
+		_release.visible = false
+		_release.transient = true
+		_release.exclusive = true
+		_release.borderless = true
+		_release.unresizable = true
+		_release.transparent_bg = true
+		_release.wrap_controls = true
+		_release.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		_release.close_requested.connect(_close_update)
+		_release.window_input.connect(func(event: InputEvent):
+			if event.is_action_pressed("ui_cancel"): _close_update())
+		plugin.add_child(_release)
+	else:
+		_clear(_release)
+	var panel := _panel(_release, v.box(V.PANEL, 18, 24, 24, V.EDGE))
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var content := _stack(panel, 18)
+	content.layout_direction = layout_direction
+	var brand := _row(content, 9)
+	brand.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	var mark := TextureRect.new()
+	mark.texture = v.asset("vberai.png")
+	mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	mark.custom_minimum_size = Vector2.ONE * v.px(24)
+	_panel(brand, v.box(Color.BLACK, 6)).add_child(mark)
+	mark.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	v.mono(_label(brand, "vberAI · Godot MCP v" + plugin._read_plugin_version(), 12, V.SUB))
+	var available: bool = result.status == "available"
+	var title := _row(content, 8)
+	var key: String = {"available": "update_available_title", "checking": "update_checking",
+		"current": "update_no_update", "error": "update_failed"}[result.status]
+	_wrapped(title, _t(key), 20, V.INK, true).name = "UpdateTitle"
+	if available: _label(title, "v" + result.version, 18, V.ACCENT, true)
+	if result.has("notes"):
+		var box := _stack(_panel(content, v.box(V.FIELD, 10, 16, 14, V.LINE)), 8)
+		_label(box, _t("update_changelog") + "  v" + result.version, 13, V.INK, true)
+		var notes := RichTextLabel.new()
+		notes.name = "ReleaseNotes"
+		notes.bbcode_enabled = false
+		notes.selection_enabled = true
+		notes.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+		notes.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		notes.text = result.notes if not result.notes.is_empty() else _t("update_changelog_empty")
+		notes.add_theme_font_size_override("normal_font_size", v.px(13))
+		notes.add_theme_color_override("default_color", Color("c4cfd0"))
+		notes.add_theme_constant_override("line_separation", v.px(6))
+		notes.custom_minimum_size.y = v.px(150)
+		box.add_child(notes)
+	var actions := HFlowContainer.new()
+	actions.alignment = FlowContainer.ALIGNMENT_END
+	actions.add_theme_constant_override("h_separation", v.px(8))
+	actions.add_theme_constant_override("v_separation", v.px(6))
+	content.add_child(actions)
+	if available:
+		var skip := _button(actions, _t("update_skip_version").format([result.version]), func():
+			_close_update()
+			plugin._skip_update(result.version), false, true)
+		skip.name = "SkipUpdate"
+		skip.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_BEGIN
+	var close := _button(actions, _t("update_close"), _close_update)
+	close.name = "CloseUpdate"
+	if available:
+		var download := _button(actions, _t("update_download"), plugin._open_link.bind(result.download), true)
+		download.name = "DownloadUpdate"
+		download.icon = v.icon("external", 14, V.BG)
+		download.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		download.tooltip_text = result.download
+	_release.popup_centered(Vector2i(mini(v.px(500), int(get_viewport_rect().size.x * 0.92)), 1))
+	close.grab_focus()
 
 
 func _toggle_service() -> void:

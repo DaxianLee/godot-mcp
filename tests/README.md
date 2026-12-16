@@ -16,6 +16,16 @@ python3 tests/integration/test_brand.py
 
 Checks the 11 localized READMEs, images, configuration examples, 20 panel locales and public destinations offline. No editor or browser is required.
 
+## 更新检查 / Update checks
+
+```sh
+python3 tests/integration/test_updates.py --godot godot
+```
+
+使用 Python 3.10+ 和 Godot 图形编辑器。脚本创建临时项目，将该副本的更新接口指向本机模拟服务，并拦截打开浏览器的操作。测试覆盖自动和手动检查、更新日志与语言回退、跳过版本、关闭自动检查、下载地址校验、超时与取消。不会访问线上更新服务或安装插件。
+
+Use Python 3.10+ and a graphical Godot editor. The runner points a disposable copy at a loopback feed and intercepts browser launches. It tests automatic and manual checks, localized notes and fallback, skipped releases, saved preferences, download links, timeouts and cancellation. It does not contact the live update service or install updates.
+
 ## 全量动作测试 / Full action matrix
 
 [逐项报告](ACTION_REPORT.md) · [559 项结果 / Results](action_results.csv) · [用例 / Cases](actions/cases.py)

@@ -302,3 +302,36 @@ msgstr "शुरू करें"
 
 msgid "short_stop"
 msgstr "रोकें"
+
+msgid "update_auto"
+msgstr "पैनल खोलने पर अपडेट जाँचें"
+
+msgid "update_failed"
+msgstr "अपडेट की जाँच नहीं हो सकी। बाद में फिर कोशिश करें।"
+
+msgid "update_download"
+msgstr "डाउनलोड पेज खोलें"
+
+msgid "update_close"
+msgstr "बंद करें"
+
+msgid "check_for_updates"
+msgstr "अपडेट जाँचें"
+
+msgid "update_checking"
+msgstr "जाँच हो रही है..."
+
+msgid "update_available_title"
+msgstr "अपडेट उपलब्ध"
+
+msgid "update_changelog"
+msgstr "परिवर्तन सूची"
+
+msgid "update_changelog_empty"
+msgstr "इस संस्करण के लिए कोई रिलीज़ नोट नहीं दिया गया है।"
+
+msgid "update_skip_version"
+msgstr "v{0} छोड़ें"
+
+msgid "update_no_update"
+msgstr "आप नवीनतम संस्करण का उपयोग कर रहे हैं"

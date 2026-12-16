@@ -46,6 +46,8 @@
 
 La dirección predeterminada es `http://127.0.0.1:2000/mcp`. Si el puerto está ocupado, se prueban los diez siguientes. Copia la dirección que aparece en el panel.
 
+Al abrir el panel, la extensión consulta por defecto si hay una nueva versión en vberAI y solicita sus notas en el idioma del panel. No envía datos de cuenta, identificadores de dispositivo ni contenido del proyecto. En Servidor puedes desactivar la consulta automática o buscar actualizaciones manualmente. La página de descarga solo se abre al hacer clic. MCP funciona sin conexión.
+
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">
 </p>

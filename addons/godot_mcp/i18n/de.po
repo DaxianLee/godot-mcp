@@ -509,3 +509,36 @@ msgstr "Starten"
 
 msgid "short_stop"
 msgstr "Stoppen"
+
+msgid "update_auto"
+msgstr "Beim Öffnen nach Updates suchen"
+
+msgid "update_failed"
+msgstr "Updates konnten nicht abgerufen werden. Bitte später erneut versuchen."
+
+msgid "update_download"
+msgstr "Zur Downloadseite"
+
+msgid "update_close"
+msgstr "Schließen"
+
+msgid "check_for_updates"
+msgstr "Nach Updates suchen"
+
+msgid "update_checking"
+msgstr "Prüfe..."
+
+msgid "update_available_title"
+msgstr "Update verfügbar"
+
+msgid "update_changelog"
+msgstr "Änderungsprotokoll"
+
+msgid "update_changelog_empty"
+msgstr "Für diese Version wurden keine Versionshinweise bereitgestellt."
+
+msgid "update_skip_version"
+msgstr "v{0} überspringen"
+
+msgid "update_no_update"
+msgstr "Sie verwenden die neueste Version"

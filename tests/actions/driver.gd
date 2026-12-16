@@ -27,6 +27,13 @@ func _enter_tree() -> void:
 		var config := FileAccess.open("user://godot_mcp_settings.json", FileAccess.WRITE)
 		config.store_string(JSON.stringify({"auto_start":true,"port":port,"lang":"en"}))
 		config.close()
+		var directory := EditorInterface.get_editor_paths().get_config_dir()
+		if not directory.begins_with(OS.get_environment("MCP_TEST_HOME")):
+			push_error("The editor configuration must be isolated")
+			return
+		var preferences := ConfigFile.new()
+		preferences.set_value("updates", "automatic", false)
+		preferences.save(directory.path_join("godot_mcp_updates.cfg"))
 	_begin.call_deferred()
 
 func _begin() -> void:

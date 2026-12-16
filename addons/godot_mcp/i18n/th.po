@@ -302,3 +302,36 @@ msgstr "เริ่ม"
 
 msgid "short_stop"
 msgstr "หยุด"
+
+msgid "update_auto"
+msgstr "ตรวจหาการอัปเดตเมื่อเปิดแผง"
+
+msgid "update_failed"
+msgstr "ตรวจหาการอัปเดตไม่สำเร็จ โปรดลองอีกครั้งภายหลัง"
+
+msgid "update_download"
+msgstr "เปิดหน้าดาวน์โหลด"
+
+msgid "update_close"
+msgstr "ปิด"
+
+msgid "check_for_updates"
+msgstr "ตรวจหาอัปเดต"
+
+msgid "update_checking"
+msgstr "กำลังตรวจสอบ..."
+
+msgid "update_available_title"
+msgstr "มีอัปเดตใหม่"
+
+msgid "update_changelog"
+msgstr "บันทึกการเปลี่ยนแปลง"
+
+msgid "update_changelog_empty"
+msgstr "ไม่มีบันทึกการเปลี่ยนแปลงสำหรับเวอร์ชันนี้"
+
+msgid "update_skip_version"
+msgstr "ข้าม v{0}"
+
+msgid "update_no_update"
+msgstr "คุณกำลังใช้เวอร์ชันล่าสุดอยู่แล้ว"

@@ -46,6 +46,8 @@ Muốn đổi chủ đề mà vẫn giữ vị trí các nút? Nhập PSD hoặc
 
 Địa chỉ mặc định là `http://127.0.0.1:2000/mcp`. Nếu cổng đang bận, tiện ích sẽ lần lượt thử mười cổng tiếp theo. Hãy sao chép địa chỉ thực tế trên bảng điều khiển.
 
+Theo mặc định, khi mở bảng điều khiển, tiện ích sẽ kiểm tra phiên bản trên vberAI và yêu cầu nhật ký thay đổi theo ngôn ngữ giao diện nếu có bản mới. Tiện ích không gửi tài khoản, mã thiết bị hay nội dung dự án. Trong thẻ máy chủ, bạn có thể tắt kiểm tra tự động hoặc kiểm tra thủ công. Trang tải xuống chỉ mở khi bạn nhấp vào. MCP vẫn hoạt động ngoại tuyến.
+
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">
 </p>

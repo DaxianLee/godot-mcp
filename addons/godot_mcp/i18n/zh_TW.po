@@ -509,3 +509,36 @@ msgstr "啟動"
 
 msgid "short_stop"
 msgstr "停止"
+
+msgid "update_auto"
+msgstr "開啟面板時自動檢查更新"
+
+msgid "update_failed"
+msgstr "暫時無法檢查更新，請稍後再試"
+
+msgid "update_download"
+msgstr "前往下載頁"
+
+msgid "update_close"
+msgstr "關閉"
+
+msgid "check_for_updates"
+msgstr "檢查更新"
+
+msgid "update_checking"
+msgstr "檢查中..."
+
+msgid "update_available_title"
+msgstr "發現新版本"
+
+msgid "update_changelog"
+msgstr "更新日誌"
+
+msgid "update_changelog_empty"
+msgstr "該版本尚未填寫更新內容。"
+
+msgid "update_skip_version"
+msgstr "略過 v{0}"
+
+msgid "update_no_update"
+msgstr "目前沒有可用的更新"

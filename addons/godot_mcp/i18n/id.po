@@ -302,3 +302,36 @@ msgstr "Mulai"
 
 msgid "short_stop"
 msgstr "Hentikan"
+
+msgid "update_auto"
+msgstr "Periksa pembaruan saat panel dibuka"
+
+msgid "update_failed"
+msgstr "Gagal memeriksa pembaruan. Coba lagi nanti."
+
+msgid "update_download"
+msgstr "Buka halaman unduhan"
+
+msgid "update_close"
+msgstr "Tutup"
+
+msgid "check_for_updates"
+msgstr "Periksa Pembaruan"
+
+msgid "update_checking"
+msgstr "Memeriksa..."
+
+msgid "update_available_title"
+msgstr "Pembaruan Tersedia"
+
+msgid "update_changelog"
+msgstr "Catatan Perubahan"
+
+msgid "update_changelog_empty"
+msgstr "Tidak ada catatan rilis untuk versi ini."
+
+msgid "update_skip_version"
+msgstr "Lewati v{0}"
+
+msgid "update_no_update"
+msgstr "Anda sudah menggunakan versi terbaru"

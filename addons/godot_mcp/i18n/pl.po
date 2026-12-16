@@ -302,3 +302,36 @@ msgstr "Uruchom"
 
 msgid "short_stop"
 msgstr "Zatrzymaj"
+
+msgid "update_auto"
+msgstr "Sprawdzaj aktualizacje przy otwarciu panelu"
+
+msgid "update_failed"
+msgstr "Nie udało się sprawdzić aktualizacji. Spróbuj ponownie później."
+
+msgid "update_download"
+msgstr "Strona pobierania"
+
+msgid "update_close"
+msgstr "Zamknij"
+
+msgid "check_for_updates"
+msgstr "Sprawdź aktualizacje"
+
+msgid "update_checking"
+msgstr "Sprawdzanie..."
+
+msgid "update_available_title"
+msgstr "Dostępna aktualizacja"
+
+msgid "update_changelog"
+msgstr "Lista zmian"
+
+msgid "update_changelog_empty"
+msgstr "Dla tej wersji nie podano informacji o zmianach."
+
+msgid "update_skip_version"
+msgstr "Pomiń v{0}"
+
+msgid "update_no_update"
+msgstr "Używasz najnowszej wersji"

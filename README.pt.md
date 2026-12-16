@@ -46,6 +46,8 @@ Quer mudar o tema sem reposicionar os botões? Importe um PSD ou um layout do Fi
 
 O endereço padrão é `http://127.0.0.1:2000/mcp`. Se a porta estiver ocupada, o plugin tentará as dez seguintes. Copie o endereço exibido no painel.
 
+Por padrão, ao abrir o painel, a extensão consulta a vberAI e solicita as notas de uma nova versão no idioma do painel. A extensão não envia informações de conta, ID do dispositivo nem conteúdo do projeto. Na aba Servidor, você pode desativar a verificação automática ou verificar manualmente. A página de download só abre com um clique. O MCP funciona offline.
+
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">
 </p>

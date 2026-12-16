@@ -46,6 +46,8 @@ Ein neues Thema mit derselben Anordnung der Schaltflächen? Importiere eine PSD-
 
 Die Standardadresse ist `http://127.0.0.1:2000/mcp`. Ist der Port belegt, prüft das Plugin die nächsten zehn Ports. Kopiere die tatsächlich angezeigte Adresse aus dem Dock.
 
+Beim Öffnen prüft das Panel standardmäßig bei vberAI, ob ein Update vorliegt, und lädt gegebenenfalls die Versionshinweise in der gewählten Sprache. Konto, Gerätekennung und Projektdaten bleiben lokal. Im Server-Tab kannst du die automatische Prüfung ausschalten oder manuell nach Updates suchen. Die Downloadseite öffnet sich nur per Klick. MCP funktioniert offline.
+
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">
 </p>

@@ -509,3 +509,36 @@ msgstr "Démarrer"
 
 msgid "short_stop"
 msgstr "Arrêter"
+
+msgid "update_auto"
+msgstr "Rechercher les mises à jour à l’ouverture du panneau"
+
+msgid "update_failed"
+msgstr "Vérification impossible. Réessayez plus tard."
+
+msgid "update_download"
+msgstr "Page de téléchargement"
+
+msgid "update_close"
+msgstr "Fermer"
+
+msgid "check_for_updates"
+msgstr "Vérifier les mises à jour"
+
+msgid "update_checking"
+msgstr "Vérification..."
+
+msgid "update_available_title"
+msgstr "Mise à jour disponible"
+
+msgid "update_changelog"
+msgstr "Journal des modifications"
+
+msgid "update_changelog_empty"
+msgstr "Aucune note de version n'a été fournie pour cette version."
+
+msgid "update_skip_version"
+msgstr "Ignorer v{0}"
+
+msgid "update_no_update"
+msgstr "Vous utilisez la dernière version"

@@ -15,6 +15,7 @@ const FIELD := Color("0b0f12")
 const EDGE := Color("384044")
 const AMBER := Color("f4cf72")
 const ICONS := {
+	"refresh": '<path d="M20 10a8 8 0 0 0-13.7-3.7L4 9m0-5v5h5M4 14a8 8 0 0 0 13.7 3.7L20 15m0 5v-5h-5"/>',
 	"server": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h1M7 16.5h1"/>',
 	"tools": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
 	"contact": '<path d="M21 11c0 5-4 8-9 8-1.4 0-2.8-.2-4-.7L3 21l1.4-5A8 8 0 0 1 3 11c0-4.8 4-8 9-8s9 3.2 9 8Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/>',

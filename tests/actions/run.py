@@ -241,6 +241,7 @@ def run():
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     env = dict(os.environ, HOME=str(home), MCP_TEST_HOME=str(home), MCP_TEST_PORT=str(port),
+               APPDATA=str(home / "appdata"), LOCALAPPDATA=str(home / "local"),
                XDG_DATA_HOME=str(home / "data"), XDG_CONFIG_HOME=str(home / "config"),
                XDG_CACHE_HOME=str(home / "cache"))
     with (out / "editor.log").open("w") as log:

@@ -509,3 +509,36 @@ msgstr "起動"
 
 msgid "short_stop"
 msgstr "停止"
+
+msgid "update_auto"
+msgstr "パネルを開くときに更新を確認"
+
+msgid "update_failed"
+msgstr "更新を確認できませんでした。後でもう一度お試しください。"
+
+msgid "update_download"
+msgstr "ダウンロードページを開く"
+
+msgid "update_close"
+msgstr "閉じる"
+
+msgid "check_for_updates"
+msgstr "アップデートを確認"
+
+msgid "update_checking"
+msgstr "確認中..."
+
+msgid "update_available_title"
+msgstr "アップデートがあります"
+
+msgid "update_changelog"
+msgstr "変更履歴"
+
+msgid "update_changelog_empty"
+msgstr "このバージョンのリリースノートはありません。"
+
+msgid "update_skip_version"
+msgstr "v{0} をスキップ"
+
+msgid "update_no_update"
+msgstr "最新バージョンです"

@@ -509,3 +509,36 @@ msgstr "Запустить"
 
 msgid "short_stop"
 msgstr "Остановить"
+
+msgid "update_auto"
+msgstr "Искать обновления при открытии панели"
+
+msgid "update_failed"
+msgstr "Не удалось проверить обновления. Повторите попытку позже."
+
+msgid "update_download"
+msgstr "Перейти к загрузке"
+
+msgid "update_close"
+msgstr "Закрыть"
+
+msgid "check_for_updates"
+msgstr "Проверить обновления"
+
+msgid "update_checking"
+msgstr "Проверка..."
+
+msgid "update_available_title"
+msgstr "Доступно обновление"
+
+msgid "update_changelog"
+msgstr "Список изменений"
+
+msgid "update_changelog_empty"
+msgstr "Для этой версии не указаны примечания к выпуску."
+
+msgid "update_skip_version"
+msgstr "Пропустить v{0}"
+
+msgid "update_no_update"
+msgstr "У вас последняя версия"

@@ -302,3 +302,36 @@ msgstr "Mula"
 
 msgid "short_stop"
 msgstr "Henti"
+
+msgid "update_auto"
+msgstr "Semak kemas kini apabila panel dibuka"
+
+msgid "update_failed"
+msgstr "Tidak dapat menyemak kemas kini. Cuba lagi nanti."
+
+msgid "update_download"
+msgstr "Buka halaman muat turun"
+
+msgid "update_close"
+msgstr "Tutup"
+
+msgid "check_for_updates"
+msgstr "Semak Kemas Kini"
+
+msgid "update_checking"
+msgstr "Menyemak..."
+
+msgid "update_available_title"
+msgstr "Kemas Kini Tersedia"
+
+msgid "update_changelog"
+msgstr "Log Perubahan"
+
+msgid "update_changelog_empty"
+msgstr "Tiada nota keluaran disediakan untuk versi ini."
+
+msgid "update_skip_version"
+msgstr "Langkau v{0}"
+
+msgid "update_no_update"
+msgstr "Anda sedang menggunakan versi terkini"

@@ -44,6 +44,8 @@ Want to change the theme without moving the buttons? Import a PSD or Figma desig
 
 The default endpoint is `http://127.0.0.1:2000/mcp`. If the port is busy, the server tries the next ten ports in order. **Use the address shown in the dock.** The icon beside it copies the active URL.
 
+By default, the panel checks vberAI for updates when you first open it and fetches release notes in the panel language if a newer version is available. The request includes no account, device ID or project data. Under **Server**, you can turn off automatic checks or select **Check for Updates** to review a skipped release. The browser opens only when you select **Open download page**. MCP tools work offline.
+
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="The vberAI MCP server panel in Godot">
 </p>
@@ -125,7 +127,7 @@ The first command should return `"status":"ok"`. The second lists enabled catego
 - The server binds to `127.0.0.1` only. Starting the plugin and calling MCP tools require no external account or cloud service. The logo, **Open vberAI** button and example card open [Studio](https://www.vberai.com/zh-CN/studio) in your default browser only when selected. The link includes no project data. Your AI client controls how it handles data.
 - Other programs on the same machine can access the running server. Some tools write files, run projects or evaluate expressions. Connect trusted clients, disable unneeded tools and stop the server when idle.
 - Scene edits can trigger autosave. Scene undo cannot restore file writes or deletions. Use version control and keep a recoverable copy before bulk edits.
-- Preferences are stored in `user://godot_mcp_settings.json`. Debug mode prints request IDs and elapsed time only. Review game output in `user://vber_mcp_game.log` before sharing it.
+- Automatic checks and the skipped version are shared across projects in `godot_mcp_updates.cfg` in the Godot editor configuration directory. Project preferences are stored in `user://godot_mcp_settings.json`. Debug mode prints request IDs and elapsed time only. Review game output in `user://vber_mcp_game.log` before sharing it.
 
 ## Troubleshooting
 

@@ -302,3 +302,36 @@ msgstr "Avvia"
 
 msgid "short_stop"
 msgstr "Arresta"
+
+msgid "update_auto"
+msgstr "Verifica aggiornamenti all’apertura del pannello"
+
+msgid "update_failed"
+msgstr "Verifica degli aggiornamenti non riuscita. Riprova più tardi."
+
+msgid "update_download"
+msgstr "Pagina di download"
+
+msgid "update_close"
+msgstr "Chiudi"
+
+msgid "check_for_updates"
+msgstr "Controlla aggiornamenti"
+
+msgid "update_checking"
+msgstr "Controllo in corso..."
+
+msgid "update_available_title"
+msgstr "Aggiornamento disponibile"
+
+msgid "update_changelog"
+msgstr "Novità"
+
+msgid "update_changelog_empty"
+msgstr "Per questa versione non sono state fornite note di rilascio."
+
+msgid "update_skip_version"
+msgstr "Salta v{0}"
+
+msgid "update_no_update"
+msgstr "Stai usando la versione più recente"

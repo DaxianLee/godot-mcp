@@ -557,3 +557,36 @@ msgstr "启动"
 
 msgid "short_stop"
 msgstr "停止"
+
+msgid "update_auto"
+msgstr "打开面板时自动检查更新"
+
+msgid "update_failed"
+msgstr "暂时无法检查更新，请稍后重试"
+
+msgid "update_download"
+msgstr "前往下载页"
+
+msgid "update_close"
+msgstr "关闭"
+
+msgid "check_for_updates"
+msgstr "检查更新"
+
+msgid "update_checking"
+msgstr "检查中..."
+
+msgid "update_available_title"
+msgstr "发现新版本"
+
+msgid "update_changelog"
+msgstr "更新日志"
+
+msgid "update_changelog_empty"
+msgstr "该版本暂未填写更新内容。"
+
+msgid "update_skip_version"
+msgstr "跳过 v{0}"
+
+msgid "update_no_update"
+msgstr "暂无可用更新"

@@ -302,3 +302,36 @@ msgstr "Başlat"
 
 msgid "short_stop"
 msgstr "Durdur"
+
+msgid "update_auto"
+msgstr "Panel açıldığında güncellemeleri denetle"
+
+msgid "update_failed"
+msgstr "Güncellemeler denetlenemedi. Daha sonra tekrar deneyin."
+
+msgid "update_download"
+msgstr "İndirme sayfasını aç"
+
+msgid "update_close"
+msgstr "Kapat"
+
+msgid "check_for_updates"
+msgstr "Güncellemeleri Denetle"
+
+msgid "update_checking"
+msgstr "Denetleniyor..."
+
+msgid "update_available_title"
+msgstr "Güncelleme Mevcut"
+
+msgid "update_changelog"
+msgstr "Değişiklik Günlüğü"
+
+msgid "update_changelog_empty"
+msgstr "Bu sürüm için sürüm notu sağlanmadı."
+
+msgid "update_skip_version"
+msgstr "v{0} sürümünü atla"
+
+msgid "update_no_update"
+msgstr "En son sürümü kullanıyorsunuz"

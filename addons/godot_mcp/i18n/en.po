@@ -509,3 +509,36 @@ msgstr "Start"
 
 msgid "short_stop"
 msgstr "Stop"
+
+msgid "update_auto"
+msgstr "Check for updates when the panel opens"
+
+msgid "update_failed"
+msgstr "Could not check for updates. Try again later."
+
+msgid "update_download"
+msgstr "Open download page"
+
+msgid "update_close"
+msgstr "Close"
+
+msgid "check_for_updates"
+msgstr "Check for Updates"
+
+msgid "update_checking"
+msgstr "Checking..."
+
+msgid "update_available_title"
+msgstr "Update Available"
+
+msgid "update_changelog"
+msgstr "Changelog"
+
+msgid "update_changelog_empty"
+msgstr "No release notes were provided for this version."
+
+msgid "update_skip_version"
+msgstr "Skip v{0}"
+
+msgid "update_no_update"
+msgstr "No updates available"

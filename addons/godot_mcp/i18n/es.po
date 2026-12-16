@@ -509,3 +509,36 @@ msgstr "Iniciar"
 
 msgid "short_stop"
 msgstr "Detener"
+
+msgid "update_auto"
+msgstr "Buscar actualizaciones al abrir el panel"
+
+msgid "update_failed"
+msgstr "No se pudo comprobar si hay actualizaciones. Inténtalo más tarde."
+
+msgid "update_download"
+msgstr "Ir a descargas"
+
+msgid "update_close"
+msgstr "Cerrar"
+
+msgid "check_for_updates"
+msgstr "Buscar actualizaciones"
+
+msgid "update_checking"
+msgstr "Comprobando..."
+
+msgid "update_available_title"
+msgstr "Actualización disponible"
+
+msgid "update_changelog"
+msgstr "Registro de cambios"
+
+msgid "update_changelog_empty"
+msgstr "No se proporcionaron notas de la versión para esta versión."
+
+msgid "update_skip_version"
+msgstr "Omitir v{0}"
+
+msgid "update_no_update"
+msgstr "Está usando la última versión"

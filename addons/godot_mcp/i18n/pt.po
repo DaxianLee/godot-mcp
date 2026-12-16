@@ -509,3 +509,36 @@ msgstr "Iniciar"
 
 msgid "short_stop"
 msgstr "Parar"
+
+msgid "update_auto"
+msgstr "Verificar atualizações ao abrir o painel"
+
+msgid "update_failed"
+msgstr "Não foi possível verificar as atualizações. Tente novamente mais tarde."
+
+msgid "update_download"
+msgstr "Abrir página de download"
+
+msgid "update_close"
+msgstr "Fechar"
+
+msgid "check_for_updates"
+msgstr "Verificar atualizações"
+
+msgid "update_checking"
+msgstr "Verificando..."
+
+msgid "update_available_title"
+msgstr "Atualização disponível"
+
+msgid "update_changelog"
+msgstr "Registro de alterações"
+
+msgid "update_changelog_empty"
+msgstr "Nenhuma nota de versão foi fornecida para esta versão."
+
+msgid "update_skip_version"
+msgstr "Pular v{0}"
+
+msgid "update_no_update"
+msgstr "Você está usando a versão mais recente"

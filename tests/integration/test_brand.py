@@ -9,6 +9,8 @@ ADDON = ROOT / "addons/godot_mcp"
 REPOSITORY = "https://github.com/DaxianLee/godot-mcp"
 STUDIO = "https://www.vberai.com/zh-CN/studio"
 WEBSITE = "https://vberai.com/"
+UPDATE_API = "https://api.vberai.com/api/v1/products/godot-mcp/"
+DOWNLOAD_SITE = "https://www.vberai.com/"
 LOBBIES = ("lobby-original.webp", "lobby-tropical.webp")
 EMAIL = "Aaron@vberai.com"
 ENDPOINT = "http://127.0.0.1:2000/mcp"
@@ -69,7 +71,7 @@ def check_panel():
     assert f'const EMAIL := "{EMAIL}"' in plugin
     assert f'const REPOSITORY := "{REPOSITORY}"' in plugin
     urls = {url for file in ADDON.rglob("*.gd") for url in re.findall(r'https://[^"\s]+', read(file))}
-    assert urls == {REPOSITORY, STUDIO}, urls
+    assert urls == {REPOSITORY, STUDIO, UPDATE_API, DOWNLOAD_SITE}, urls
     dock = read(ADDON / "ui/dock.gd")
     for image in LOBBIES:
         assert f'v.asset("{image}")' in dock, image
@@ -78,12 +80,16 @@ def check_panel():
     assert {p.stem for p in (ADDON / "i18n").glob("*.po")} == set(locales)
     required = {"open_studio", "contact_title", "contact_note", "contact_qr", "debug_help", "startup_help"}
     required |= {"studio_title", "studio_summary", "studio_action"}
+    required |= {"update_auto", "check_for_updates", "update_checking", "update_available_title",
+                 "update_changelog", "update_changelog_empty", "update_skip_version",
+                 "update_download", "update_close", "update_no_update", "update_failed"}
     required |= {prefix + name for prefix in ("tab_", "short_") for name in ("server", "tools", "config", "contact")}
     for locale in locales:
         entries = re.findall(r'^msgid "([^"]+)"\nmsgstr "(.*)"$', read(ADDON / "i18n" / (locale + ".po")), re.M)
         values = dict(entries)
         assert len(values) == len(entries), locale
         assert all(values.get(k) for k in required), locale
+        assert values["update_skip_version"].count("{0}") == 1, locale
         assert "Godot" in values["contact_note"], locale
         assert "vberAI" in values["open_studio"], locale
         assert "Studio" in values["studio_action"] and "Godot" in values["studio_summary"], locale

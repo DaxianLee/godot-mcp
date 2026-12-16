@@ -3,6 +3,7 @@ extends EditorPlugin
 
 const Server = preload("res://addons/godot_mcp/mcp_server.gd")
 const AutoSave = preload("res://addons/godot_mcp/core/auto_save.gd")
+const UpdateChecker = preload("res://addons/godot_mcp/core/update_checker.gd")
 const STUDIO_URL := "https://www.vberai.com/zh-CN/studio"
 const REPOSITORY := "https://github.com/DaxianLee/godot-mcp"
 const EMAIL := "Aaron@vberai.com"
@@ -46,6 +47,9 @@ var _locale := "en"
 var mcp_server: Server
 var auto_save: AutoSave
 var dock: Dock
+var _update_request: UpdateChecker
+var auto_check_updates := true
+var skipped_version := ""
 var _port_fallback := {}
 var _tab := "server"
 var settings := {
@@ -57,6 +61,7 @@ var settings := {
 func _enter_tree() -> void:
 	Engine.set_meta("GodotMCPPlugin", self)
 	_load_settings()
+	_load_update_preferences()
 	_load_translations()
 	auto_save = AutoSave.new()
 	add_child(auto_save)
@@ -79,9 +84,19 @@ func _enter_tree() -> void:
 		_port_fallback = mcp_server.get_port_fallback()
 		_refresh_config_tab()
 	_update_dock_ui()
+	dock.visibility_changed.connect(_on_first_dock_open)
+	_on_first_dock_open.call_deferred()
+
+
+func _on_first_dock_open() -> void:
+	if not dock or not dock.is_visible_in_tree(): return
+	if not dock.visibility_changed.is_connected(_on_first_dock_open): return
+	dock.visibility_changed.disconnect(_on_first_dock_open)
+	_check_updates(false)
 
 
 func _exit_tree() -> void:
+	_cancel_update_check()
 	if auto_save: auto_save.flush()
 
 	if mcp_server:
@@ -131,7 +146,8 @@ func _update_dock_ui() -> void:
 
 
 func _open_link(url: String) -> void:
-	if url not in [STUDIO_URL, REPOSITORY, REPOSITORY + "/issues", "mailto:" + EMAIL]: return
+	if url not in [STUDIO_URL, REPOSITORY, REPOSITORY + "/issues", "mailto:" + EMAIL] and url != UpdateChecker.download_page(url):
+		return
 	if OS.shell_open(url) != OK:
 		var dialog := AcceptDialog.new()
 		dialog.title = "vberAI · Godot MCP"
@@ -207,6 +223,67 @@ func _read_plugin_version() -> String:
 	if cfg.load("res://addons/godot_mcp/plugin.cfg") == OK:
 		return String(cfg.get_value("plugin", "version", "0.0.0"))
 	return "0.0.0"
+
+
+func _check_updates(manual := true) -> void:
+	if not dock or _update_request or (not manual and not auto_check_updates): return
+	_update_request = UpdateChecker.new()
+	add_child(_update_request)
+	dock.set_checking(true)
+	if manual: dock.show_update({"status": "checking"})
+	_update_request.checked.connect(_on_update_checked.bind(manual), CONNECT_ONE_SHOT)
+	_update_request.check(_read_plugin_version(), _locale, manual, skipped_version)
+
+
+func _on_update_checked(result: Dictionary, manual: bool) -> void:
+	_update_request.queue_free()
+	_update_request = null
+	dock.set_checking(false)
+	if manual:
+		# Closing a pending check must not reopen a window when the reply arrives.
+		if dock.update_visible(): dock.show_update(result)
+	elif auto_check_updates and result.status == "available":
+		dock.show_update(result)
+
+
+func _cancel_update_check() -> void:
+	if not _update_request: return
+	_update_request.cancel_request()
+	_update_request.queue_free()
+	_update_request = null
+	if dock: dock.set_checking(false)
+
+
+# Update choices apply across projects. Keep them outside the add-on and project.
+func _update_preferences_path() -> String:
+	return EditorInterface.get_editor_paths().get_config_dir().path_join("godot_mcp_updates.cfg")
+
+
+func _load_update_preferences() -> void:
+	var prefs := ConfigFile.new()
+	if prefs.load(_update_preferences_path()) != OK: return
+	auto_check_updates = is_same(prefs.get_value("updates", "automatic", true), true)
+	var skipped = prefs.get_value("updates", "skipped", "")
+	skipped_version = skipped if skipped is String else ""
+
+
+func _save_update_preference(key: String, value: Variant) -> void:
+	var prefs := ConfigFile.new()
+	var path := _update_preferences_path()
+	prefs.load(path)
+	prefs.set_value("updates", key, value)
+	if prefs.save(path) != OK: _show_message(_t("config_failed"))
+
+
+func _on_auto_check_toggled(enabled: bool) -> void:
+	auto_check_updates = enabled
+	if not enabled: _cancel_update_check()
+	_save_update_preference("automatic", enabled)
+
+
+func _skip_update(version: String) -> void:
+	skipped_version = version
+	_save_update_preference("skipped", version)
 
 
 func _load_settings() -> void:
@@ -546,12 +623,8 @@ func _detect_locale() -> String:
 	var pinned := String(settings.get("lang", "")).strip_edges()
 	if pinned != "" and pinned in LOCALES:
 		return pinned
-	var code := ""
-	var es := EditorInterface.get_editor_settings()
-	if es:
-		code = String(es.get_setting("interface/editor/editor_language"))
-	if code.strip_edges() == "":
-		code = TranslationServer.get_locale()
+	var code := TranslationServer.get_tool_locale()
+	if code.is_empty(): code = TranslationServer.get_locale()
 	return _normalize_locale(code)
 
 
