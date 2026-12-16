@@ -17,6 +17,14 @@
 > [!TIP]
 > **Tous les outils fonctionnent hors ligne.** L’extension utilise le GDScript natif, sans compilation ni serveur distinct. Cliquez sur le logo vberAI, sur **Ouvrir vberAI** ou sur la carte **Essayer Studio** pour ouvrir [vberAI Studio](https://www.vberai.com/zh-CN/studio) dans le navigateur.
 
+## Autres extensions MCP de vberAI
+
+| Dépôt GitHub | Version du moteur | Installation |
+| --- | --- | --- |
+| [Cocos Creator 3.x ↗](https://github.com/DaxianLee/cocos-mcp-server) | 3.8+ | Dans **Extension Manager**, choisissez **Import Extension Folder**, puis le dossier décompressé qui contient `package.json` à sa racine. |
+| [Cocos Creator 2.x ↗](https://github.com/DaxianLee/cocos2x-mcp-server) | 2.4.x | Fermez Creator, copiez le dossier décompressé `cocos2x-mcp-server` dans le dossier `packages/` du projet, puis rouvrez le projet. |
+| [Unity ↗](https://github.com/DaxianLee/unity-mcp-server) | 2022.3 LTS / Unity 6 | Dans **Package Manager → +**, choisissez **Add / Install package from tarball**, puis sélectionnez le fichier `.tgz` sans le décompresser. |
+
 ## vberAI Studio · Un même salon, deux univers
 
 Envie de changer le décor sans déplacer les boutons ? Importez un PSD ou une maquette Figma dans **vberAI Studio**. Redessinez le fond, les icônes et les boutons avec l’IA.
@@ -46,7 +54,7 @@ Envie de changer le décor sans déplacer les boutons ? Importez un PSD ou une m
 
 L’adresse par défaut est `http://127.0.0.1:2000/mcp`. Si le port est occupé, l’extension essaie les dix suivants. Copiez l’adresse affichée dans le panneau.
 
-Par défaut, à l’ouverture du panneau, le plugin vérifie les mises à jour sur vberAI et demande les notes de version dans la langue du panneau. Il ne transmet ni compte, ni identifiant d’appareil, ni contenu du projet. L’onglet Serveur permet de désactiver la vérification automatique ou de la lancer manuellement. La page de téléchargement s’ouvre uniquement sur clic. MCP fonctionne hors ligne.
+Par défaut, à l’ouverture du panneau, le plugin vérifie les mises à jour sur vberAI et demande les notes de version dans la langue du panneau. Il ne transmet ni compte, ni identifiant d’appareil, ni contenu du projet. L’onglet Serveur permet de désactiver la vérification automatique ou de la lancer manuellement. La page de téléchargement s’ouvre uniquement sur clic. Le serveur MCP local et tous ses outils fonctionnent hors ligne. Un échec de la vérification automatique n’ouvre aucune fenêtre. En cas d’échec de la vérification manuelle, cliquez sur **Réessayer** ou fermez la fenêtre.
 
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">

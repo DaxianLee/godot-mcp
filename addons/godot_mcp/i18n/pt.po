@@ -513,8 +513,14 @@ msgstr "Parar"
 msgid "update_auto"
 msgstr "Verificar atualizações ao abrir o painel"
 
+msgid "update_installed"
+msgstr "Versão instalada"
+
 msgid "update_failed"
-msgstr "Não foi possível verificar as atualizações. Tente novamente mais tarde."
+msgstr "Falha ao verificar atualizações"
+
+msgid "update_retry"
+msgstr "Tentar novamente"
 
 msgid "update_download"
 msgstr "Abrir página de download"

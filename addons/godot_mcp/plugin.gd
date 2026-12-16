@@ -50,6 +50,7 @@ var dock: Dock
 var _update_request: UpdateChecker
 var auto_check_updates := true
 var skipped_version := ""
+var update_save_failed := false
 var _port_fallback := {}
 var _tab := "server"
 var settings := {
@@ -109,6 +110,7 @@ func _exit_tree() -> void:
 		auto_save = null
 
 	if dock:
+		dock._close_update()
 		remove_control_from_docks(dock)
 		dock.queue_free()
 		dock = null
@@ -243,6 +245,10 @@ func _on_update_checked(result: Dictionary, manual: bool) -> void:
 		# Closing a pending check must not reopen a window when the reply arrives.
 		if dock.update_visible(): dock.show_update(result)
 	elif auto_check_updates and result.status == "available":
+		# A second editor may have skipped this release while the request was in flight.
+		var prefs := ConfigFile.new()
+		if prefs.load(_update_preferences_path()) == OK and prefs.get_value("updates", "skipped", "") == result.version:
+			return
 		dock.show_update(result)
 
 
@@ -272,7 +278,8 @@ func _save_update_preference(key: String, value: Variant) -> void:
 	var path := _update_preferences_path()
 	prefs.load(path)
 	prefs.set_value("updates", key, value)
-	if prefs.save(path) != OK: _show_message(_t("config_failed"))
+	update_save_failed = prefs.save(path) != OK
+	if dock: dock.show_update_save_error(update_save_failed)
 
 
 func _on_auto_check_toggled(enabled: bool) -> void:

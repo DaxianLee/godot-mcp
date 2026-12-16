@@ -35,6 +35,12 @@ def files(s):
     s(j, "read", path=doc)
     for p in (a, c, doc):
         s(f, "delete", path=p)
+    # The file operations above start asynchronous editor scans. Keep the
+    # directory present until the editor has finished walking it.
+    pending = s.project / ".wait-for-scan"
+    pending.touch()
+    if not wait_for(lambda: not pending.exists(), 10):
+        raise TimeoutError("The editor did not finish scanning the temporary directory")
     s(d, "delete", path=folder)
     s.check(not (s.project / "scratch").exists(), "test directory remains")
 

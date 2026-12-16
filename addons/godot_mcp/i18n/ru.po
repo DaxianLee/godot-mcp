@@ -513,8 +513,14 @@ msgstr "Остановить"
 msgid "update_auto"
 msgstr "Искать обновления при открытии панели"
 
+msgid "update_installed"
+msgstr "Текущая версия"
+
 msgid "update_failed"
-msgstr "Не удалось проверить обновления. Повторите попытку позже."
+msgstr "Сбой проверки обновлений"
+
+msgid "update_retry"
+msgstr "Повторить"
 
 msgid "update_download"
 msgstr "Перейти к загрузке"

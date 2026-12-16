@@ -306,8 +306,14 @@ msgstr "중지"
 msgid "update_auto"
 msgstr "패널을 열 때 업데이트 확인"
 
+msgid "update_installed"
+msgstr "현재 버전"
+
 msgid "update_failed"
-msgstr "업데이트를 확인할 수 없습니다. 나중에 다시 시도하세요."
+msgstr "업데이트 확인 실패"
+
+msgid "update_retry"
+msgstr "다시 시도"
 
 msgid "update_download"
 msgstr "다운로드 페이지 열기"

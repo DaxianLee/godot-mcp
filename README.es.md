@@ -17,6 +17,14 @@
 > [!TIP]
 > **Todas las herramientas funcionan sin conexión.** El complemento usa GDScript nativo y no necesita compilación ni otro servidor. Pulsa el logotipo de vberAI, **Abrir vberAI** o la tarjeta **Probar Studio** para abrir [vberAI Studio](https://www.vberai.com/zh-CN/studio) en el navegador.
 
+## Otros plugins MCP de vberAI
+
+| Repositorio de GitHub | Versión del motor | Instalación |
+| --- | --- | --- |
+| [Cocos Creator 3.x ↗](https://github.com/DaxianLee/cocos-mcp-server) | 3.8+ | En **Extension Manager**, elige **Import Extension Folder** y selecciona la carpeta descomprimida que contiene `package.json` en su raíz. |
+| [Cocos Creator 2.x ↗](https://github.com/DaxianLee/cocos2x-mcp-server) | 2.4.x | Cierra Creator, copia la carpeta descomprimida `cocos2x-mcp-server` en `packages/` dentro del proyecto y vuelve a abrirlo. |
+| [Unity ↗](https://github.com/DaxianLee/unity-mcp-server) | 2022.3 LTS / Unity 6 | En **Package Manager → +**, elige **Add / Install package from tarball** y selecciona el archivo `.tgz` sin descomprimirlo. |
+
 ## vberAI Studio · Un vestíbulo, dos mundos
 
 ¿Quieres cambiar de tema sin mover los botones? Importa un PSD o un diseño de Figma en **vberAI Studio** y usa la IA para redibujar el fondo, los iconos y los botones.
@@ -46,7 +54,7 @@
 
 La dirección predeterminada es `http://127.0.0.1:2000/mcp`. Si el puerto está ocupado, se prueban los diez siguientes. Copia la dirección que aparece en el panel.
 
-Al abrir el panel, la extensión consulta por defecto si hay una nueva versión en vberAI y solicita sus notas en el idioma del panel. No envía datos de cuenta, identificadores de dispositivo ni contenido del proyecto. En Servidor puedes desactivar la consulta automática o buscar actualizaciones manualmente. La página de descarga solo se abre al hacer clic. MCP funciona sin conexión.
+Al abrir el panel, la extensión consulta por defecto si hay una nueva versión en vberAI y solicita sus notas en el idioma del panel. No envía datos de cuenta, identificadores de dispositivo ni contenido del proyecto. En Servidor puedes desactivar la consulta automática o buscar actualizaciones manualmente. La página de descarga solo se abre al hacer clic. El servidor MCP local y todas sus herramientas funcionan sin conexión. Si falla la consulta automática, no se abre ningún aviso. Si falla la consulta manual, puedes pulsar **Reintentar** o cerrar la ventana.
 
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">

@@ -17,6 +17,14 @@
 > [!TIP]
 > **Alle Werkzeuge funktionieren offline.** Das Plugin nutzt natives GDScript. Es benötigt weder einen Build noch einen separaten Server. Das vberAI-Logo, **vberAI öffnen** und die Karte **Studio testen** öffnen [vberAI Studio](https://www.vberai.com/zh-CN/studio) im Browser.
 
+## Weitere MCP-Plugins von vberAI
+
+| GitHub-Repository | Engine-Version | Installation |
+| --- | --- | --- |
+| [Cocos Creator 3.x ↗](https://github.com/DaxianLee/cocos-mcp-server) | 3.8+ | Wähle im **Extension Manager** die Option **Import Extension Folder** und dann den entpackten Ordner, der `package.json` direkt enthält. |
+| [Cocos Creator 2.x ↗](https://github.com/DaxianLee/cocos2x-mcp-server) | 2.4.x | Schließe Creator, kopiere den entpackten Ordner `cocos2x-mcp-server` nach `packages/` im Projekt und öffne das Projekt erneut. |
+| [Unity ↗](https://github.com/DaxianLee/unity-mcp-server) | 2022.3 LTS / Unity 6 | Wähle unter **Package Manager → +** die Option **Add / Install package from tarball** und öffne die `.tgz`-Datei, ohne sie zu entpacken. |
+
 ## vberAI Studio · Eine Lobby, zwei Welten
 
 Ein neues Thema mit derselben Anordnung der Schaltflächen? Importiere eine PSD-Datei oder einen Figma-Entwurf in **vberAI Studio**. Gestalte Hintergrund, Symbole und Schaltflächen mit KI neu.
@@ -46,7 +54,7 @@ Ein neues Thema mit derselben Anordnung der Schaltflächen? Importiere eine PSD-
 
 Die Standardadresse ist `http://127.0.0.1:2000/mcp`. Ist der Port belegt, prüft das Plugin die nächsten zehn Ports. Kopiere die tatsächlich angezeigte Adresse aus dem Dock.
 
-Beim Öffnen prüft das Panel standardmäßig bei vberAI, ob ein Update vorliegt, und lädt gegebenenfalls die Versionshinweise in der gewählten Sprache. Konto, Gerätekennung und Projektdaten bleiben lokal. Im Server-Tab kannst du die automatische Prüfung ausschalten oder manuell nach Updates suchen. Die Downloadseite öffnet sich nur per Klick. MCP funktioniert offline.
+Beim Öffnen prüft das Panel standardmäßig bei vberAI, ob ein Update vorliegt, und lädt gegebenenfalls die Versionshinweise in der gewählten Sprache. Konto, Gerätekennung und Projektdaten bleiben lokal. Im Server-Tab kannst du die automatische Prüfung ausschalten oder manuell nach Updates suchen. Die Downloadseite öffnet sich nur per Klick. Der lokale MCP-Server und alle Werkzeuge funktionieren auch offline. Schlägt die automatische Prüfung fehl, erscheint kein Dialog. Bei einer manuellen Prüfung kannst du **Erneut versuchen** wählen oder das Fenster schließen.
 
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">

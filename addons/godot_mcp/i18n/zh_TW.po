@@ -513,8 +513,14 @@ msgstr "停止"
 msgid "update_auto"
 msgstr "開啟面板時自動檢查更新"
 
+msgid "update_installed"
+msgstr "目前版本"
+
 msgid "update_failed"
-msgstr "暫時無法檢查更新，請稍後再試"
+msgstr "檢查更新失敗"
+
+msgid "update_retry"
+msgstr "重試"
 
 msgid "update_download"
 msgstr "前往下載頁"

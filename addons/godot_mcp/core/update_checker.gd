@@ -86,14 +86,16 @@ func _on_version(data: Dictionary, installed: String, language: String, manual: 
 	var order := _compare(latest, current)
 	# Never offer a downgrade or display an older release's notes as current.
 	if order < 0 or (not manual and (order == 0 or latest == skipped)):
-		checked.emit({"status": "current"})
+		checked.emit({"status": "current", "version": latest})
 		return
 	var locale: String = {"zh": "zh-CN", "zh_TW": "zh-TW", "en": "en-US"}.get(language, language)
+	if locale not in ["zh-CN", "zh-TW", "en-US"] and not RegEx.create_from_string("\\A[a-z]{2,3}\\z").search(locale):
+		locale = "en-US"
 	var result := {
 		"status": "available" if order > 0 else "current",
-		"version": latest, "notes": _localized(data.get("releaseNotes"), locale),
-		"download": download_page(data.get("downloadUrl"))
+		"version": latest, "notes": _localized(data.get("releaseNotes"), locale)
 	}
+	if order > 0: result.download = download_page(data.get("downloadUrl"))
 	_fetch("changelog?edition=standalone&locale=" + locale.uri_encode(), _on_history.bind(result, locale))
 
 

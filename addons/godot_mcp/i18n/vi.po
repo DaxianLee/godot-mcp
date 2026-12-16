@@ -306,8 +306,14 @@ msgstr "Dừng"
 msgid "update_auto"
 msgstr "Kiểm tra cập nhật khi mở bảng điều khiển"
 
+msgid "update_installed"
+msgstr "Phiên bản hiện tại"
+
 msgid "update_failed"
-msgstr "Không thể kiểm tra cập nhật. Vui lòng thử lại sau."
+msgstr "Không thể kiểm tra cập nhật"
+
+msgid "update_retry"
+msgstr "Thử lại"
 
 msgid "update_download"
 msgstr "Mở trang tải xuống"

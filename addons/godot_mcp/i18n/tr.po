@@ -306,8 +306,14 @@ msgstr "Durdur"
 msgid "update_auto"
 msgstr "Panel açıldığında güncellemeleri denetle"
 
+msgid "update_installed"
+msgstr "Yüklü sürüm"
+
 msgid "update_failed"
-msgstr "Güncellemeler denetlenemedi. Daha sonra tekrar deneyin."
+msgstr "Güncelleme denetimi başarısız"
+
+msgid "update_retry"
+msgstr "Yeniden dene"
 
 msgid "update_download"
 msgstr "İndirme sayfasını aç"

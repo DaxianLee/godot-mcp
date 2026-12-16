@@ -306,8 +306,14 @@ msgstr "Zatrzymaj"
 msgid "update_auto"
 msgstr "Sprawdzaj aktualizacje przy otwarciu panelu"
 
+msgid "update_installed"
+msgstr "Bieżąca wersja"
+
 msgid "update_failed"
-msgstr "Nie udało się sprawdzić aktualizacji. Spróbuj ponownie później."
+msgstr "Błąd sprawdzania aktualizacji"
+
+msgid "update_retry"
+msgstr "Spróbuj ponownie"
 
 msgid "update_download"
 msgstr "Strona pobierania"

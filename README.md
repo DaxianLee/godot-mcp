@@ -17,6 +17,14 @@
 > [!TIP]
 > **全部工具均可离线使用。** 点击 vberAI 标志、右上角的「打开 vberAI」或下方的「体验 Studio」卡片，即可在浏览器中访问 [vberAI Studio](https://www.vberai.com/zh-CN/studio)。「联系我」页提供微信二维码和邮箱。
 
+## 其他 vberAI MCP 插件
+
+| GitHub 仓库 | 引擎版本 | 安装方式 |
+| --- | --- | --- |
+| [Cocos Creator 3.x ↗](https://github.com/DaxianLee/cocos-mcp-server) | 3.8+ | 在 **扩展 → 扩展管理器** 中选择 **导入扩展文件夹**，选中解压后直接包含 `package.json` 的目录。 |
+| [Cocos Creator 2.x ↗](https://github.com/DaxianLee/cocos2x-mcp-server) | 2.4.x | 关闭 Creator，将安装包中的 `cocos2x-mcp-server` 文件夹复制到项目的 `packages/`，再重新打开项目。 |
+| [Unity ↗](https://github.com/DaxianLee/unity-mcp-server) | 2022.3 LTS / Unity 6 | 在 **Package Manager → +** 中选择 **Add / Install package from tarball**，直接选取 `.tgz` 文件，无需解压。 |
+
 ## vberAI Studio · 同一个大厅，从古埃及到热带海岛
 
 想把古埃及大厅搬到热带海岛，又不想重新摆放按钮？把 PSD 或 Figma 设计稿导入 **vberAI Studio**，用 AI 重绘背景、图标和按钮。对照下图，看看“加入房间”和“创建房间”的位置。
@@ -44,7 +52,7 @@
 
 默认地址是 `http://127.0.0.1:2000/mcp`。端口被占用时，插件会依次尝试后续 10 个端口。**请以服务器页显示的地址为准**，点击地址旁的图标即可复制。
 
-首次打开面板时，插件默认向 vberAI 查询版本，有新版时按面板语言获取更新日志。请求不包含账号、设备标识或项目内容。在「服务器」中可以关闭自动检查，或点击「检查更新」手动查看已跳过的版本。点击「前往下载页」才会打开浏览器。断网不会影响 MCP 工具。
+首次打开面板时，插件默认向 vberAI 查询版本，有新版时按面板语言获取更新日志。请求不包含账号、设备标识或项目内容。在「服务器」中可以关闭自动检查，或点击「检查更新」手动查看已跳过的版本。点击「前往下载页」才会打开浏览器。断网或更新服务器不可用时，本机 MCP 仍可启动并使用全部工具。自动检查失败不会弹窗，手动检查失败可点「重试」或关闭窗口。
 
 <p align="center">
   <img src="docs/assets/zh-server.png" width="650" alt="Godot 编辑器中的 vberAI MCP 服务器面板">

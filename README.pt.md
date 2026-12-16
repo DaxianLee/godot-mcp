@@ -17,6 +17,14 @@
 > [!TIP]
 > **Todas as ferramentas funcionam offline.** O plugin usa GDScript nativo, sem compilação ou servidor separado. Clique no logotipo do vberAI, em **Abrir vberAI** ou no cartão **Testar Studio** para abrir o [vberAI Studio](https://www.vberai.com/zh-CN/studio) no navegador.
 
+## Outros plugins MCP da vberAI
+
+| Repositório no GitHub | Versão do motor | Instalação |
+| --- | --- | --- |
+| [Cocos Creator 3.x ↗](https://github.com/DaxianLee/cocos-mcp-server) | 3.8+ | No **Extension Manager**, escolha **Import Extension Folder** e selecione a pasta extraída que contém `package.json` na raiz. |
+| [Cocos Creator 2.x ↗](https://github.com/DaxianLee/cocos2x-mcp-server) | 2.4.x | Feche o Creator, copie a pasta extraída `cocos2x-mcp-server` para `packages/` no projeto e abra o projeto novamente. |
+| [Unity ↗](https://github.com/DaxianLee/unity-mcp-server) | 2022.3 LTS / Unity 6 | Em **Package Manager → +**, escolha **Add / Install package from tarball** e selecione o arquivo `.tgz` sem descompactá-lo. |
+
 ## vberAI Studio · Um lobby, dois mundos
 
 Quer mudar o tema sem reposicionar os botões? Importe um PSD ou um layout do Figma no **vberAI Studio**. Use IA para redesenhar o fundo, os ícones e os botões.
@@ -46,7 +54,7 @@ Quer mudar o tema sem reposicionar os botões? Importe um PSD ou um layout do Fi
 
 O endereço padrão é `http://127.0.0.1:2000/mcp`. Se a porta estiver ocupada, o plugin tentará as dez seguintes. Copie o endereço exibido no painel.
 
-Por padrão, ao abrir o painel, a extensão consulta a vberAI e solicita as notas de uma nova versão no idioma do painel. A extensão não envia informações de conta, ID do dispositivo nem conteúdo do projeto. Na aba Servidor, você pode desativar a verificação automática ou verificar manualmente. A página de download só abre com um clique. O MCP funciona offline.
+Por padrão, ao abrir o painel, a extensão consulta a vberAI e solicita as notas de uma nova versão no idioma do painel. A extensão não envia informações de conta, ID do dispositivo nem conteúdo do projeto. Na aba Servidor, você pode desativar a verificação automática ou verificar manualmente. A página de download só abre com um clique. O servidor MCP local e todas as ferramentas funcionam offline. Se a verificação automática falhar, nenhuma janela será aberta. Se a verificação manual falhar, clique em **Tentar novamente** ou feche a janela.
 
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">

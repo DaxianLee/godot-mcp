@@ -306,8 +306,14 @@ msgstr "Arresta"
 msgid "update_auto"
 msgstr "Verifica aggiornamenti all’apertura del pannello"
 
+msgid "update_installed"
+msgstr "Versione installata"
+
 msgid "update_failed"
-msgstr "Verifica degli aggiornamenti non riuscita. Riprova più tardi."
+msgstr "Verifica non riuscita"
+
+msgid "update_retry"
+msgstr "Riprova"
 
 msgid "update_download"
 msgstr "Pagina di download"

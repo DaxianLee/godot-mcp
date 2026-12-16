@@ -19,6 +19,7 @@ var _card: PanelContainer
 var _run: Button
 var _metrics: Label
 var _endpoint: Label
+var _copy_endpoint: Button
 var _port: SpinBox
 var _search: LineEdit
 var _tool_list: GridContainer
@@ -40,7 +41,9 @@ var _dot: Control
 var _step_buttons: Array[Button] = []
 var _version_button: Button
 var _check_button: Button
+var _update_error: Label
 var _release: Window
+var _backdrop: CanvasLayer
 
 
 func setup(controller) -> void:
@@ -354,10 +357,9 @@ func _server_page(page: VBoxContainer) -> void:
 	_endpoint.name = "InfoLabel"
 	v.mono(_endpoint)
 	_flex(_endpoint)
-	var copy := _button(url, _t("btn_copy") if not _compact else "", Callable())
-	copy.icon = v.icon("copy", 14, V.INK)
-	copy.tooltip_text = _t("btn_copy")
-	copy.pressed.connect(func(): _copy_icon(_endpoint.text, copy))
+	_copy_endpoint = _button(url, _t("btn_copy") if not _compact else "", _copy_server_url)
+	_copy_endpoint.name = "CopyEndpoint"
+	_copy_endpoint.accessibility_name = _t("btn_copy")
 	var notice := _wrapped(page, "", 11, V.AMBER)
 	notice.name = "PortFallbackLabel"
 	notice.hide()
@@ -399,6 +401,8 @@ func _server_page(page: VBoxContainer) -> void:
 	_line(section)
 	_switch(section, "refresh", "update_auto", "vberAI · Godot MCP v" + plugin._read_plugin_version(),
 		plugin.auto_check_updates, plugin._on_auto_check_toggled)
+	_update_error = _wrapped(section, _t("config_failed"), 12, V.AMBER)
+	show_update_save_error(plugin.update_save_failed)
 	_studio_example(section)
 
 
@@ -472,6 +476,10 @@ func _switch(parent: Node, icon: String, key: String, hint: String, state: bool,
 		_check_button = _button(copy if _compact else row, _t("check_for_updates"), plugin._check_updates)
 		_check_button.name = "CheckUpdateButton"
 		_check_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		var waiting := v.box(V.PANEL, 7, 9, 7, V.LINE)
+		if plugin._is_rtl(): waiting.content_margin_right = v.px(28)
+		else: waiting.content_margin_left = v.px(28)
+		_check_button.add_theme_stylebox_override("disabled", waiting)
 		if _compact:
 			_check_button.clip_text = true
 			_check_button.custom_minimum_size.x = v.px(164)
@@ -495,11 +503,21 @@ func _switch(parent: Node, icon: String, key: String, hint: String, state: bool,
 	row.add_child(toggle)
 
 
+func show_update_save_error(failed: bool) -> void:
+	_update_error.visible = failed
+
+
 func set_checking(busy: bool) -> void:
 	if is_instance_valid(_version_button): _version_button.disabled = busy
 	_check_button.disabled = busy
 	_check_button.text = _t("update_checking" if busy else "check_for_updates")
 	_check_button.tooltip_text = _check_button.text
+	var spinner := _check_button.get_node_or_null("UpdateSpinner")
+	if busy and not spinner:
+		v.spinner(_check_button, 14)
+	elif not busy and spinner:
+		_check_button.remove_child(spinner)
+		spinner.queue_free()
 
 
 func update_visible() -> bool:
@@ -507,86 +525,199 @@ func update_visible() -> bool:
 
 
 func _close_update() -> void:
-	if not update_visible(): return
+	if not is_instance_valid(_release): return
 	_release.hide()
 	_release.queue_free()
 	_release = null
+	_backdrop.hide()
+	_backdrop.queue_free()
+	_backdrop = null
+
+
+func _create_update_window() -> void:
+	_backdrop = CanvasLayer.new()
+	_backdrop.layer = 100
+	plugin.add_child(_backdrop)
+	var shade := ColorRect.new()
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.color = Color("040709b8")
+	shade.material = v.backdrop_material()
+	_backdrop.add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_release = Window.new()
+	_release.name = "ReleaseDialog"
+	_release.title = "vberAI · Godot MCP"
+	_release.visible = false
+	_release.transient = true
+	_release.exclusive = true
+	_release.borderless = true
+	_release.unresizable = true
+	_release.transparent_bg = true
+	_release.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_release.close_requested.connect(_close_update)
+	_release.window_input.connect(func(event: InputEvent):
+		if event.is_action_pressed("ui_cancel"): _close_update())
+	plugin.add_child(_release)
 
 
 func show_update(result: Dictionary) -> void:
-	if not update_visible():
-		_release = Window.new()
-		_release.name = "ReleaseDialog"
-		_release.title = "vberAI · Godot MCP"
-		_release.visible = false
-		_release.transient = true
-		_release.exclusive = true
-		_release.borderless = true
-		_release.unresizable = true
-		_release.transparent_bg = true
-		_release.wrap_controls = true
-		_release.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-		_release.close_requested.connect(_close_update)
-		_release.window_input.connect(func(event: InputEvent):
-			if event.is_action_pressed("ui_cancel"): _close_update())
-		plugin.add_child(_release)
-	else:
-		_clear(_release)
-	var panel := _panel(_release, v.box(V.PANEL, 18, 24, 24, V.EDGE))
+	var opening := not update_visible()
+	if opening: _create_update_window()
+	else: _clear(_release)
+	var width := mini(v.px(500), int(get_viewport_rect().size.x * 0.92))
+	var inset := clampi(roundi(width * 0.052), v.px(18), v.px(26))
+	var panel := _panel(_release, v.box(Color("101517"), 18, 1, 1, Color("394641")))
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var content := _stack(panel, 18)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	panel.add_child(scroll)
+	var content := _stack(scroll, 0)
 	content.layout_direction = layout_direction
-	var brand := _row(content, 9)
+	var installed: String = plugin._read_plugin_version()
+	var title := _release_header(content, result, installed, width, inset)
+	var matching: bool = result.status == "current" and result.get("version") == installed
+	var notes: String = result.get("notes", "")
+	if result.status == "available" or (matching and not notes.is_empty()):
+		_release_notes(content, notes, inset)
+	_release_actions(content, result, inset)
+	# Refit in place when a retry completes or translated text wraps.
+	content.minimum_size_changed.connect(_fit_release.bind(content), CONNECT_DEFERRED)
+	if opening: _release.popup_centered(Vector2i(width, v.px(224)))
+	_fit_release.call_deferred(content)
+	title.grab_focus()
+
+
+func _fit_release(content: VBoxContainer) -> void:
+	if not update_visible() or not is_instance_valid(content) or not content.is_inside_tree(): return
+	var height := ceili(content.get_combined_minimum_size().y) + v.px(2)
+	height = mini(height, int(get_viewport_rect().size.y * 0.92))
+	if height == _release.size.y or height <= v.px(2): return
+	_release.size.y = height
+	_release.move_to_center()
+
+
+func _release_header(content: VBoxContainer, result: Dictionary, installed: String, width: int, inset: int) -> Label:
+	var narrow := width <= v.px(455)
+	var style := v.box(Color("151c1e"), 17)
+	style.corner_radius_bottom_left = 0
+	style.corner_radius_bottom_right = 0
+	var hero := _panel(content, v.box(Color.TRANSPARENT))
+	# The artwork and logo need separate masks. Godot cannot nest clipping nodes.
+	var mask := _panel(hero, style)
+	mask.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	var art := Control.new()
+	art.name = "ReleaseArt"
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mask.add_child(art)
+	var rtl: bool = plugin._is_rtl()
+	art.draw.connect(v.draw_release_art.bind(art, narrow, rtl))
+	var pad := _pad(hero, 0, 22, 22)
+	pad.add_theme_constant_override("margin_right" if rtl else "margin_left", inset)
+	pad.add_theme_constant_override("margin_left" if rtl else "margin_right", inset if narrow else roundi(width * 0.34))
+	var info := _stack(pad, 0)
+	var brand := _row(info, 9)
 	brand.layout_direction = Control.LAYOUT_DIRECTION_LTR
+	brand.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var mark := TextureRect.new()
 	mark.texture = v.asset("vberai.png")
 	mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	mark.custom_minimum_size = Vector2.ONE * v.px(24)
-	_panel(brand, v.box(Color.BLACK, 6)).add_child(mark)
-	mark.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	v.mono(_label(brand, "vberAI · Godot MCP v" + plugin._read_plugin_version(), 12, V.SUB))
-	var available: bool = result.status == "available"
-	var title := _row(content, 8)
+	mark.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	mark.custom_minimum_size = Vector2.ONE * v.px(30)
+	var logo := _panel(brand, v.box(Color.BLACK, 8, 1, 1, V.LINE))
+	logo.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	logo.add_child(mark)
+	_label(brand, "vberAI", 19, V.INK, true)
+	_label(brand, "/", 18, Color("637371"))
+	_label(brand, "Godot MCP", 14, Color("d2dcd9"), true)
+	var line := _row(_pad(info, 0, 20, 6), 9)
+	match result.status:
+		"checking": v.spinner(line, 22)
+		"current": _glyph(line, "verified", V.ACCENT, 24)
+		"error": _glyph(line, "alert", Color("ffc57c"), 24)
 	var key: String = {"available": "update_available_title", "checking": "update_checking",
 		"current": "update_no_update", "error": "update_failed"}[result.status]
-	_wrapped(title, _t(key), 20, V.INK, true).name = "UpdateTitle"
-	if available: _label(title, "v" + result.version, 18, V.ACCENT, true)
-	if result.has("notes"):
-		var box := _stack(_panel(content, v.box(V.FIELD, 10, 16, 14, V.LINE)), 8)
-		_label(box, _t("update_changelog") + "  v" + result.version, 13, V.INK, true)
-		var notes := RichTextLabel.new()
-		notes.name = "ReleaseNotes"
-		notes.bbcode_enabled = false
-		notes.selection_enabled = true
-		notes.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-		notes.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		notes.text = result.notes if not result.notes.is_empty() else _t("update_changelog_empty")
-		notes.add_theme_font_size_override("normal_font_size", v.px(13))
-		notes.add_theme_color_override("default_color", Color("c4cfd0"))
-		notes.add_theme_constant_override("line_separation", v.px(6))
-		notes.custom_minimum_size.y = v.px(150)
-		box.add_child(notes)
+	var title_size := 19 if narrow else 22
+	var title := _wrapped(line, _t(key), title_size, V.INK, true)
+	title.name = "UpdateTitle"
+	title.focus_mode = Control.FOCUS_CLICK
+	title.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	title.accessibility_name = title.text
+	if result.status == "available":
+		var version := _label(line, "v" + result.version, title_size, V.ACCENT, true)
+		version.text_direction = Control.TEXT_DIRECTION_LTR
+		var natural := title.get_theme_font("font").get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, v.px(title_size)).x
+		var space := width - pad.get_theme_constant("margin_left") - pad.get_theme_constant("margin_right") - v.px(14)
+		if natural + version.get_combined_minimum_size().x <= space:
+			title.autowrap_mode = TextServer.AUTOWRAP_OFF
+			title.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		else:
+			version.reparent(info)
+			version.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		title.accessibility_name += " " + version.text
+	var detail := _row(info, 6)
+	_label(detail, _t("update_installed"), 12, Color("a7b6b2"))
+	var current := _label(detail, "v" + installed, 12, Color("a7b6b2"))
+	current.name = "InstalledVersion"
+	current.text_direction = Control.TEXT_DIRECTION_LTR
+	v.mono(current)
+	title.accessibility_description = _t("update_installed") + " " + current.text
+	_line(content)
+	return title
+
+
+func _release_notes(content: VBoxContainer, text: String, inset: int) -> void:
+	var pad := _pad(content, 0, 20, 20)
+	for side in ["left", "right"]: pad.add_theme_constant_override("margin_" + side, inset)
+	var box := _stack(pad, 10)
+	var heading := _row(box, 8)
+	_glyph(heading, "notes", V.ACCENT, 17)
+	_label(heading, _t("update_changelog"), 14, V.INK, true)
+	var notes := RichTextLabel.new()
+	notes.name = "ReleaseNotes"
+	notes.bbcode_enabled = false
+	notes.selection_enabled = true
+	notes.text_direction = Control.TEXT_DIRECTION_AUTO
+	notes.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	notes.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	notes.text = text if not text.is_empty() else _t("update_changelog_empty")
+	notes.add_theme_font_size_override("normal_font_size", v.px(13))
+	notes.add_theme_color_override("default_color", Color("c4cfd0"))
+	notes.add_theme_constant_override("line_separation", v.px(7))
+	notes.custom_minimum_size.y = v.px(24)
+	box.add_child(notes)
+	notes.resized.connect(func():
+		var limit := int(get_viewport_rect().size.y * 0.38)
+		notes.custom_minimum_size.y = clampi(notes.get_content_height(), v.px(24), limit))
+	_line(content)
+
+
+func _release_actions(content: VBoxContainer, result: Dictionary, inset: int) -> void:
+	var pad := _pad(content, 0, 16, 16)
+	for side in ["left", "right"]: pad.add_theme_constant_override("margin_" + side, inset)
 	var actions := HFlowContainer.new()
 	actions.alignment = FlowContainer.ALIGNMENT_END
 	actions.add_theme_constant_override("h_separation", v.px(8))
 	actions.add_theme_constant_override("v_separation", v.px(6))
-	content.add_child(actions)
-	if available:
+	pad.add_child(actions)
+	if result.status == "available":
 		var skip := _button(actions, _t("update_skip_version").format([result.version]), func():
 			_close_update()
 			plugin._skip_update(result.version), false, true)
 		skip.name = "SkipUpdate"
 		skip.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_BEGIN
-	var close := _button(actions, _t("update_close"), _close_update)
-	close.name = "CloseUpdate"
-	if available:
+		v.font(skip, 12, Color("b9c5c2"))
+		skip.add_theme_stylebox_override("normal", v.box(Color.TRANSPARENT, 7, 2, 7))
+	_button(actions, _t("update_close"), _close_update).name = "CloseUpdate"
+	if result.status == "error":
+		var retry := _button(actions, _t("update_retry"), plugin._check_updates, true)
+		retry.name = "RetryUpdate"
+		retry.icon = v.icon("refresh", 15, V.BG)
+	elif result.status == "available":
 		var download := _button(actions, _t("update_download"), plugin._open_link.bind(result.download), true)
 		download.name = "DownloadUpdate"
 		download.icon = v.icon("external", 14, V.BG)
 		download.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		download.tooltip_text = result.download
-	_release.popup_centered(Vector2i(mini(v.px(500), int(get_viewport_rect().size.x * 0.92)), 1))
-	close.grab_focus()
 
 
 func _toggle_service() -> void:
@@ -612,7 +743,8 @@ func _draw_status() -> void:
 func refresh() -> void:
 	if not is_instance_valid(_run) or not plugin.mcp_server: return
 	var active: bool = plugin.mcp_server.is_running()
-	if _active != active or _run.text.is_empty():
+	var state_changed := _active != active or _run.text.is_empty()
+	if state_changed:
 		_active = active
 		_status.text = _t("running" if active else "stopped")
 		_status.tooltip_text = _status.text
@@ -637,16 +769,44 @@ func refresh() -> void:
 		_config_status.text = "● " + _status.text
 		_config_status.add_theme_color_override("font_color", V.ACCENT if active else V.SUB)
 	_metrics.text = "%s  %d" % [_t("connections"), plugin.mcp_server.get_connection_count()]
-	_endpoint.text = "http://127.0.0.1:%d/mcp" % plugin._effective_port()
-	_endpoint.tooltip_text = _endpoint.text
+	var address := "http://127.0.0.1:%d/mcp" % plugin._effective_port()
+	if _endpoint.text != address or state_changed:
+		_endpoint.text = address
+		_endpoint.tooltip_text = address
+		_copy_endpoint.disabled = not active
+		_reset_copy(_copy_endpoint)
 	if _page == "tools": _update_counts()
 
 
+func _copy_server_url() -> void:
+	if not plugin.mcp_server.is_running(): return
+	_copy_icon(_endpoint.text, _copy_endpoint)
+
+
+func _reset_copy(btn: Button) -> void:
+	var timer := btn.get_node_or_null("CopyTimer") as Timer
+	if timer: timer.stop()
+	btn.icon = v.icon("copy", 14 if btn == _copy_endpoint else 15, V.INK if btn == _copy_endpoint else V.SUB)
+	if btn == _copy_endpoint:
+		btn.tooltip_text = _t("btn_copy")
+		btn.add_theme_color_override("font_color", V.INK)
+
+
 func _copy_icon(value: String, btn: Button) -> void:
+	if value.is_empty() or btn.disabled: return
 	DisplayServer.clipboard_set(value)
 	btn.icon = v.icon("check", 15, V.ACCENT)
-	await get_tree().create_timer(1.3).timeout
-	if is_instance_valid(btn): btn.icon = v.icon("copy", 15, V.SUB)
+	if btn == _copy_endpoint:
+		btn.tooltip_text = _t("copied")
+		btn.add_theme_color_override("font_color", V.ACCENT)
+	var timer := btn.get_node_or_null("CopyTimer") as Timer
+	if not timer:
+		timer = Timer.new()
+		timer.name = "CopyTimer"
+		timer.one_shot = true
+		btn.add_child(timer)
+		timer.timeout.connect(_reset_copy.bind(btn))
+	timer.start(1.6)
 
 
 func _tools_page(page: VBoxContainer) -> void:

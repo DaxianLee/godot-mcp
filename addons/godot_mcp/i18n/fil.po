@@ -306,8 +306,14 @@ msgstr "Ihinto"
 msgid "update_auto"
 msgstr "Tingnan ang mga update pagbukas ng panel"
 
+msgid "update_installed"
+msgstr "Kasalukuyang bersyon"
+
 msgid "update_failed"
-msgstr "Hindi masuri ang mga update. Subukan muli mamaya."
+msgstr "Hindi masuri ang mga update"
+
+msgid "update_retry"
+msgstr "Subukan muli"
 
 msgid "update_download"
 msgstr "Buksan ang pahina ng pag-download"

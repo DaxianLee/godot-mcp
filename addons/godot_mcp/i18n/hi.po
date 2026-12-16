@@ -306,8 +306,14 @@ msgstr "रोकें"
 msgid "update_auto"
 msgstr "पैनल खोलने पर अपडेट जाँचें"
 
+msgid "update_installed"
+msgstr "मौजूदा संस्करण"
+
 msgid "update_failed"
-msgstr "अपडेट की जाँच नहीं हो सकी। बाद में फिर कोशिश करें।"
+msgstr "अपडेट की जाँच नहीं हो सकी"
+
+msgid "update_retry"
+msgstr "फिर कोशिश करें"
 
 msgid "update_download"
 msgstr "डाउनलोड पेज खोलें"

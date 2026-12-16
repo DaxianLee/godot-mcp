@@ -513,8 +513,14 @@ msgstr "Stop"
 msgid "update_auto"
 msgstr "Check for updates when the panel opens"
 
+msgid "update_installed"
+msgstr "Installed version"
+
 msgid "update_failed"
-msgstr "Could not check for updates. Try again later."
+msgstr "Update check failed"
+
+msgid "update_retry"
+msgstr "Retry"
 
 msgid "update_download"
 msgstr "Open download page"

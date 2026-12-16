@@ -1,0 +1,1 @@
+9b81730ff54f92d438438260674affded8ff60f6c3e7308a7b33c23c8d5f60a6  godot-mcp-1.0.3-universal.zip

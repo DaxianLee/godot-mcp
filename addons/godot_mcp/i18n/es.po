@@ -513,8 +513,14 @@ msgstr "Detener"
 msgid "update_auto"
 msgstr "Buscar actualizaciones al abrir el panel"
 
+msgid "update_installed"
+msgstr "Versión instalada"
+
 msgid "update_failed"
-msgstr "No se pudo comprobar si hay actualizaciones. Inténtalo más tarde."
+msgstr "No se pudo buscar actualizaciones"
+
+msgid "update_retry"
+msgstr "Reintentar"
 
 msgid "update_download"
 msgstr "Ir a descargas"

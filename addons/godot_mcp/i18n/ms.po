@@ -306,8 +306,14 @@ msgstr "Henti"
 msgid "update_auto"
 msgstr "Semak kemas kini apabila panel dibuka"
 
+msgid "update_installed"
+msgstr "Versi semasa"
+
 msgid "update_failed"
-msgstr "Tidak dapat menyemak kemas kini. Cuba lagi nanti."
+msgstr "Semakan kemas kini gagal"
+
+msgid "update_retry"
+msgstr "Cuba lagi"
 
 msgid "update_download"
 msgstr "Buka halaman muat turun"

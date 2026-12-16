@@ -513,8 +513,14 @@ msgstr "Stoppen"
 msgid "update_auto"
 msgstr "Beim Öffnen nach Updates suchen"
 
+msgid "update_installed"
+msgstr "Installierte Version"
+
 msgid "update_failed"
-msgstr "Updates konnten nicht abgerufen werden. Bitte später erneut versuchen."
+msgstr "Updateprüfung fehlgeschlagen"
+
+msgid "update_retry"
+msgstr "Erneut versuchen"
 
 msgid "update_download"
 msgstr "Zur Downloadseite"

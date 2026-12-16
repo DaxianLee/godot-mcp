@@ -513,8 +513,14 @@ msgstr "停止"
 msgid "update_auto"
 msgstr "パネルを開くときに更新を確認"
 
+msgid "update_installed"
+msgstr "現在のバージョン"
+
 msgid "update_failed"
-msgstr "更新を確認できませんでした。後でもう一度お試しください。"
+msgstr "更新を確認できません"
+
+msgid "update_retry"
+msgstr "再試行"
 
 msgid "update_download"
 msgstr "ダウンロードページを開く"

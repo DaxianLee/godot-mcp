@@ -17,6 +17,14 @@ The plugin runs locally in **native GDScript**. It works offline and needs no co
 > [!TIP]
 > **All tools work offline.** Select the vberAI logo, **Open vberAI** or the **Try Studio** card to open [vberAI Studio](https://www.vberai.com/zh-CN/studio) in your browser. The **Contact me** tab includes a WeChat QR code and email address.
 
+## Other vberAI MCP plugins
+
+| GitHub repository | Engine version | Installation |
+| --- | --- | --- |
+| [Cocos Creator 3.x ↗](https://github.com/DaxianLee/cocos-mcp-server) | 3.8+ | In **Extension Manager**, choose **Import Extension Folder** and select the extracted folder that directly contains `package.json`. |
+| [Cocos Creator 2.x ↗](https://github.com/DaxianLee/cocos2x-mcp-server) | 2.4.x | Close Creator. Copy `cocos2x-mcp-server` from the extracted package into the project’s `packages/` folder, then reopen the project. |
+| [Unity ↗](https://github.com/DaxianLee/unity-mcp-server) | 2022.3 LTS / Unity 6 | In **Package Manager → +**, choose **Add / Install package from tarball** and select the `.tgz` file without extracting it. |
+
 ## vberAI Studio · One lobby, two worlds
 
 Want to change the theme without moving the buttons? Import a PSD or Figma design into **vberAI Studio** and use AI to redraw the background, icons and buttons. Look for Join Room and Create Room in each version of the lobby.
@@ -44,7 +52,7 @@ Want to change the theme without moving the buttons? Import a PSD or Figma desig
 
 The default endpoint is `http://127.0.0.1:2000/mcp`. If the port is busy, the server tries the next ten ports in order. **Use the address shown in the dock.** The icon beside it copies the active URL.
 
-By default, the panel checks vberAI for updates when you first open it and fetches release notes in the panel language if a newer version is available. The request includes no account, device ID or project data. Under **Server**, you can turn off automatic checks or select **Check for Updates** to review a skipped release. The browser opens only when you select **Open download page**. MCP tools work offline.
+By default, the panel checks vberAI for updates when you first open it and fetches release notes in the panel language if a newer version is available. The request includes no account, device ID or project data. Under **Server**, you can turn off automatic checks or select **Check for Updates** to review a skipped release. The browser opens only when you select **Open download page**. The local MCP server and all its tools work offline, even when the update service is down. Automatic checks fail silently. If a manual check fails, select **Retry** or close the dialog.
 
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="The vberAI MCP server panel in Godot">

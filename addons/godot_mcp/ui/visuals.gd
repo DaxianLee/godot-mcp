@@ -15,7 +15,11 @@ const FIELD := Color("0b0f12")
 const EDGE := Color("384044")
 const AMBER := Color("f4cf72")
 const ICONS := {
-	"refresh": '<path d="M20 10a8 8 0 0 0-13.7-3.7L4 9m0-5v5h5M4 14a8 8 0 0 0 13.7 3.7L20 15m0 5v-5h-5"/>',
+	"refresh": '<path d="M20 10a8 8 0 0 0-14-3L3 10m0-6v6h6m-5 4a8 8 0 0 0 14 3l3-3m0 6v-6h-6"/>',
+	"verified": '<path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM7.5 12l3 3 6-6"/>',
+	"alert": '<path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 7v6m0 4v-.2"/>',
+	"notes": '<path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 8h8M8 12h8M8 16h4"/>',
+	"spinner": '<circle cx="12" cy="12" r="10" stroke-opacity=".25"/><path d="M5 5a10 10 0 0 1 14 14"/>',
 	"server": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h1M7 16.5h1"/>',
 	"tools": '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
 	"contact": '<path d="M21 11c0 5-4 8-9 8-1.4 0-2.8-.2-4-.7L3 21l1.4-5A8 8 0 0 1 3 11c0-4.8 4-8 9-8s9 3.2 9 8Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1"/>',
@@ -53,6 +57,7 @@ const ICONS := {
 var _icons := {}
 var _bold: FontVariation
 var _images := {}
+var _backdrop: ShaderMaterial
 
 
 func px(n: float) -> int:
@@ -86,6 +91,57 @@ func asset(file: String) -> Texture2D:
 
 func mono(control: Control) -> void:
 	control.add_theme_font_override("font", EditorInterface.get_editor_theme().get_font("source", "EditorFonts"))
+
+
+func spinner(parent: Control, diameter: int) -> void:
+	var ring := TextureRect.new()
+	ring.name = "UpdateSpinner"
+	ring.texture = icon("spinner", diameter, ACCENT)
+	ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ring.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ring.pivot_offset = Vector2.ONE * px(diameter) / 2.0
+	parent.add_child(ring)
+	if parent is Button:
+		ring.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT, Control.PRESET_MODE_MINSIZE, px(9))
+	if not DisplayServer.accessibility_should_reduce_animation():
+		ring.create_tween().set_loops().tween_property(ring, "rotation", TAU, 0.8).from(0.0)
+
+
+func backdrop_material() -> ShaderMaterial:
+	if DisplayServer.accessibility_should_reduce_transparency(): return null
+	if _backdrop: return _backdrop
+	_backdrop = ShaderMaterial.new()
+	_backdrop.shader = Shader.new()
+	_backdrop.shader.code = """
+		shader_type canvas_item;
+		uniform sampler2D screen : hint_screen_texture, repeat_disable, filter_linear_mipmap;
+		void fragment() {
+			vec3 blurred = textureLod(screen, SCREEN_UV, 1.6).rgb;
+			COLOR = vec4(mix(blurred, COLOR.rgb, COLOR.a), 1.0);
+		}
+	"""
+	return _backdrop
+
+
+func draw_release_art(canvas: Control, narrow: bool, rtl: bool) -> void:
+	var bounds := canvas.size
+	var left := Color("112019") if rtl else Color("151c1e")
+	var right := Color("151c1e") if rtl else Color("112019")
+	var quad := PackedVector2Array([Vector2.ZERO, Vector2.RIGHT, Vector2.ONE, Vector2.DOWN])
+	canvas.draw_polygon(Transform2D.IDENTITY.scaled(bounds) * quad, PackedColorArray([left, right, right, left]))
+	var width := bounds.x * 0.57
+	var overflow := bounds.x * (0.12 if narrow else 0.04)
+	var offset := Vector2(-overflow if rtl else bounds.x - width + overflow, (bounds.y - width * 0.5) / 2)
+	var rect := Transform2D.IDENTITY.scaled(Vector2(width, width * 0.5))
+	rect.origin = offset
+	var full := Color(Color.WHITE, 0.28 if narrow else 1.0)
+	var clear := Color(Color.WHITE, 0.0)
+	# Fade the side nearest the text without mirroring the VB mark in RTL.
+	for half in 2:
+		var uv := Transform2D(Vector2(0.5, 0), Vector2.DOWN, Vector2(half * 0.5, 0)) * quad
+		var a := clear if half == 0 and not rtl else full
+		var b := clear if half == 1 and rtl else full
+		canvas.draw_polygon(rect * uv, PackedColorArray([a, b, b, a]), uv, asset("server.png"))
 
 
 func box(bg: Color, radius := 0, x := 0, y := 0, line := Color.TRANSPARENT) -> StyleBoxFlat:

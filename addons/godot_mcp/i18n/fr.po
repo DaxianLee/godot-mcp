@@ -513,8 +513,14 @@ msgstr "Arrêter"
 msgid "update_auto"
 msgstr "Rechercher les mises à jour à l’ouverture du panneau"
 
+msgid "update_installed"
+msgstr "Version installée"
+
 msgid "update_failed"
-msgstr "Vérification impossible. Réessayez plus tard."
+msgstr "Vérification impossible"
+
+msgid "update_retry"
+msgstr "Réessayer"
 
 msgid "update_download"
 msgstr "Page de téléchargement"

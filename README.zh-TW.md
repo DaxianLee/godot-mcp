@@ -17,6 +17,14 @@
 > [!TIP]
 > **所有工具都能離線執行。** 點選 vberAI 標誌、「開啟 vberAI」或「體驗 Studio」卡片，即可在瀏覽器開啟 [vberAI Studio](https://www.vberai.com/zh-CN/studio)。
 
+## 其他 vberAI MCP 外掛程式
+
+| GitHub 儲存庫 | 引擎版本 | 安裝方式 |
+| --- | --- | --- |
+| [Cocos Creator 3.x ↗](https://github.com/DaxianLee/cocos-mcp-server) | 3.8+ | 在 **擴充功能 → 擴充功能管理器** 選擇 **匯入擴充功能資料夾**，選取解壓縮後直接包含 `package.json` 的目錄。 |
+| [Cocos Creator 2.x ↗](https://github.com/DaxianLee/cocos2x-mcp-server) | 2.4.x | 關閉 Creator，將安裝包中的 `cocos2x-mcp-server` 資料夾複製到專案的 `packages/`，再重新開啟專案。 |
+| [Unity ↗](https://github.com/DaxianLee/unity-mcp-server) | 2022.3 LTS / Unity 6 | 在 **Package Manager → +** 選擇 **Add / Install package from tarball**，直接選取 `.tgz` 檔案，無須解壓縮。 |
+
 ## vberAI Studio · 同一座遊戲大廳，從古埃及到熱帶海島
 
 想換主題又不想重排按鈕？將 PSD 或 Figma 設計稿匯入 **vberAI Studio**，用 AI 重繪背景、圖示與按鈕。看看下方兩版大廳中「加入房間」與「建立房間」的位置。
@@ -46,7 +54,7 @@
 
 預設位址為 `http://127.0.0.1:2000/mcp`。連接埠被占用時會依序嘗試接下來的 10 個連接埠。請複製面板顯示的實際位址。
 
-預設在開啟面板時向 vberAI 查詢版本，有新版時依面板語言取得更新日誌。外掛不傳送帳號、裝置識別碼或專案內容。在伺服器頁籤可關閉自動檢查或手動檢查更新。下載頁僅在點擊後開啟，離線時仍可使用 MCP 工具。
+預設在開啟面板時向 vberAI 查詢版本，有新版時依面板語言取得更新日誌。外掛不傳送帳號、裝置識別碼或專案內容。在伺服器頁籤可關閉自動檢查或手動檢查更新。下載頁僅在點擊後開啟。離線或更新伺服器無法連線時，仍可啟動本機 MCP 並使用所有工具。自動檢查失敗時不會彈出視窗，手動檢查失敗時可點選「重試」或關閉視窗。
 
 <p align="center">
   <img src="docs/assets/zh-server.png" width="650" alt="vberAI · Godot MCP">

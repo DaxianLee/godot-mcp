@@ -306,8 +306,14 @@ msgstr "หยุด"
 msgid "update_auto"
 msgstr "ตรวจหาการอัปเดตเมื่อเปิดแผง"
 
+msgid "update_installed"
+msgstr "เวอร์ชันปัจจุบัน"
+
 msgid "update_failed"
-msgstr "ตรวจหาการอัปเดตไม่สำเร็จ โปรดลองอีกครั้งภายหลัง"
+msgstr "ตรวจหาการอัปเดตไม่สำเร็จ"
+
+msgid "update_retry"
+msgstr "ลองอีกครั้ง"
 
 msgid "update_download"
 msgstr "เปิดหน้าดาวน์โหลด"

@@ -22,9 +22,13 @@ Checks the 11 localized READMEs, images, configuration examples, 20 panel locale
 python3 tests/integration/test_updates.py --godot godot
 ```
 
-使用 Python 3.10+ 和 Godot 图形编辑器。脚本创建临时项目，将该副本的更新接口指向本机模拟服务，并拦截打开浏览器的操作。测试覆盖自动和手动检查、更新日志与语言回退、跳过版本、关闭自动检查、下载地址校验、超时与取消。不会访问线上更新服务或安装插件。
+使用 Python 3.10+ 和 Godot 图形编辑器。脚本在临时项目中使用本机模拟更新服务，拦截浏览器和剪贴板操作。测试覆盖自动与手动检查、原窗重试、重复请求、日志与语言回退、跨项目跳过版本、下载地址校验、超时与取消。还会在临时端口启停本机 MCP 服务，检查复制提示能否及时清除。不会访问线上更新服务或安装插件。
 
-Use Python 3.10+ and a graphical Godot editor. The runner points a disposable copy at a loopback feed and intercepts browser launches. It tests automatic and manual checks, localized notes and fallback, skipped releases, saved preferences, download links, timeouts and cancellation. It does not contact the live update service or install updates.
+Use Python 3.10+ and a graphical Godot editor. The runner points a disposable copy at a loopback feed and intercepts browser and clipboard operations. It tests automatic and manual checks, retries in the same dialog, duplicate requests, localized notes and fallback, skipped releases across projects, download links, timeouts and cancellation. It also restarts a local MCP server on a temporary port to verify that copy feedback clears. It does not contact the live update service or install updates.
+
+启动时，模拟更新服务会延迟响应。测试会在请求仍未完成时启动本机 MCP，通过 HTTP 初始化连接、列出工具并调用 `editor_status.get_info`。检查超时、服务返回 503、服务停止监听及关闭手动检查失败弹窗后，都会重复验证这三项操作。
+
+The feed delays its first response. While that check is pending, the test starts the local MCP server, initializes a connection over HTTP, lists tools and calls `editor_status.get_info`. It repeats these checks after a timeout, an HTTP 503, a refused connection and dismissal of a failed manual check.
 
 ## 全量动作测试 / Full action matrix
 

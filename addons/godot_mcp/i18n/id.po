@@ -306,8 +306,14 @@ msgstr "Hentikan"
 msgid "update_auto"
 msgstr "Periksa pembaruan saat panel dibuka"
 
+msgid "update_installed"
+msgstr "Versi terpasang"
+
 msgid "update_failed"
-msgstr "Gagal memeriksa pembaruan. Coba lagi nanti."
+msgstr "Gagal memeriksa pembaruan"
+
+msgid "update_retry"
+msgstr "Coba lagi"
 
 msgid "update_download"
 msgstr "Buka halaman unduhan"

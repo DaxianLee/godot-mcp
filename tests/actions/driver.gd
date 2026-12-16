@@ -60,6 +60,8 @@ func _process(_delta: float) -> void:
 		get_tree().quit()
 		return
 	if not FileAccess.file_exists("res://.ready"): return
+	if FileAccess.file_exists("res://.wait-for-scan") and not EditorInterface.get_resource_filesystem().is_scanning():
+		DirAccess.remove_absolute("res://.wait-for-scan")
 	var change := false
 	var playing := EditorInterface.is_playing_scene()
 	var running := EditorInterface.get_playing_scene()

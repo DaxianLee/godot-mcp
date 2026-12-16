@@ -80,7 +80,7 @@ def check_panel():
     assert {p.stem for p in (ADDON / "i18n").glob("*.po")} == set(locales)
     required = {"open_studio", "contact_title", "contact_note", "contact_qr", "debug_help", "startup_help"}
     required |= {"studio_title", "studio_summary", "studio_action"}
-    required |= {"update_auto", "check_for_updates", "update_checking", "update_available_title",
+    required |= {"update_auto", "update_installed", "update_retry", "check_for_updates", "update_checking", "update_available_title",
                  "update_changelog", "update_changelog_empty", "update_skip_version",
                  "update_download", "update_close", "update_no_update", "update_failed"}
     required |= {prefix + name for prefix in ("tab_", "short_") for name in ("server", "tools", "config", "contact")}

@@ -306,8 +306,14 @@ msgstr "إيقاف"
 msgid "update_auto"
 msgstr "التحقق من التحديثات عند فتح اللوحة"
 
+msgid "update_installed"
+msgstr "الإصدار الحالي"
+
 msgid "update_failed"
-msgstr "تعذّر التحقق من التحديثات. حاول لاحقًا."
+msgstr "تعذّر التحقق من التحديثات"
+
+msgid "update_retry"
+msgstr "إعادة المحاولة"
 
 msgid "update_download"
 msgstr "فتح صفحة التنزيل"

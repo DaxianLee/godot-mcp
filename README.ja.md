@@ -17,6 +17,14 @@
 > [!TIP]
 > **すべてのツールをオフラインで使えます。** Godot 標準の GDScript で動作し、ビルドも別プロセスの起動も不要です。vberAI ロゴ、**vberAI を開く** ボタン、**Studio を試す** カードのいずれかをクリックすると、ブラウザーで [vberAI Studio](https://www.vberai.com/zh-CN/studio) が開きます。
 
+## その他の vberAI MCP プラグイン
+
+| GitHub リポジトリ | エンジンのバージョン | インストール方法 |
+| --- | --- | --- |
+| [Cocos Creator 3.x ↗](https://github.com/DaxianLee/cocos-mcp-server) | 3.8+ | **Extension Manager** で **Import Extension Folder** を選び、展開したフォルダーのうち `package.json` が直下にあるものを指定します。 |
+| [Cocos Creator 2.x ↗](https://github.com/DaxianLee/cocos2x-mcp-server) | 2.4.x | Creator を閉じ、展開した `cocos2x-mcp-server` フォルダーをプロジェクトの `packages/` にコピーして、プロジェクトを開き直します。 |
+| [Unity ↗](https://github.com/DaxianLee/unity-mcp-server) | 2022.3 LTS / Unity 6 | **Package Manager → +** で **Add / Install package from tarball** を選び、`.tgz` ファイルを展開せずに指定します。 |
+
 ## vberAI Studio · 同じロビーを古代エジプトから南の島へ
 
 ボタンの配置を保ったままテーマを変えてみませんか。PSD や Figma のデザインを **vberAI Studio** に取り込み、AI で背景やアイコン、ボタンを描き替えられます。
@@ -46,7 +54,7 @@
 
 既定の接続先は `http://127.0.0.1:2000/mcp` です。ポートが使用中の場合は、続く 10 個のポートを順番に試します。パネルに表示された接続先をコピーしてください。
 
-既定ではパネルを開くと vberAI に更新を問い合わせ、新版がある場合はパネルの言語で変更履歴を取得します。アカウント、端末 ID、プロジェクトの内容は送信しません。サーバータブで自動確認を無効にしたり、手動で確認したりできます。ダウンロードページはクリック時のみ開きます。MCP はオフラインでも動作します。
+既定ではパネルを開くと vberAI に更新を問い合わせ、新版がある場合はパネルの言語で変更履歴を取得します。アカウント、端末 ID、プロジェクトの内容は送信しません。サーバータブで自動確認を無効にしたり、手動で確認したりできます。ダウンロードページはクリック時のみ開きます。オフラインでもローカルの MCP サーバーを起動し、すべてのツールを使えます。自動確認に失敗してもダイアログは表示されません。手動確認に失敗した場合は「再試行」を選ぶか、ダイアログを閉じてください。
 
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">

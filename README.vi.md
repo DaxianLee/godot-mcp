@@ -17,6 +17,14 @@
 > [!TIP]
 > **Mọi công cụ đều hoạt động ngoại tuyến.** Tiện ích dùng GDScript có sẵn trong Godot, không cần biên dịch hay chạy máy chủ riêng. Nhấn vào logo vberAI, nút **Mở vberAI** hoặc thẻ **Thử Studio** để mở [vberAI Studio](https://www.vberai.com/zh-CN/studio) trong trình duyệt.
 
+## Các plugin MCP khác của vberAI
+
+| Kho mã GitHub | Phiên bản engine | Cách cài đặt |
+| --- | --- | --- |
+| [Cocos Creator 3.x ↗](https://github.com/DaxianLee/cocos-mcp-server) | 3.8+ | Trong **Extension Manager**, chọn **Import Extension Folder** rồi chọn thư mục đã giải nén có tệp `package.json` ngay bên trong. |
+| [Cocos Creator 2.x ↗](https://github.com/DaxianLee/cocos2x-mcp-server) | 2.4.x | Đóng Creator, sao chép thư mục `cocos2x-mcp-server` đã giải nén vào `packages/` của dự án rồi mở lại dự án. |
+| [Unity ↗](https://github.com/DaxianLee/unity-mcp-server) | 2022.3 LTS / Unity 6 | Trong **Package Manager → +**, chọn **Add / Install package from tarball** rồi chọn tệp `.tgz` mà không giải nén. |
+
 ## vberAI Studio · Một sảnh game, hai thế giới
 
 Muốn đổi chủ đề mà vẫn giữ vị trí các nút? Nhập PSD hoặc thiết kế Figma vào **vberAI Studio** rồi dùng AI vẽ lại nền, biểu tượng và nút.
@@ -46,7 +54,7 @@ Muốn đổi chủ đề mà vẫn giữ vị trí các nút? Nhập PSD hoặc
 
 Địa chỉ mặc định là `http://127.0.0.1:2000/mcp`. Nếu cổng đang bận, tiện ích sẽ lần lượt thử mười cổng tiếp theo. Hãy sao chép địa chỉ thực tế trên bảng điều khiển.
 
-Theo mặc định, khi mở bảng điều khiển, tiện ích sẽ kiểm tra phiên bản trên vberAI và yêu cầu nhật ký thay đổi theo ngôn ngữ giao diện nếu có bản mới. Tiện ích không gửi tài khoản, mã thiết bị hay nội dung dự án. Trong thẻ máy chủ, bạn có thể tắt kiểm tra tự động hoặc kiểm tra thủ công. Trang tải xuống chỉ mở khi bạn nhấp vào. MCP vẫn hoạt động ngoại tuyến.
+Theo mặc định, khi mở bảng điều khiển, tiện ích sẽ kiểm tra phiên bản trên vberAI và yêu cầu nhật ký thay đổi theo ngôn ngữ giao diện nếu có bản mới. Tiện ích không gửi tài khoản, mã thiết bị hay nội dung dự án. Trong thẻ máy chủ, bạn có thể tắt kiểm tra tự động hoặc kiểm tra thủ công. Trang tải xuống chỉ mở khi bạn nhấp vào. Máy chủ MCP cục bộ và tất cả công cụ vẫn hoạt động ngoại tuyến. Nếu kiểm tra tự động thất bại, tiện ích không mở hộp thoại. Nếu kiểm tra thủ công thất bại, bạn có thể chọn **Thử lại** hoặc đóng cửa sổ.
 
 <p align="center">
   <img src="docs/assets/en-server.png" width="650" alt="vberAI · Godot MCP">
