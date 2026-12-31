@@ -342,7 +342,7 @@ func _set_setting(setting: String, value) -> Dictionary:
 	if setting.is_empty():
 		return _error("Setting path is required")
 
-	ProjectSettings.set_setting(setting, value)
+	value = _write_setting(ProjectSettings, setting, value)
 	var error = ProjectSettings.save()
 
 	if error != OK:
@@ -361,7 +361,7 @@ func _reset_setting(setting: String) -> Dictionary:
 	if not ProjectSettings.has_setting(setting):
 		return _error("Setting not found: %s" % setting)
 
-	ProjectSettings.set_setting(setting, null)
+	_write_setting(ProjectSettings, setting, null)
 	var error = ProjectSettings.save()
 
 	if error != OK:

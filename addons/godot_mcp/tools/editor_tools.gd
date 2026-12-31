@@ -109,14 +109,14 @@ ACTIONS:
 - reset: Reset setting to default
 
 COMMON SETTINGS:
-- interface/theme/preset: Editor theme
-- interface/editor/font_size: Font size
+- interface/theme/color_preset: Editor theme
+- interface/editor/fonts/main_font_size: Font size
 - text_editor/theme/highlighting/background_color: Script editor background
 - filesystem/file_dialog/show_hidden_files: Show hidden files
 
 EXAMPLES:
-- Get font size: {"action": "get", "setting": "interface/editor/font_size"}
-- Set font size: {"action": "set", "setting": "interface/editor/font_size", "value": 16}
+- Get font size: {"action": "get", "setting": "interface/editor/fonts/main_font_size"}
+- Set font size: {"action": "set", "setting": "interface/editor/fonts/main_font_size", "value": 16}
 - List interface settings: {"action": "list_category", "category": "interface"}""",
 			"inputSchema": {
 				"type": "object",
@@ -419,8 +419,24 @@ func _get_editor_info() -> Dictionary:
 
 
 func _get_main_screen() -> Dictionary:
-	var main := EditorInterface.get_editor_main_screen()
 	var available := ["2D", "3D", "Script", "AssetLib"]
+	if EditorInterface.has_method("get_dock_by_name"):
+		# In 4.8 the legacy container no longer holds the built-in screens.
+		# Find the main tabs via a docked screen, ignoring floating windows.
+		for title: String in ["2D", "3D", "Script", "Game", "Asset Store"]:
+			var dock := EditorInterface.call("get_dock_by_name", title) as Control
+			if not dock: continue
+			var tabs := dock.get_parent() as TabContainer
+			if not tabs or not tabs.is_class("EditorMainScreen"): continue
+			var active := tabs.get_current_tab_control()
+			if not active: break
+			var current := str(active.get("title")) if "title" in active else ""
+			if current.is_empty(): current = str(active.name)
+			if current == "Asset Store": current = "AssetLib"
+			return _success({"screen": current, "available": available})
+		return _error("No visible editor screen")
+
+	var main := EditorInterface.get_editor_main_screen()
 	for panel in main.get_children():
 		if not panel is Control or not panel.visible: continue
 		var screen := str(panel.name)
@@ -442,7 +458,11 @@ func _set_main_screen(screen: String) -> Dictionary:
 	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	EditorInterface.set_main_screen_editor(screen)
+	# The AssetLib tab was renamed in 4.7, before the dock API arrived in 4.8.
+	var target := screen
+	if screen == "AssetLib" and Engine.get_version_info().hex >= 0x040700:
+		target = "Asset Store"
+	EditorInterface.set_main_screen_editor(target)
 
 	return _success({"screen": screen}, "Switched to %s editor" % screen)
 
@@ -466,6 +486,25 @@ func _set_distraction_free(enabled: bool) -> Dictionary:
 
 
 # ==================== SETTINGS ====================
+
+# 4.7 moved settings into subcategories. Writing to a missing key silently
+# creates an unused preference. Also accept the font_size key from older MCP examples.
+const EDITOR_SETTING_PATHS := [
+	["interface/editor/fonts/main_font_size", "interface/editor/main_font_size", "interface/editor/font_size"],
+	["interface/editor/fonts/code_font_size", "interface/editor/code_font_size"],
+	["interface/editor/localization/editor_language", "interface/editor/editor_language"],
+	["interface/theme/color_preset", "interface/theme/preset"],
+]
+
+
+func _editor_setting_path(settings: EditorSettings, key: String) -> String:
+	for paths in EDITOR_SETTING_PATHS:
+		if key not in paths: continue
+		for path in paths:
+			if settings.has_setting(path):
+				return path
+	return key
+
 
 func _execute_settings(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
@@ -494,6 +533,7 @@ func _get_editor_setting(setting: String) -> Dictionary:
 	if not editor_settings:
 		return _error("Editor settings not available")
 
+	setting = _editor_setting_path(editor_settings, setting)
 	if not editor_settings.has_setting(setting):
 		return _error("Setting not found: %s" % setting)
 
@@ -514,7 +554,8 @@ func _set_editor_setting(setting: String, value) -> Dictionary:
 	if not editor_settings:
 		return _error("Editor settings not available")
 
-	editor_settings.set_setting(setting, value)
+	setting = _editor_setting_path(editor_settings, setting)
+	value = _write_setting(editor_settings, setting, value)
 
 	return _success({
 		"setting": setting,
@@ -559,11 +600,11 @@ func _reset_editor_setting(setting: String) -> Dictionary:
 	if not editor_settings:
 		return _error("Editor settings not available")
 
+	setting = _editor_setting_path(editor_settings, setting)
 	if not editor_settings.has_setting(setting):
 		return _error("Setting not found: %s" % setting)
 
-	# Set to null to reset
-	editor_settings.set_setting(setting, null)
+	_write_setting(editor_settings, setting, null)
 
 	return _success({"setting": setting}, "Editor setting reset")
 

@@ -53,6 +53,20 @@ def project(s):
     s.check(s(info, "get_settings", setting=setting).get("value") == 13, "setting not saved")
     s(cfg, "list_category", category="mcp_fixture")
     s(cfg, "reset", setting=setting)
+    if not s.reference:
+        s.reject(info, "get_settings", setting=setting)
+        ticks = "physics/common/physics_ticks_per_second"
+        default = s(info, "get_settings", setting=ticks)["value"]
+        s(cfg, "set", setting=ticks, value=default + 1)
+        actual = s(info, "get_settings", setting=ticks).get("value")
+        s.check(isinstance(actual, int) and actual == default + 1, "lost integer setting type", (cfg, "set"))
+        s(cfg, "reset", setting=ticks)
+        s.check(s(info, "get_settings", setting=ticks).get("value") == default, "built-in setting removed", (cfg, "reset"))
+        color = "rendering/environment/defaults/default_clear_color"
+        s(cfg, "set", setting=color, value=dict(r=0.5, g=0.25, b=0.5, a=1))
+        s.check("environment/defaults/default_clear_color=Color(" in (s.project / "project.godot").read_text(),
+                "clear color was not saved as a Color")
+        s(cfg, "reset", setting=color)
     s(inp, "add_action", name="probe")
     s(inp, "add_binding", name="probe", type="key", key="Space")
     s(inp, "list_actions")
@@ -519,7 +533,17 @@ def geometry(s):
     s(m, "set_custom_data", index=1, custom_data=color, **b)
     s(m, "set_visible_count", count=3, **b)
     s(m, "populate_random", count=5, bounds=dict(x=4, y=2, z=8), **b)
-    s.many(m, "get_info clear", **b)
+    s.check(s(m, "get_info", **b)["visible_instance_count"] == 3, "lost visible limit on growth")
+    s(m, "set_instance_count", count=2, use_colors=True, use_custom_data=True, **b)
+    s.check(s(m, "get_info", **b)["visible_instance_count"] == 2, "visible limit exceeds resized buffer")
+    s.reject(m, "set_visible_count", count=3, **b)
+    s.reject(m, "set_visible_count", count=-2, **b)
+    s.reject(m, "populate_random", count=-1, **b)
+    s(m, "populate_random", count=1, **b)
+    s.check(s(m, "get_info", **b)["visible_instance_count"] == 1, "random fill left a stale limit")
+    s(m, "clear", **b)
+    empty = s(m, "get_info", **b)
+    s.check(empty["instance_count"] == 0 and empty["visible_instance_count"] == -1, "invalid cleared MultiMesh")
     s("scene_management", "save")
 
 
@@ -552,7 +576,19 @@ def physics(s):
     s(j, "set_nodes", path="Joint", node_a="../Pin", node_b="../Object")
     s(j, "set_param", path="Joint", param="softness", value=0.1)
     s(j, "get_param", path="Joint", param="softness")
-    s(j, "get_info", path="Joint")
+    s.check(s(j, "get_info", path="Joint")["node_b"] == "../Object", "relative joint path changed")
+    s(b, "create", type="static_body_3d", name="Anchor", parent=".")
+    s(j, "create", type="hinge_joint_3d", name="Hinge", parent=".")
+    s(j, "set_nodes", path="Hinge", node_a="Body", node_b="/root/Physics/Anchor")
+    joint = s(j, "get_info", path="Hinge")
+    s.check((joint["node_a"], joint["node_b"]) == ("../Body", "../Anchor"), "expected joint-relative body paths")
+    s.reject(j, "set_nodes", path="Hinge", node_a="Anchor", node_b="Pin")
+    s.reject(j, "set_nodes", path="Hinge", node_a="Anchor", node_b="Missing")
+    s.check(s(j, "get_info", path="Hinge") == joint, "invalid body changed the other endpoint")
+    for path in ("Joint", "Hinge"):
+        s(j, "set_param", path=path, param="angular_limit/lower", value=-0.5)
+        value = s(j, "get_param", path=path, param="angular_limit/lower").get("value")
+        s.check(value == -0.5, f"angular limit did not round-trip on {path}")
     s(q, "raycast", mode="2d", **{"from": dict(x=1, y=-4), "to": dict(x=1, y=5)})
     s(q, "point_check", mode="2d", point=dict(x=1, y=1))
     s.many(q, "intersect_shape shape_cast get_rest_info", path="Object/Hit", motion=dict(x=1, y=2))
@@ -664,9 +700,11 @@ def editor(s):
     status, settings, undo, plugin, inspector, fs = ("editor_" + k for k in
         "status settings undo_redo plugin inspector filesystem".split())
     s(status, "get_info")
-    s(status, "set_main_screen", screen="2D")
-    time.sleep(0.2)
-    s.check(s(status, "get_main_screen").get("screen") == "2D", "active screen not reported")
+    screens = ("2D",) if s.reference else ("3D", "Script", "AssetLib", "2D")
+    for screen in screens:
+        s(status, "set_main_screen", screen=screen)
+        time.sleep(0.2)
+        s.check(s(status, "get_main_screen").get("screen") == screen, f"active screen should be {screen}")
     s(status, "set_distraction_free", enabled=True)
     s.check(s(status, "get_distraction_free").get("enabled"), "distraction-free mode unchanged")
     s(status, "set_distraction_free", enabled=False)
@@ -675,6 +713,18 @@ def editor(s):
     s.check(s(settings, "get", setting=key).get("value") == 25, "editor setting missing")
     s(settings, "list_category", category="fixture_mcp")
     s(settings, "reset", setting=key)
+    if not s.reference:
+        s.reject(settings, "get", setting=key)
+        interface = s(settings, "list_category", category="interface/editor")["settings"]
+        font = next(k for k in interface if k.endswith("/main_font_size"))
+        alias = "interface/editor/font_size"
+        s(settings, "set", setting=alias, value=interface[font] + 1)
+        actual = s(settings, "get", setting=font).get("value")
+        s.check(isinstance(actual, int) and actual == interface[font] + 1, "font alias did not update native setting")
+        s(settings, "reset", setting=alias)
+        s.check(s(settings, "get", setting=font).get("value") == interface[font], "font default not restored")
+        for key in (alias, "interface/editor/main_font_size", "interface/editor/fonts/main_font_size"):
+            s.check(s(settings, "get", setting=key).get("value") == interface[font], f"unresolved font key: {key}")
     s(plugin, "list")
     if not s.reference:
         s(plugin, "enable", plugin="sample")

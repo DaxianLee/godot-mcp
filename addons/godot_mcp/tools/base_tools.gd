@@ -653,6 +653,21 @@ func _serialize_value(value) -> Variant:
 			return value
 
 
+func _write_setting(settings: Object, key: String, value: Variant) -> Variant:
+	# A null write removes the key. Only erase settings that have no engine default.
+	if value == null and settings.property_can_revert(key):
+		value = settings.property_get_revert(key)
+	elif settings.has_setting(key):
+		# These settings store the incoming Variant as-is, including JSON floats and dictionaries.
+		var current = settings.get_setting(key)
+		if current is int and value is float and value == floor(value):
+			value = int(value)
+		elif current is Color and value is Dictionary:
+			value = _deserialize_value(value, current)
+	settings.set_setting(key, value)
+	return value
+
+
 func _deserialize_value(value, reference):
 	"""Convert JSON values to Godot types based on reference type (matching Godot's Variant types)"""
 
