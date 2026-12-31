@@ -419,8 +419,24 @@ func _get_editor_info() -> Dictionary:
 
 
 func _get_main_screen() -> Dictionary:
-	var main := EditorInterface.get_editor_main_screen()
 	var available := ["2D", "3D", "Script", "AssetLib"]
+	if EditorInterface.has_method("get_dock_by_name"):
+		# In 4.8 the legacy container no longer holds the built-in screens.
+		# Find the main tabs via a docked screen, ignoring floating windows.
+		for title: String in ["2D", "3D", "Script", "Game", "Asset Store"]:
+			var dock := EditorInterface.call("get_dock_by_name", title) as Control
+			if not dock: continue
+			var tabs := dock.get_parent() as TabContainer
+			if not tabs or not tabs.is_class("EditorMainScreen"): continue
+			var active := tabs.get_current_tab_control()
+			if not active: break
+			var current := str(active.get("title")) if "title" in active else ""
+			if current.is_empty(): current = str(active.name)
+			if current == "Asset Store": current = "AssetLib"
+			return _success({"screen": current, "available": available})
+		return _error("No visible editor screen")
+
+	var main := EditorInterface.get_editor_main_screen()
 	for panel in main.get_children():
 		if not panel is Control or not panel.visible: continue
 		var screen := str(panel.name)
@@ -442,7 +458,11 @@ func _set_main_screen(screen: String) -> Dictionary:
 	if not Engine.is_editor_hint():
 		return _error("Editor interface not available")
 
-	EditorInterface.set_main_screen_editor(screen)
+	# The AssetLib tab was renamed in 4.7, before the dock API arrived in 4.8.
+	var target := screen
+	if screen == "AssetLib" and Engine.get_version_info().hex >= 0x040700:
+		target = "Asset Store"
+	EditorInterface.set_main_screen_editor(target)
 
 	return _success({"screen": screen}, "Switched to %s editor" % screen)
 

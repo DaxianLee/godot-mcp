@@ -664,9 +664,11 @@ def editor(s):
     status, settings, undo, plugin, inspector, fs = ("editor_" + k for k in
         "status settings undo_redo plugin inspector filesystem".split())
     s(status, "get_info")
-    s(status, "set_main_screen", screen="2D")
-    time.sleep(0.2)
-    s.check(s(status, "get_main_screen").get("screen") == "2D", "active screen not reported")
+    screens = ("2D",) if s.reference else ("3D", "Script", "AssetLib", "2D")
+    for screen in screens:
+        s(status, "set_main_screen", screen=screen)
+        time.sleep(0.2)
+        s.check(s(status, "get_main_screen").get("screen") == screen, f"active screen should be {screen}")
     s(status, "set_distraction_free", enabled=True)
     s.check(s(status, "get_distraction_free").get("enabled"), "distraction-free mode unchanged")
     s(status, "set_distraction_free", enabled=False)
