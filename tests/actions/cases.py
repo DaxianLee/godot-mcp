@@ -53,6 +53,20 @@ def project(s):
     s.check(s(info, "get_settings", setting=setting).get("value") == 13, "setting not saved")
     s(cfg, "list_category", category="mcp_fixture")
     s(cfg, "reset", setting=setting)
+    if not s.reference:
+        s.reject(info, "get_settings", setting=setting)
+        ticks = "physics/common/physics_ticks_per_second"
+        default = s(info, "get_settings", setting=ticks)["value"]
+        s(cfg, "set", setting=ticks, value=default + 1)
+        actual = s(info, "get_settings", setting=ticks).get("value")
+        s.check(isinstance(actual, int) and actual == default + 1, "lost integer setting type", (cfg, "set"))
+        s(cfg, "reset", setting=ticks)
+        s.check(s(info, "get_settings", setting=ticks).get("value") == default, "built-in setting removed", (cfg, "reset"))
+        color = "rendering/environment/defaults/default_clear_color"
+        s(cfg, "set", setting=color, value=dict(r=0.5, g=0.25, b=0.5, a=1))
+        s.check("environment/defaults/default_clear_color=Color(" in (s.project / "project.godot").read_text(),
+                "clear color was not saved as a Color")
+        s(cfg, "reset", setting=color)
     s(inp, "add_action", name="probe")
     s(inp, "add_binding", name="probe", type="key", key="Space")
     s(inp, "list_actions")
@@ -677,6 +691,18 @@ def editor(s):
     s.check(s(settings, "get", setting=key).get("value") == 25, "editor setting missing")
     s(settings, "list_category", category="fixture_mcp")
     s(settings, "reset", setting=key)
+    if not s.reference:
+        s.reject(settings, "get", setting=key)
+        interface = s(settings, "list_category", category="interface/editor")["settings"]
+        font = next(k for k in interface if k.endswith("/main_font_size"))
+        alias = "interface/editor/font_size"
+        s(settings, "set", setting=alias, value=interface[font] + 1)
+        actual = s(settings, "get", setting=font).get("value")
+        s.check(isinstance(actual, int) and actual == interface[font] + 1, "font alias did not update native setting")
+        s(settings, "reset", setting=alias)
+        s.check(s(settings, "get", setting=font).get("value") == interface[font], "font default not restored")
+        for key in (alias, "interface/editor/main_font_size", "interface/editor/fonts/main_font_size"):
+            s.check(s(settings, "get", setting=key).get("value") == interface[font], f"unresolved font key: {key}")
     s(plugin, "list")
     if not s.reference:
         s(plugin, "enable", plugin="sample")

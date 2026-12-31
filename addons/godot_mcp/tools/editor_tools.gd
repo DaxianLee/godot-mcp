@@ -109,14 +109,14 @@ ACTIONS:
 - reset: Reset setting to default
 
 COMMON SETTINGS:
-- interface/theme/preset: Editor theme
-- interface/editor/font_size: Font size
+- interface/theme/color_preset: Editor theme
+- interface/editor/fonts/main_font_size: Font size
 - text_editor/theme/highlighting/background_color: Script editor background
 - filesystem/file_dialog/show_hidden_files: Show hidden files
 
 EXAMPLES:
-- Get font size: {"action": "get", "setting": "interface/editor/font_size"}
-- Set font size: {"action": "set", "setting": "interface/editor/font_size", "value": 16}
+- Get font size: {"action": "get", "setting": "interface/editor/fonts/main_font_size"}
+- Set font size: {"action": "set", "setting": "interface/editor/fonts/main_font_size", "value": 16}
 - List interface settings: {"action": "list_category", "category": "interface"}""",
 			"inputSchema": {
 				"type": "object",
@@ -487,6 +487,25 @@ func _set_distraction_free(enabled: bool) -> Dictionary:
 
 # ==================== SETTINGS ====================
 
+# 4.7 moved settings into subcategories. Writing to a missing key silently
+# creates an unused preference. Also accept the font_size key from older MCP examples.
+const EDITOR_SETTING_PATHS := [
+	["interface/editor/fonts/main_font_size", "interface/editor/main_font_size", "interface/editor/font_size"],
+	["interface/editor/fonts/code_font_size", "interface/editor/code_font_size"],
+	["interface/editor/localization/editor_language", "interface/editor/editor_language"],
+	["interface/theme/color_preset", "interface/theme/preset"],
+]
+
+
+func _editor_setting_path(settings: EditorSettings, key: String) -> String:
+	for paths in EDITOR_SETTING_PATHS:
+		if key not in paths: continue
+		for path in paths:
+			if settings.has_setting(path):
+				return path
+	return key
+
+
 func _execute_settings(args: Dictionary) -> Dictionary:
 	var action = args.get("action", "")
 
@@ -514,6 +533,7 @@ func _get_editor_setting(setting: String) -> Dictionary:
 	if not editor_settings:
 		return _error("Editor settings not available")
 
+	setting = _editor_setting_path(editor_settings, setting)
 	if not editor_settings.has_setting(setting):
 		return _error("Setting not found: %s" % setting)
 
@@ -534,7 +554,8 @@ func _set_editor_setting(setting: String, value) -> Dictionary:
 	if not editor_settings:
 		return _error("Editor settings not available")
 
-	editor_settings.set_setting(setting, value)
+	setting = _editor_setting_path(editor_settings, setting)
+	value = _write_setting(editor_settings, setting, value)
 
 	return _success({
 		"setting": setting,
@@ -579,11 +600,11 @@ func _reset_editor_setting(setting: String) -> Dictionary:
 	if not editor_settings:
 		return _error("Editor settings not available")
 
+	setting = _editor_setting_path(editor_settings, setting)
 	if not editor_settings.has_setting(setting):
 		return _error("Setting not found: %s" % setting)
 
-	# Set to null to reset
-	editor_settings.set_setting(setting, null)
+	_write_setting(editor_settings, setting, null)
 
 	return _success({"setting": setting}, "Editor setting reset")
 
