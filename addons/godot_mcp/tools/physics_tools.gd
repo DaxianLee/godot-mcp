@@ -130,7 +130,7 @@ JOINT TYPES (2D):
 EXAMPLES (3D):
 - Create hinge: {"action": "create", "type": "hinge_joint_3d", "parent": "Scene", "name": "DoorHinge"}
 - Set nodes 3D: {"action": "set_nodes", "path": "DoorHinge", "node_a": "Wall", "node_b": "Door"}
-- Set param: {"action": "set_param", "path": "DoorHinge", "param": "angular_limit/lower", "value": -90}
+- Set param: {"action": "set_param", "path": "DoorHinge", "param": "angular_limit/lower", "value": -1.5707963}
 
 EXAMPLES (2D):
 - Create pin: {"action": "create", "type": "pin_joint_2d", "parent": "Scene", "name": "Pivot"}
@@ -163,11 +163,11 @@ EXAMPLES (2D):
 					},
 					"node_a": {
 						"type": "string",
-						"description": "First body path"
+						"description": "First body path, relative to the scene or joint"
 					},
 					"node_b": {
 						"type": "string",
-						"description": "Second body path"
+						"description": "Second body path, relative to the scene or joint"
 					},
 					"param": {
 						"type": "string",
@@ -940,15 +940,28 @@ func _set_joint_nodes(path: String, node_a_path: String, node_b_path: String) ->
 	if not (node is Joint2D or node is Joint3D):
 		return _error("Node is not a Joint")
 
-	if not node_a_path.is_empty():
-		node.node_a = NodePath(node_a_path)
-	if not node_b_path.is_empty():
-		node.node_b = NodePath(node_b_path)
+	# Resolve scene paths and existing joint-relative paths before changing either endpoint.
+	var root := _get_edited_scene_root()
+	var targets := {"node_a": node_a_path, "node_b": node_b_path}
+	var paths := {}
+	for key in targets:
+		var target: String = targets[key]
+		if target.is_empty(): continue
+		var body := _find_node_by_path(target)
+		if not body and not target.begins_with("/"):
+			body = node.get_node_or_null(NodePath(target))
+		if not body or (body != root and not root.is_ancestor_of(body)):
+			return _error("Body not found in edited scene: %s" % target)
+		if (node is Joint2D and not body is PhysicsBody2D) or (node is Joint3D and not body is PhysicsBody3D):
+			return _error("Expected a matching physics body: %s" % target)
+		paths[key] = node.get_path_to(body)
+	for key in paths:
+		node.set(key, paths[key])
 
 	return _success({
 		"path": path,
-		"node_a": node_a_path,
-		"node_b": node_b_path
+		"node_a": str(node.node_a),
+		"node_b": str(node.node_b)
 	}, "Joint nodes set")
 
 
@@ -962,8 +975,8 @@ func _set_joint_param(path: String, param: String, value) -> Dictionary:
 	if not node:
 		return _error("Node not found: %s" % path)
 
-	# Convert path-style param to property
-	var prop_name = param.replace("/", "_")
+	# 3D joints expose paths such as angular_limit/lower. Some 2D properties use underscores.
+	var prop_name := param if param in node else param.replace("/", "_")
 
 	if not prop_name in node:
 		return _error("Parameter not found: %s" % param)
@@ -987,7 +1000,7 @@ func _get_joint_param(path: String, param: String) -> Dictionary:
 	if not node:
 		return _error("Node not found: %s" % path)
 
-	var prop_name = param.replace("/", "_")
+	var prop_name := param if param in node else param.replace("/", "_")
 
 	if not prop_name in node:
 		return _error("Parameter not found: %s" % param)
