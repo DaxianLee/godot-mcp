@@ -533,7 +533,17 @@ def geometry(s):
     s(m, "set_custom_data", index=1, custom_data=color, **b)
     s(m, "set_visible_count", count=3, **b)
     s(m, "populate_random", count=5, bounds=dict(x=4, y=2, z=8), **b)
-    s.many(m, "get_info clear", **b)
+    s.check(s(m, "get_info", **b)["visible_instance_count"] == 3, "lost visible limit on growth")
+    s(m, "set_instance_count", count=2, use_colors=True, use_custom_data=True, **b)
+    s.check(s(m, "get_info", **b)["visible_instance_count"] == 2, "visible limit exceeds resized buffer")
+    s.reject(m, "set_visible_count", count=3, **b)
+    s.reject(m, "set_visible_count", count=-2, **b)
+    s.reject(m, "populate_random", count=-1, **b)
+    s(m, "populate_random", count=1, **b)
+    s.check(s(m, "get_info", **b)["visible_instance_count"] == 1, "random fill left a stale limit")
+    s(m, "clear", **b)
+    empty = s(m, "get_info", **b)
+    s.check(empty["instance_count"] == 0 and empty["visible_instance_count"] == -1, "invalid cleared MultiMesh")
     s("scene_management", "save")
 
 

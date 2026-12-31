@@ -879,6 +879,15 @@ func _set_multimesh_mesh(path: String, mesh_path: String) -> Dictionary:
 	}, "Mesh set")
 
 
+func _resize_multimesh(mm: MultiMesh, count: int) -> void:
+	# Godot keeps the previous visible limit on shrink and rejects it when reloading the scene.
+	if count == 0:
+		mm.visible_instance_count = -1
+	elif mm.visible_instance_count > count:
+		mm.visible_instance_count = count
+	mm.instance_count = count
+
+
 func _set_instance_count(path: String, count: int, use_colors: bool, use_custom_data: bool) -> Dictionary:
 	if path.is_empty():
 		return _error("Path is required")
@@ -887,17 +896,20 @@ func _set_instance_count(path: String, count: int, use_colors: bool, use_custom_
 	if not node or not node is MultiMeshInstance3D:
 		return _error("MultiMeshInstance3D not found: %s" % path)
 
+	if count < 0: return _error("Expected a non-negative instance count")
 	if not node.multimesh:
 		node.multimesh = MultiMesh.new()
 
-	if count < 0: return _error("Expected a non-negative instance count")
-	if count == 0: node.multimesh.instance_count = 0
-	if node.multimesh.instance_count == 0:
-		node.multimesh.use_colors = use_colors
-		node.multimesh.use_custom_data = use_custom_data
-	elif node.multimesh.use_colors != use_colors or node.multimesh.use_custom_data != use_custom_data:
+	var mm: MultiMesh = node.multimesh
+	if count == 0:
+		_resize_multimesh(mm, 0)
+	if mm.instance_count == 0:
+		mm.use_colors = use_colors
+		mm.use_custom_data = use_custom_data
+	elif mm.use_colors != use_colors or mm.use_custom_data != use_custom_data:
 		return _error("Set count to zero before changing the MultiMesh data format")
-	node.multimesh.instance_count = count
+	if count > 0:
+		_resize_multimesh(mm, count)
 
 	return _success({
 		"path": path,
@@ -991,6 +1003,8 @@ func _set_visible_count(path: String, count: int) -> Dictionary:
 	if not node or not node is MultiMeshInstance3D or not node.multimesh:
 		return _error("MultiMeshInstance3D not found: %s" % path)
 
+	if count < -1 or count > node.multimesh.instance_count:
+		return _error("Expected a visible count between -1 and %d" % node.multimesh.instance_count)
 	node.multimesh.visible_instance_count = count
 
 	return _success({
@@ -1001,7 +1015,7 @@ func _set_visible_count(path: String, count: int) -> Dictionary:
 
 func _populate_random(args: Dictionary) -> Dictionary:
 	var path = args.get("path", "")
-	var count = args.get("count", 10)
+	var count := int(args.get("count", 10))
 	var bounds = args.get("bounds", {})
 
 	if path.is_empty():
@@ -1011,8 +1025,9 @@ func _populate_random(args: Dictionary) -> Dictionary:
 	if not node or not node is MultiMeshInstance3D or not node.multimesh:
 		return _error("MultiMeshInstance3D not found: %s" % path)
 
+	if count < 0: return _error("Expected a non-negative instance count")
 	var mm = node.multimesh
-	mm.instance_count = count
+	_resize_multimesh(mm, count)
 
 	var min_bounds = bounds.get("min", {"x": -10, "y": 0, "z": -10})
 	var max_bounds = bounds.get("max", {"x": 10, "y": 0, "z": 10})
@@ -1045,7 +1060,7 @@ func _clear_multimesh(path: String) -> Dictionary:
 	if not node or not node is MultiMeshInstance3D or not node.multimesh:
 		return _error("MultiMeshInstance3D not found: %s" % path)
 
-	node.multimesh.instance_count = 0
+	_resize_multimesh(node.multimesh, 0)
 
 	return _success({
 		"path": path
